@@ -28,12 +28,14 @@ Build a secure, reliable, measurable, and deployable enterprise knowledge assist
 ## Documentation
 
 - [Project Scope and Requirements](docs/PROJECT_SCOPE.md)
+- [System Design and Architecture](docs/SYSTEM_DESIGN.md)
+- [Architecture Decision Records (ADRs)](docs/adr/)
 
 ## Project Status
 
 Under active development.
 
-Current phase: Requirements Engineering.
+Current phase: System Design and Architecture.
 
 ## Disclaimer
 
