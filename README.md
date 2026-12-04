@@ -30,12 +30,13 @@ Build a secure, reliable, measurable, and deployable enterprise knowledge assist
 - [Project Scope and Requirements](docs/PROJECT_SCOPE.md)
 - [System Design and Architecture](docs/SYSTEM_DESIGN.md)
 - [Architecture Decision Records (ADRs)](docs/adr/)
+- [Enterprise Knowledge Data Model](docs/DATA_MODEL.md)
 
 ## Project Status
 
 Under active development.
 
-Current phase: Engineering Foundation.
+Current phase: Enterprise Knowledge & Data Modeling.
 
 ## Disclaimer
 
