@@ -31,12 +31,13 @@ Build a secure, reliable, measurable, and deployable enterprise knowledge assist
 - [System Design and Architecture](docs/SYSTEM_DESIGN.md)
 - [Architecture Decision Records (ADRs)](docs/adr/)
 - [Enterprise Knowledge Data Model](docs/DATA_MODEL.md)
+- [Source Synchronization](docs/SOURCE_SYNCHRONIZATION.md)
 
 ## Project Status
 
 Under active development.
 
-Current phase: Enterprise Knowledge & Data Modeling.
+Current phase: Enterprise Source Synchronization.
 
 ## Disclaimer
 

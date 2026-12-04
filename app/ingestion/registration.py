@@ -1,0 +1,85 @@
+from sqlalchemy import select
+from sqlalchemy.orm import Session
+
+from app.ingestion.connectors.base import SourceDocument
+from app.ingestion.hashing import compute_content_hash
+from app.storage.models import (
+    Document,
+    DocumentVersion,
+    IngestionJob,
+    KnowledgeSource,
+)
+
+
+def register_document(
+    session: Session,
+    source: KnowledgeSource,
+    metadata: SourceDocument,
+    content: bytes,
+) -> str:
+    content_hash = compute_content_hash(content)
+
+    document = session.scalar(
+        select(Document)
+        .where(
+            Document.source_id == source.id,
+            Document.external_id == metadata.external_id,
+        )
+        .with_for_update()
+    )
+
+    is_new = document is None
+
+    if is_new:
+        document = Document(
+            source_id=source.id,
+            external_id=metadata.external_id,
+            title=metadata.title,
+            source_uri=metadata.source_uri,
+            department=metadata.department,
+        )
+
+        session.add(document)
+        session.flush()
+
+    else:
+        document.title = metadata.title
+        document.source_uri = metadata.source_uri
+        document.department = metadata.department
+
+    latest_version = session.scalar(
+        select(DocumentVersion)
+        .where(DocumentVersion.document_id == document.id)
+        .order_by(DocumentVersion.version_number.desc())
+        .limit(1)
+    )
+
+    if latest_version and latest_version.content_hash == content_hash:
+        session.flush()
+        return "unchanged"
+
+    next_version = latest_version.version_number + 1 if latest_version else 1
+
+    version = DocumentVersion(
+        document_id=document.id,
+        version_number=next_version,
+        content_hash=content_hash,
+        mime_type=metadata.mime_type,
+        language=metadata.language,
+        source_updated_at=metadata.source_updated_at,
+        effective_from=metadata.effective_from,
+        processing_status="pending",
+    )
+
+    session.add(version)
+    session.flush()
+
+    job = IngestionJob(
+        document_version_id=version.id,
+        status="pending",
+    )
+
+    session.add(job)
+    session.flush()
+
+    return "created" if is_new else "updated"
