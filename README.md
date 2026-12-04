@@ -35,7 +35,7 @@ Build a secure, reliable, measurable, and deployable enterprise knowledge assist
 
 Under active development.
 
-Current phase: System Design and Architecture.
+Current phase: Engineering Foundation.
 
 ## Disclaimer
 
