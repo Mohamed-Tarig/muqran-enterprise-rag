@@ -32,12 +32,13 @@ Build a secure, reliable, measurable, and deployable enterprise knowledge assist
 - [Architecture Decision Records (ADRs)](docs/adr/)
 - [Enterprise Knowledge Data Model](docs/DATA_MODEL.md)
 - [Source Synchronization](docs/SOURCE_SYNCHRONIZATION.md)
+- [Ingestion Worker & Artifact Storage](docs/INGESTION_WORKER.md)
 
 ## Project Status
 
 Under active development.
 
-Current phase: Enterprise Source Synchronization.
+Current phase: Immutable Artifact Storage & Ingestion Worker.
 
 ## Disclaimer
 

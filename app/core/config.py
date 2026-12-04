@@ -11,6 +11,8 @@ class Settings(BaseSettings):
     postgres_db: str
     postgres_user: str
     postgres_password: str
+    artifact_root: str = "data/artifacts"
+    ingestion_job_timeout_seconds: int = 300
 
     qdrant_url: str = "http://127.0.0.1:6333"
 

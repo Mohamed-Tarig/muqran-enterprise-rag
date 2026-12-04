@@ -2,6 +2,7 @@ import pytest
 from sqlalchemy import create_engine
 from sqlalchemy.orm import Session
 
+from app.storage.artifacts.local import LocalArtifactStore
 from app.storage.postgres import database_url
 
 
@@ -24,3 +25,8 @@ def db_session():
                     transaction.rollback()
     finally:
         test_engine.dispose()
+
+
+@pytest.fixture
+def artifact_store(tmp_path):
+    return LocalArtifactStore(tmp_path / "artifacts")

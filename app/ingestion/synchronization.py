@@ -3,6 +3,7 @@ from sqlalchemy.orm import Session
 
 from app.ingestion.connectors.base import SourceConnector
 from app.ingestion.registration import register_document
+from app.storage.artifacts.base import ArtifactStore
 from app.storage.models import KnowledgeSource
 
 
@@ -10,6 +11,7 @@ def synchronize_source(
     session: Session,
     source: KnowledgeSource,
     connector: SourceConnector,
+    artifact_store: ArtifactStore,
 ) -> dict[str, int]:
     if not source.is_active:
         raise ValueError("Knowledge source is inactive")
@@ -32,6 +34,7 @@ def synchronize_source(
             source=source,
             metadata=metadata,
             content=content,
+            artifact_store=artifact_store,
         )
 
         stats[result] += 1

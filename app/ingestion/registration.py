@@ -3,6 +3,7 @@ from sqlalchemy.orm import Session
 
 from app.ingestion.connectors.base import SourceDocument
 from app.ingestion.hashing import compute_content_hash
+from app.storage.artifacts.base import ArtifactStore
 from app.storage.models import (
     Document,
     DocumentVersion,
@@ -16,6 +17,7 @@ def register_document(
     source: KnowledgeSource,
     metadata: SourceDocument,
     content: bytes,
+    artifact_store: ArtifactStore,
 ) -> str:
     content_hash = compute_content_hash(content)
 
@@ -60,6 +62,7 @@ def register_document(
 
     next_version = latest_version.version_number + 1 if latest_version else 1
 
+    artifact_uri = artifact_store.put(content)
     version = DocumentVersion(
         document_id=document.id,
         version_number=next_version,
@@ -69,6 +72,7 @@ def register_document(
         source_updated_at=metadata.source_updated_at,
         effective_from=metadata.effective_from,
         processing_status="pending",
+        artifact_uri=artifact_uri,
     )
 
     session.add(version)

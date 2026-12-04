@@ -2,11 +2,13 @@ from pathlib import Path
 
 from sqlalchemy.orm import Session
 
+from app.core.config import settings
 from app.ingestion.connectors.filesystem import FilesystemConnector
 from app.ingestion.synchronization import (
     get_or_create_source,
     synchronize_source,
 )
+from app.storage.artifacts.local import LocalArtifactStore
 from app.storage.postgres import engine
 
 
@@ -19,6 +21,8 @@ def main():
         "updated": 0,
         "unchanged": 0,
     }
+
+    artifact_store = LocalArtifactStore(settings.artifact_root)
 
     for name in ["corporate", "it", "operations"]:
         source_path = root / name
@@ -36,6 +40,7 @@ def main():
                 session=session,
                 source=source,
                 connector=connector,
+                artifact_store=artifact_store,
             )
 
         print(f"{name}: {stats}")
