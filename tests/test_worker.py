@@ -234,7 +234,7 @@ def test_worker_rejects_stale_attempt_finalization(
 ):
     worker = IngestionWorker(worker_engine, artifact_store)
 
-    def simulate_recovery(content):
+    def simulate_recovery(content, mime_type, language=None):
         with Session(worker_engine) as session, session.begin():
             job = session.get(IngestionJob, worker_job["job"])
 
@@ -247,6 +247,11 @@ def test_worker_rejects_stale_attempt_finalization(
             assert claimed.attempt_count == 2
 
         if processing_fails:
+            return worker.processor.process(
+                content,
+                mime_type,
+                language,
+            )
             raise RuntimeError("Old worker processing failed")
 
     monkeypatch.setattr(worker, "process_content", simulate_recovery)

@@ -10,6 +10,12 @@ from app.ingestion.jobs import (
     get_owned_running_job,
     recover_stale_jobs,
 )
+from app.ingestion.parsed_artifacts import persist_parsed_document
+from app.ingestion.parsers.models import ParsedDocument
+from app.ingestion.processing import (
+    DocumentProcessor,
+    create_parser_registry,
+)
 from app.storage.artifacts.base import ArtifactStore
 from app.storage.models import DocumentVersion
 
@@ -22,6 +28,7 @@ class IngestionWorker:
         engine,
         artifact_store: ArtifactStore,
         timeout_seconds: int = 300,
+        processor: DocumentProcessor | None = None,
     ):
         if timeout_seconds <= 0:
             raise ValueError("Timeout must be positive")
@@ -29,6 +36,12 @@ class IngestionWorker:
         self.engine = engine
         self.artifact_store = artifact_store
         self.timeout_seconds = timeout_seconds
+
+        self.processor = (
+            processor
+            if processor is not None
+            else DocumentProcessor(create_parser_registry())
+        )
 
     def recover_stale_jobs(self) -> dict[str, int]:
         with Session(self.engine) as session, session.begin():
@@ -44,7 +57,7 @@ class IngestionWorker:
 
     def process_next_job(self) -> str | None:
 
-        # Phase 1: Claim the job
+        # Phase 1: Claim job
         with Session(self.engine) as session, session.begin():
             job = claim_next_job(session)
 
@@ -55,8 +68,8 @@ class IngestionWorker:
             version_id = job.document_version_id
             attempt_count = job.attempt_count
 
-        # Phase 2: Load and validate the artifact
         try:
+            # Phase 2: Load version metadata
             with Session(self.engine) as session:
                 version = session.get(DocumentVersion, version_id)
 
@@ -65,7 +78,10 @@ class IngestionWorker:
 
                 artifact_uri = version.artifact_uri
                 expected_hash = version.content_hash
+                mime_type = version.mime_type
+                language = version.language
 
+            # Phase 3: Validate raw content
             if not artifact_uri:
                 raise ValueError("Missing artifact URI")
 
@@ -74,7 +90,42 @@ class IngestionWorker:
             if compute_content_hash(content) != expected_hash:
                 raise ValueError("Document version hash mismatch")
 
-            self.process_content(content)
+            # Phase 4: Parse and normalize
+            parsed = self.process_content(
+                content,
+                mime_type,
+                language,
+            )
+
+            # Phase 5: Persist results and finalize
+            with Session(self.engine) as session, session.begin():
+                job = get_owned_running_job(
+                    session,
+                    job_id,
+                    attempt_count,
+                )
+
+                if job is None:
+                    logger.warning("Job %s ownership lost", job_id)
+                    return "ownership_lost"
+
+                version = session.get(DocumentVersion, version_id)
+
+                if version is None:
+                    raise ValueError("Document version not found")
+
+                persist_parsed_document(
+                    session=session,
+                    version=version,
+                    document=parsed,
+                    artifact_store=self.artifact_store,
+                )
+
+                complete_job(session, job)
+
+            logger.info("Job %s completed", job_id)
+
+            return "completed"
 
         except Exception as exc:
             logger.exception("Job %s processing failed", job_id)
@@ -96,29 +147,15 @@ class IngestionWorker:
                     error_message=str(exc),
                 )
 
-        # Phase 3: Complete the owned job
-        with Session(self.engine) as session, session.begin():
-            job = get_owned_running_job(
-                session,
-                job_id,
-                attempt_count,
-            )
+    def process_content(
+        self,
+        content: bytes,
+        mime_type: str,
+        language: str | None = None,
+    ) -> ParsedDocument:
 
-            if job is None:
-                logger.warning("Job %s ownership lost", job_id)
-                return "ownership_lost"
-
-            complete_job(session, job)
-
-        logger.info("Job %s completed", job_id)
-
-        return "completed"
-
-    def process_content(self, content: bytes) -> None:
-        if not content:
-            raise ValueError("Document content is empty")
-
-        logger.info(
-            "Validated document content: %s bytes",
-            len(content),
+        return self.processor.process(
+            content=content,
+            mime_type=mime_type,
+            language=language,
         )
