@@ -40,7 +40,7 @@ class DocumentVersion(Base):
             name="ck_chunk_count_nonnegative",
         ),
         CheckConstraint(
-            "processing_status IN ('pending', 'processing', 'indexed', 'failed')",
+            "processing_status IN ('pending', 'parsed', 'indexed', 'failed')",
             name="ck_version_processing_status",
         ),
     )

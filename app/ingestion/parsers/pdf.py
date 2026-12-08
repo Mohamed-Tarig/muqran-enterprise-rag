@@ -8,6 +8,9 @@ from app.ingestion.parsers.models import (
 
 
 class PDFParser(DocumentParser):
+    name = "pymupdf"
+    version = "1.0"
+
     def supports(self, mime_type: str) -> bool:
         return mime_type == "application/pdf"
 
@@ -56,8 +59,8 @@ class PDFParser(DocumentParser):
             raise ValueError("PDF contains no extractable text")
 
         return ParsedDocument(
-            parser_name="pymupdf",
-            parser_version="1.0",
+            parser_name=self.name,
+            parser_version=self.version,
             mime_type=mime_type,
             language=language,
             page_count=page_count,

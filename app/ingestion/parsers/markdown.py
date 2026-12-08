@@ -8,6 +8,9 @@ from app.ingestion.parsers.models import (
 
 
 class MarkdownParser(DocumentParser):
+    name = "markdown-it"
+    version = "1.0"
+
     def __init__(self):
         self.parser = MarkdownIt("commonmark").enable("table")
 
@@ -124,8 +127,8 @@ class MarkdownParser(DocumentParser):
             i += 1
 
         return ParsedDocument(
-            parser_name="markdown-it",
-            parser_version="1.0",
+            parser_name=self.name,
+            parser_version=self.version,
             mime_type=mime_type,
             language=language,
             blocks=blocks,

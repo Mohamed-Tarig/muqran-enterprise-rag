@@ -15,6 +15,9 @@ DOCX_MIME_TYPE = (
 
 
 class DOCXParser(DocumentParser):
+    name = "python-docx"
+    version = "1.0"
+
     def supports(self, mime_type: str) -> bool:
         return mime_type == DOCX_MIME_TYPE
 
@@ -81,8 +84,8 @@ class DOCXParser(DocumentParser):
                 )
 
         return ParsedDocument(
-            parser_name="python-docx",
-            parser_version="1.0",
+            parser_name=self.name,
+            parser_version=self.version,
             mime_type=mime_type,
             language=language,
             blocks=blocks,

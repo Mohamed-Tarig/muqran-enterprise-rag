@@ -3,7 +3,8 @@ from datetime import UTC, datetime, timedelta
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from app.storage.models import IngestionJob
+from app.ingestion.pipeline import STAGE_PENDING, VERSION_FAILED
+from app.storage.models import DocumentVersion, IngestionJob
 
 
 def claim_next_job(session: Session) -> IngestionJob | None:
@@ -53,15 +54,23 @@ def fail_job(
     session: Session,
     job: IngestionJob,
     error_message: str,
+    permanent: bool = False,
 ) -> str:
+    """Record a failed attempt.
+
+    Transient failures go to ``retrying`` until ``max_attempts`` is reached.
+    Permanent failures (see ``PermanentProcessingError``) fail immediately,
+    because retrying the same input with the same pipeline cannot succeed.
+    """
     if job.status != "running":
         raise ValueError("Only running jobs can be failed")
 
     job.error_message = error_message
 
-    if job.attempt_count >= job.max_attempts:
+    if permanent or job.attempt_count >= job.max_attempts:
         job.status = "failed"
         job.completed_at = datetime.now(UTC)
+        _mark_unprocessed_version_failed(session, job)
     else:
         job.status = "retrying"
         job.completed_at = None
@@ -123,3 +132,16 @@ def get_owned_running_job(
         .with_for_update()
         .execution_options(populate_existing=True)
     )
+
+
+def _mark_unprocessed_version_failed(session: Session, job: IngestionJob) -> None:
+    """Flag a version that never reached any stage as failed.
+
+    A version that already reached a stage (e.g. ``parsed``) keeps it: a failed
+    re-run must not hide usable progress. The failure itself is on the job.
+    """
+    version = session.get(DocumentVersion, job.document_version_id)
+
+    if version is not None and version.processing_status == STAGE_PENDING:
+        version.processing_status = VERSION_FAILED
+        session.flush()
