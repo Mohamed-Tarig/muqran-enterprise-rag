@@ -38,7 +38,7 @@ class OllamaChat:
         base_url: str = "http://127.0.0.1:11434",
         think: bool = False,
         temperature: float = 0.0,
-        num_ctx: int = 8192,
+        num_ctx: int = 4096,
         max_output_tokens: int = 512,
         timeout_seconds: float = 120.0,
     ):

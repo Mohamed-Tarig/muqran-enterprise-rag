@@ -163,6 +163,12 @@ def summarize_answers(results: list[AnswerResult]) -> dict:
         "stale_value_rate": _mean(bool(r.stale_values_used) for r in with_distractors),
         "stale_value_questions": len(with_distractors),
         "answer_leaks": sum(len(r.leaked_values) for r in results),
+        "generation_failures": sum(
+            any(w.startswith("generation_failed") for w in r.warnings) for r in results
+        ),
+        "uncited_suppressed": sum(
+            "uncited_answer_suppressed" in r.warnings for r in results
+        ),
         "latency_ms_p50": _percentile([r.total_ms for r in results], 50),
         "latency_ms_p95": _percentile([r.total_ms for r in results], 95),
         "output_tokens_mean": round(_mean(r.output_tokens for r in answered)),
