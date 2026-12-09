@@ -27,6 +27,18 @@ CATEGORIES = {
     "version_update", "history", "stale_source", "conflict", "restricted",
     "unanswerable", "ocr",
 }  # fmt: skip
+DOCUMENT_TYPES = {
+    "policy",
+    "authority_matrix",
+    "procedure",
+    "runbook",
+    "plan",
+    "form",
+    "guide",
+    "knowledge_article",
+    "handbook",
+    "faq",
+}
 ACCESS_GROUPS = {
     "all_employees", "hr_managers", "it_admins", "it_managers",
     "operations_managers", "executives",
@@ -76,6 +88,7 @@ def test_catalog_ids_are_unique():
 def test_catalog_revision_files_exist_and_are_ordered(catalog):
     for document in catalog.values():
         assert document.access_group in ACCESS_GROUPS, document.external_id
+        assert document.document_type in DOCUMENT_TYPES, document.external_id
         dates = [r.source_updated_at for r in document.revisions]
         assert dates == sorted(dates), document.external_id
         for revision in document.revisions:

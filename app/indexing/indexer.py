@@ -22,6 +22,7 @@ class VersionMetadata:
     title: str
     department: str
     language: str | None
+    document_type: str | None
     access_groups: list[str]
     effective_from: datetime | None
     # Re-indexing the currently served version must keep it visible.
@@ -130,6 +131,7 @@ def _payload(metadata: VersionMetadata, chunk: Chunk) -> dict:
         "external_id": metadata.external_id,
         "title": metadata.title,
         "department": metadata.department,
+        "document_type": metadata.document_type,
         "language": metadata.language,
         "access_groups": list(metadata.access_groups),
         "effective_from": (

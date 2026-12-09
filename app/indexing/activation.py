@@ -21,6 +21,15 @@ from app.storage.models import Document, DocumentVersion
 logger = logging.getLogger(__name__)
 
 
+def document_fields(document: Document) -> dict:
+    """Document-level metadata mirrored into every point's payload."""
+    return {
+        "title": document.title,
+        "document_type": document.document_type,
+        "department": document.department,
+    }
+
+
 def select_active_version(
     session: Session, document: Document, now: datetime
 ) -> uuid.UUID | None:
@@ -78,7 +87,12 @@ def sync_document_from_truth(
             vector_index.sync_document(document_id, None, [])
             return
         active = None if document.is_deleted else document.active_version_id
-        vector_index.sync_document(document.id, active, list(document.access_groups))
+        vector_index.sync_document(
+            document.id,
+            active,
+            list(document.access_groups),
+            document_fields(document),
+        )
 
 
 def reconcile_index(
@@ -95,7 +109,10 @@ def reconcile_index(
         if refresh_active_version(session, document, now):
             stats["activation_changed"] += 1
         vector_index.sync_document(
-            document.id, document.active_version_id, list(document.access_groups)
+            document.id,
+            document.active_version_id,
+            list(document.access_groups),
+            document_fields(document),
         )
 
     orphans = vector_index.document_ids() - known

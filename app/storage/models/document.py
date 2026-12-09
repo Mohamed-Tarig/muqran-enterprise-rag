@@ -49,6 +49,7 @@ class Document(Base):
     source_uri: Mapped[str] = mapped_column(Text, nullable=False)
 
     department: Mapped[str] = mapped_column(String(100), nullable=False)
+    document_type: Mapped[str | None] = mapped_column(String(50), nullable=True)
 
     # Groups allowed to read this document (any match grants access).
     access_groups: Mapped[list[str]] = mapped_column(

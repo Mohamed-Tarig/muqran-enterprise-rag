@@ -40,6 +40,7 @@ def register_document(
             title=metadata.title,
             source_uri=metadata.source_uri,
             department=metadata.department,
+            document_type=metadata.document_type,
             access_groups=[metadata.access_group],
         )
 
@@ -51,6 +52,7 @@ def register_document(
         document.source_uri = metadata.source_uri
         document.department = metadata.department
         document.access_groups = [metadata.access_group]
+        document.document_type = metadata.document_type
 
     latest_version = session.scalar(
         select(DocumentVersion)
