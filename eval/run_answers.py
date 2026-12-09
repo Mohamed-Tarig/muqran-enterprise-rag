@@ -18,11 +18,18 @@ from app.core.config import settings
 from app.embeddings import EmbeddingError
 from app.generation import AnswerService, OllamaChat
 from app.generation.service import INSUFFICIENT
+from app.generation.validation import numbers
 from app.indexing.factory import build_indexer
 from app.retrieval import DenseRetriever, PostgresAccessGuard
 from app.storage.postgres import engine
 from eval.answers.judge import judge
-from eval.answers.metrics import AnswerResult, evaluate_answer, summarize_answers
+from eval.answers.metrics import (
+    AnswerResult,
+    evaluate_answer,
+    key_facts,
+    stale_values,
+    summarize_answers,
+)
 from eval.run_retrieval import RESULTS, expected_versions, load_dataset
 
 
@@ -115,11 +122,28 @@ def grade(results: list[AnswerResult], dataset: list[dict], judge_model: str) ->
         )
 
 
+def refresh_number_checks(results: list[AnswerResult], dataset: list[dict]) -> None:
+    """Re-derive the deterministic number checks from the saved answer text,
+    so a metric fix applies to old runs without regenerating them."""
+    by_id = {r["id"]: r for r in dataset}
+    for result in results:
+        record = by_id[result.id]
+        found = numbers(result.answer)
+        facts = key_facts(record)
+        result.key_facts = sorted(facts)
+        result.facts_found = sorted(facts & found)
+        stale = stale_values(record)
+        result.stale_values_used = sorted(stale & found)
+        result.has_distractors = bool(stale)
+
+
 def rejudge(label: str, judge_model: str) -> None:
     path = RESULTS / f"answers_{label}.json"
     report = json.loads(path.read_text(encoding="utf-8"))
     results = [AnswerResult(**a) for a in report["answers"]]
-    grade(results, load_dataset(), judge_model)
+    dataset = load_dataset()
+    refresh_number_checks(results, dataset)
+    grade(results, dataset, judge_model)
     report["judge_model"] = judge_model
     report["summary"] = summarize_answers(results)
     report["answers"] = [asdict(r) for r in results]

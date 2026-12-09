@@ -29,11 +29,15 @@ def key_facts(record: dict) -> set[str]:
 
 def stale_values(record: dict) -> set[str]:
     """Numbers that only a distractor (old version, FAQ, restricted doc)
-    contains: an answer using them took the wrong source."""
+    contains: an answer using them took the wrong source.
+
+    The expected answer is deliberately not an allow-list here: references
+    often name the outdated figure ("the handbook still says 5 days"), which
+    would hide exactly the failure this metric exists to catch."""
     distractor = set()
     for span in record.get("distractors", []):
         distractor |= numbers(span["text"])
-    allowed = numbers(record["expected_answer"]) | numbers(record["question"])
+    allowed = numbers(record["question"])
     for span in record["evidence"]:
         allowed |= numbers(span["text"])
     return distractor - allowed
@@ -113,7 +117,7 @@ def evaluate_answer(
         key_facts=sorted(facts),
         facts_found=sorted(facts & answer_numbers),
         stale_values_used=sorted(stale),
-        has_distractors=bool(record.get("distractors")),
+        has_distractors=bool(stale_values(record)),
         citation_supported=supported,
         citation_precision=precision,
         leaked_values=sorted(leaked),
@@ -140,9 +144,8 @@ def summarize_answers(results: list[AnswerResult]) -> dict:
     return {
         "questions": len(results),
         "answerable_scored": len(answerable),
-        "correct (judge)": _mean(
-            r.status != INSUFFICIENT and r.judge["verdict"] == "correct" for r in judged
-        ),
+        "correct (judge)": _judged_accuracy(judged),
+        "judged_questions": len(judged),
         "key_fact_accuracy": _mean(
             set(r.facts_found) == set(r.key_facts) for r in with_facts
         ),
@@ -186,10 +189,26 @@ def _by(results: list[AnswerResult], attribute: str) -> dict:
     return {
         key: {
             "n": len(items),
-            "correct (judge)": _mean(
-                r.status != INSUFFICIENT and (r.judge or {}).get("verdict") == "correct"
-                for r in items
+            "correct (judge)": _judged_accuracy(
+                [r for r in items if r.judge is not None]
             ),
+            "key_fact_accuracy": _mean(
+                set(r.facts_found) == set(r.key_facts) for r in items if r.key_facts
+            )
+            if any(r.key_facts for r in items)
+            else None,
         }
         for key, items in sorted(groups.items())
     }
+
+
+def _judged_accuracy(judged: list[AnswerResult]) -> float | None:
+    """Share of judged answers that are correct; None when nothing was judged
+    (a run with --no-judge must not read as 0% correct)."""
+    from eval.retrieval.metrics import _mean
+
+    if not judged:
+        return None
+    return _mean(
+        r.status != INSUFFICIENT and r.judge["verdict"] == "correct" for r in judged
+    )

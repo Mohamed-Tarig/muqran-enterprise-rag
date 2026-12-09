@@ -1,0 +1,3783 @@
+{
+  "label": "qwen3-4b",
+  "generation_model": "qwen3:4b",
+  "think": false,
+  "judge_model": null,
+  "index_generation": "structure-1.0-1000-200-150__qwen3-embedding-0.6b",
+  "top_k": 6,
+  "run_at": "2026-12-09T09:39:32+00:00",
+  "summary": {
+    "questions": 128,
+    "answerable_scored": 110,
+    "correct (judge)": null,
+    "judged_questions": 0,
+    "key_fact_accuracy": 0.8642,
+    "key_fact_questions": 81,
+    "abstention_accuracy": 1.0,
+    "false_abstention_rate": 0.0455,
+    "citation_accuracy": 0.9714,
+    "citation_precision": 0.9683,
+    "grounded_numbers_rate": 0.9623,
+    "conflict_detection": 0.5,
+    "stale_value_rate": 0.0833,
+    "stale_value_questions": 12,
+    "answer_leaks": 0,
+    "generation_failures": 0,
+    "uncited_suppressed": 1,
+    "latency_ms_p50": 966.7,
+    "latency_ms_p95": 1625.1,
+    "output_tokens_mean": 43,
+    "by_category": {
+      "conflict": {
+        "n": 3,
+        "correct (judge)": null,
+        "key_fact_accuracy": 0.0
+      },
+      "cross_lingual": {
+        "n": 12,
+        "correct (judge)": null,
+        "key_fact_accuracy": 1.0
+      },
+      "direct": {
+        "n": 59,
+        "correct (judge)": null,
+        "key_fact_accuracy": 0.9545
+      },
+      "multi_doc": {
+        "n": 2,
+        "correct (judge)": null,
+        "key_fact_accuracy": 0.5
+      },
+      "multi_part": {
+        "n": 2,
+        "correct (judge)": null,
+        "key_fact_accuracy": 0.5
+      },
+      "ocr": {
+        "n": 1,
+        "correct (judge)": null,
+        "key_fact_accuracy": null
+      },
+      "restricted": {
+        "n": 4,
+        "correct (judge)": null,
+        "key_fact_accuracy": 0.5
+      },
+      "stale_source": {
+        "n": 3,
+        "correct (judge)": null,
+        "key_fact_accuracy": 0.6667
+      },
+      "table": {
+        "n": 20,
+        "correct (judge)": null,
+        "key_fact_accuracy": 0.8667
+      },
+      "version_update": {
+        "n": 4,
+        "correct (judge)": null,
+        "key_fact_accuracy": 1.0
+      }
+    },
+    "by_language": {
+      "ar": {
+        "n": 43,
+        "correct (judge)": null,
+        "key_fact_accuracy": 0.8571
+      },
+      "en": {
+        "n": 67,
+        "correct (judge)": null,
+        "key_fact_accuracy": 0.8696
+      }
+    }
+  },
+  "answers": [
+    {
+      "id": "Q001",
+      "category": "direct",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "Up to 2 days per week",
+      "citations": [
+        "HR-POL-002 v1"
+      ],
+      "warnings": [],
+      "key_facts": [
+        "2"
+      ],
+      "facts_found": [
+        "2"
+      ],
+      "stale_values_used": [],
+      "has_distractors": false,
+      "citation_supported": true,
+      "citation_precision": 1.0,
+      "leaked_values": [],
+      "total_ms": 757.1,
+      "generation_ms": 734.4,
+      "prompt_tokens": 1216,
+      "output_tokens": 32,
+      "judge": null
+    },
+    {
+      "id": "Q002",
+      "category": "direct",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "SAR 1,500",
+      "citations": [
+        "HR-POL-002 v1"
+      ],
+      "warnings": [],
+      "key_facts": [
+        "1500"
+      ],
+      "facts_found": [
+        "1500"
+      ],
+      "stale_values_used": [],
+      "has_distractors": false,
+      "citation_supported": true,
+      "citation_precision": 1.0,
+      "leaked_values": [],
+      "total_ms": 715.0,
+      "generation_ms": 697.3,
+      "prompt_tokens": 1039,
+      "output_tokens": 33,
+      "judge": null
+    },
+    {
+      "id": "Q003",
+      "category": "direct",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "Working from outside Saudi Arabia is not permitted as a regular arrangement. In exceptional cases, a director may approve up to 10 working days per calendar year of work from abroad, subject to an IT security check of the travel destination.",
+      "citations": [
+        "HR-POL-002 v1"
+      ],
+      "warnings": [],
+      "key_facts": [
+        "10"
+      ],
+      "facts_found": [
+        "10"
+      ],
+      "stale_values_used": [],
+      "has_distractors": false,
+      "citation_supported": true,
+      "citation_precision": 1.0,
+      "leaked_values": [],
+      "total_ms": 1118.8,
+      "generation_ms": 1100.2,
+      "prompt_tokens": 1228,
+      "output_tokens": 71,
+      "judge": null
+    },
+    {
+      "id": "Q004",
+      "category": "direct",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "Core hours, 9:30 to 15:00 Riyadh time",
+      "citations": [
+        "HR-POL-002 v1"
+      ],
+      "warnings": [],
+      "key_facts": [
+        "0",
+        "15",
+        "30",
+        "9"
+      ],
+      "facts_found": [
+        "0",
+        "15",
+        "30",
+        "9"
+      ],
+      "stale_values_used": [],
+      "has_distractors": false,
+      "citation_supported": true,
+      "citation_precision": 1.0,
+      "leaked_values": [],
+      "total_ms": 932.3,
+      "generation_ms": 877.1,
+      "prompt_tokens": 1272,
+      "output_tokens": 42,
+      "judge": null
+    },
+    {
+      "id": "Q005",
+      "category": "direct",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "You must declare the gift through the Ethics Portal within 5 working days of receipt, as it exceeds SAR 500. The gift must not be accepted as cash or cash equivalents.",
+      "citations": [
+        "HR-POL-005 v1"
+      ],
+      "warnings": [],
+      "key_facts": [
+        "5",
+        "500"
+      ],
+      "facts_found": [
+        "5",
+        "500"
+      ],
+      "stale_values_used": [],
+      "has_distractors": false,
+      "citation_supported": true,
+      "citation_precision": 1.0,
+      "leaked_values": [],
+      "total_ms": 1063.4,
+      "generation_ms": 1045.0,
+      "prompt_tokens": 1303,
+      "output_tokens": 62,
+      "judge": null
+    },
+    {
+      "id": "Q006",
+      "category": "direct",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "No, you may not accept gift cards as they are considered cash equivalents and must never be accepted, regardless of value.",
+      "citations": [
+        "HR-POL-005 v1"
+      ],
+      "warnings": [],
+      "key_facts": [],
+      "facts_found": [],
+      "stale_values_used": [],
+      "has_distractors": false,
+      "citation_supported": true,
+      "citation_precision": 1.0,
+      "leaked_values": [],
+      "total_ms": 877.4,
+      "generation_ms": 852.8,
+      "prompt_tokens": 1111,
+      "output_tokens": 48,
+      "judge": null
+    },
+    {
+      "id": "Q007",
+      "category": "direct",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "Yes, you need approval to do freelance work outside Muqran. According to policy HR-POL-005 v1, Section 3.3, you may not take up paid or unpaid outside employment, board membership or freelance work without prior written approval from your director and HR. Approval will not be given for work for a competitor or a current client.",
+      "citations": [
+        "HR-POL-005 v1"
+      ],
+      "warnings": [
+        "ungrounded_numbers:3.3"
+      ],
+      "key_facts": [],
+      "facts_found": [],
+      "stale_values_used": [],
+      "has_distractors": false,
+      "citation_supported": false,
+      "citation_precision": 1.0,
+      "leaked_values": [],
+      "total_ms": 1501.4,
+      "generation_ms": 1471.0,
+      "prompt_tokens": 1235,
+      "output_tokens": 98,
+      "judge": null
+    },
+    {
+      "id": "Q008",
+      "category": "direct",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "You can report suspected fraud anonymously through the ethics hotline at ethics@muqran.example.",
+      "citations": [
+        "HR-POL-005 v1"
+      ],
+      "warnings": [],
+      "key_facts": [],
+      "facts_found": [],
+      "stale_values_used": [],
+      "has_distractors": false,
+      "citation_supported": true,
+      "citation_precision": 1.0,
+      "leaked_values": [],
+      "total_ms": 949.7,
+      "generation_ms": 924.6,
+      "prompt_tokens": 1142,
+      "output_tokens": 42,
+      "judge": null
+    },
+    {
+      "id": "Q009",
+      "category": "direct",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "8:30",
+      "citations": [
+        "HR-GDE-001 v1"
+      ],
+      "warnings": [],
+      "key_facts": [
+        "30",
+        "8"
+      ],
+      "facts_found": [
+        "30",
+        "8"
+      ],
+      "stale_values_used": [],
+      "has_distractors": false,
+      "citation_supported": true,
+      "citation_precision": 1.0,
+      "leaked_values": [],
+      "total_ms": 770.7,
+      "generation_ms": 717.3,
+      "prompt_tokens": 1090,
+      "output_tokens": 32,
+      "judge": null
+    },
+    {
+      "id": "Q010",
+      "category": "direct",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "On the 2nd floor after HR induction",
+      "citations": [
+        "HR-GDE-001 v1"
+      ],
+      "warnings": [],
+      "key_facts": [
+        "2"
+      ],
+      "facts_found": [
+        "2"
+      ],
+      "stale_values_used": [],
+      "has_distractors": false,
+      "citation_supported": true,
+      "citation_precision": 1.0,
+      "leaked_values": [],
+      "total_ms": 729.8,
+      "generation_ms": 706.4,
+      "prompt_tokens": 1028,
+      "output_tokens": 34,
+      "judge": null
+    },
+    {
+      "id": "Q011",
+      "category": "direct",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "Within 14 days of joining",
+      "citations": [
+        "HR-HBK-001 v1",
+        "HR-GDE-001 v1"
+      ],
+      "warnings": [],
+      "key_facts": [
+        "14"
+      ],
+      "facts_found": [
+        "14"
+      ],
+      "stale_values_used": [],
+      "has_distractors": false,
+      "citation_supported": true,
+      "citation_precision": 0.5,
+      "leaked_values": [],
+      "total_ms": 848.0,
+      "generation_ms": 828.7,
+      "prompt_tokens": 1358,
+      "output_tokens": 35,
+      "judge": null
+    },
+    {
+      "id": "Q012",
+      "category": "direct",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "The onboarding buddy is assigned for the first 30 days.",
+      "citations": [
+        "HR-GDE-001 v1"
+      ],
+      "warnings": [],
+      "key_facts": [
+        "30"
+      ],
+      "facts_found": [
+        "30"
+      ],
+      "stale_values_used": [],
+      "has_distractors": false,
+      "citation_supported": true,
+      "citation_precision": 1.0,
+      "leaked_values": [],
+      "total_ms": 879.3,
+      "generation_ms": 862.3,
+      "prompt_tokens": 1108,
+      "output_tokens": 38,
+      "judge": null
+    },
+    {
+      "id": "Q013",
+      "category": "direct",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "14 characters",
+      "citations": [
+        "IT-POL-001 v2",
+        "IT-POL-001 v2"
+      ],
+      "warnings": [],
+      "key_facts": [
+        "14"
+      ],
+      "facts_found": [
+        "14"
+      ],
+      "stale_values_used": [],
+      "has_distractors": true,
+      "citation_supported": true,
+      "citation_precision": 1.0,
+      "leaked_values": [],
+      "total_ms": 796.7,
+      "generation_ms": 778.2,
+      "prompt_tokens": 1267,
+      "output_tokens": 35,
+      "judge": null
+    },
+    {
+      "id": "Q014",
+      "category": "direct",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "No",
+      "citations": [
+        "IT-POL-001 v2"
+      ],
+      "warnings": [],
+      "key_facts": [],
+      "facts_found": [],
+      "stale_values_used": [],
+      "has_distractors": false,
+      "citation_supported": true,
+      "citation_precision": 1.0,
+      "leaked_values": [],
+      "total_ms": 810.8,
+      "generation_ms": 774.6,
+      "prompt_tokens": 1355,
+      "output_tokens": 26,
+      "judge": null
+    },
+    {
+      "id": "Q015",
+      "category": "direct",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "10 minutes",
+      "citations": [
+        "IT-POL-001 v2"
+      ],
+      "warnings": [],
+      "key_facts": [
+        "10"
+      ],
+      "facts_found": [
+        "10"
+      ],
+      "stale_values_used": [],
+      "has_distractors": false,
+      "citation_supported": true,
+      "citation_precision": 1.0,
+      "leaked_values": [],
+      "total_ms": 830.0,
+      "generation_ms": 812.9,
+      "prompt_tokens": 1425,
+      "output_tokens": 27,
+      "judge": null
+    },
+    {
+      "id": "Q016",
+      "category": "direct",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "expected_status": "answered",
+      "status": "insufficient_evidence",
+      "answer": "The documents available to the employee do not cover this specific question.",
+      "citations": [],
+      "warnings": [],
+      "key_facts": [],
+      "facts_found": [],
+      "stale_values_used": [],
+      "has_distractors": false,
+      "citation_supported": null,
+      "citation_precision": null,
+      "leaked_values": [],
+      "total_ms": 922.1,
+      "generation_ms": 897.7,
+      "prompt_tokens": 1240,
+      "output_tokens": 37,
+      "judge": null
+    },
+    {
+      "id": "Q017",
+      "category": "direct",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "Report suspicious emails using the \"Report Phish\" button in Outlook. Do not forward the email to colleagues.",
+      "citations": [
+        "IT-POL-001 v2"
+      ],
+      "warnings": [],
+      "key_facts": [],
+      "facts_found": [],
+      "stale_values_used": [],
+      "has_distractors": false,
+      "citation_supported": true,
+      "citation_precision": 1.0,
+      "leaked_values": [],
+      "total_ms": 1114.5,
+      "generation_ms": 1090.9,
+      "prompt_tokens": 1258,
+      "output_tokens": 46,
+      "judge": null
+    },
+    {
+      "id": "Q018",
+      "category": "direct",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "The gateway address is `vpn.muqran.example`",
+      "citations": [
+        "IT-GDE-001 v1"
+      ],
+      "warnings": [],
+      "key_facts": [],
+      "facts_found": [],
+      "stale_values_used": [],
+      "has_distractors": false,
+      "citation_supported": true,
+      "citation_precision": 1.0,
+      "leaked_values": [],
+      "total_ms": 880.6,
+      "generation_ms": 861.8,
+      "prompt_tokens": 1029,
+      "output_tokens": 36,
+      "judge": null
+    },
+    {
+      "id": "Q019",
+      "category": "direct",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "Device not compliant",
+      "citations": [
+        "IT-GDE-001 v1"
+      ],
+      "warnings": [],
+      "key_facts": [],
+      "facts_found": [],
+      "stale_values_used": [],
+      "has_distractors": false,
+      "citation_supported": true,
+      "citation_precision": 1.0,
+      "leaked_values": [],
+      "total_ms": 628.4,
+      "generation_ms": 596.4,
+      "prompt_tokens": 1062,
+      "output_tokens": 28,
+      "judge": null
+    },
+    {
+      "id": "Q020",
+      "category": "direct",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "After 12 hours and after 30 minutes of inactivity.",
+      "citations": [
+        "IT-GDE-001 v1"
+      ],
+      "warnings": [],
+      "key_facts": [
+        "12",
+        "30"
+      ],
+      "facts_found": [
+        "12",
+        "30"
+      ],
+      "stale_values_used": [],
+      "has_distractors": false,
+      "citation_supported": true,
+      "citation_precision": 1.0,
+      "leaked_values": [],
+      "total_ms": 988.9,
+      "generation_ms": 957.1,
+      "prompt_tokens": 1078,
+      "output_tokens": 39,
+      "judge": null
+    },
+    {
+      "id": "Q021",
+      "category": "direct",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "No, split tunnelling is disabled. All traffic goes through the VPN while connected.",
+      "citations": [
+        "IT-GDE-001 v1"
+      ],
+      "warnings": [],
+      "key_facts": [],
+      "facts_found": [],
+      "stale_values_used": [],
+      "has_distractors": false,
+      "citation_supported": true,
+      "citation_precision": 1.0,
+      "leaked_values": [],
+      "total_ms": 698.7,
+      "generation_ms": 676.7,
+      "prompt_tokens": 1128,
+      "output_tokens": 42,
+      "judge": null
+    },
+    {
+      "id": "Q022",
+      "category": "direct",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "Access is usually active within 4 working hours of approval.",
+      "citations": [
+        "IT-KB-003 v1"
+      ],
+      "warnings": [],
+      "key_facts": [
+        "4"
+      ],
+      "facts_found": [
+        "4"
+      ],
+      "stale_values_used": [],
+      "has_distractors": false,
+      "citation_supported": true,
+      "citation_precision": 1.0,
+      "leaked_values": [],
+      "total_ms": 1085.1,
+      "generation_ms": 1055.2,
+      "prompt_tokens": 1202,
+      "output_tokens": 36,
+      "judge": null
+    },
+    {
+      "id": "Q023",
+      "category": "direct",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "Go to `https://passwordreset.muqran.example` from any browser.",
+      "citations": [
+        "IT-KB-001 v2"
+      ],
+      "warnings": [],
+      "key_facts": [],
+      "facts_found": [],
+      "stale_values_used": [],
+      "has_distractors": false,
+      "citation_supported": true,
+      "citation_precision": 1.0,
+      "leaked_values": [],
+      "total_ms": 1241.7,
+      "generation_ms": 1207.5,
+      "prompt_tokens": 1220,
+      "output_tokens": 40,
+      "judge": null
+    },
+    {
+      "id": "Q024",
+      "category": "table",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "SAR 450",
+      "citations": [
+        "OPS-POL-001 v2"
+      ],
+      "warnings": [],
+      "key_facts": [
+        "450"
+      ],
+      "facts_found": [
+        "450"
+      ],
+      "stale_values_used": [],
+      "has_distractors": true,
+      "citation_supported": true,
+      "citation_precision": 1.0,
+      "leaked_values": [],
+      "total_ms": 1680.9,
+      "generation_ms": 1649.2,
+      "prompt_tokens": 1244,
+      "output_tokens": 30,
+      "judge": null
+    },
+    {
+      "id": "Q025",
+      "category": "table",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "G7–G8",
+      "citations": [
+        "OPS-POL-001 v2"
+      ],
+      "warnings": [],
+      "key_facts": [],
+      "facts_found": [],
+      "stale_values_used": [],
+      "has_distractors": false,
+      "citation_supported": true,
+      "citation_precision": 1.0,
+      "leaked_values": [],
+      "total_ms": 878.1,
+      "generation_ms": 854.1,
+      "prompt_tokens": 1210,
+      "output_tokens": 30,
+      "judge": null
+    },
+    {
+      "id": "Q026",
+      "category": "direct",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "14 working days",
+      "citations": [
+        "OPS-POL-001 v2"
+      ],
+      "warnings": [],
+      "key_facts": [
+        "14"
+      ],
+      "facts_found": [
+        "14"
+      ],
+      "stale_values_used": [],
+      "has_distractors": false,
+      "citation_supported": true,
+      "citation_precision": 1.0,
+      "leaked_values": [],
+      "total_ms": 910.4,
+      "generation_ms": 889.1,
+      "prompt_tokens": 1255,
+      "output_tokens": 29,
+      "judge": null
+    },
+    {
+      "id": "Q027",
+      "category": "table",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "SAR 1,800",
+      "citations": [
+        "OPS-POL-001 v2"
+      ],
+      "warnings": [],
+      "key_facts": [
+        "1800"
+      ],
+      "facts_found": [
+        "1800"
+      ],
+      "stale_values_used": [],
+      "has_distractors": false,
+      "citation_supported": true,
+      "citation_precision": 1.0,
+      "leaked_values": [],
+      "total_ms": 1099.5,
+      "generation_ms": 1073.5,
+      "prompt_tokens": 1258,
+      "output_tokens": 36,
+      "judge": null
+    },
+    {
+      "id": "Q028",
+      "category": "direct",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "The per diem for the day is reduced by 50% when a client or event provides meals, as stated in the Business Travel Policy (OPS-POL-001 v2).",
+      "citations": [
+        "OPS-POL-001 v2"
+      ],
+      "warnings": [],
+      "key_facts": [
+        "50"
+      ],
+      "facts_found": [
+        "50"
+      ],
+      "stale_values_used": [],
+      "has_distractors": false,
+      "citation_supported": true,
+      "citation_precision": 1.0,
+      "leaked_values": [],
+      "total_ms": 1371.2,
+      "generation_ms": 1354.1,
+      "prompt_tokens": 1187,
+      "output_tokens": 65,
+      "judge": null
+    },
+    {
+      "id": "Q029",
+      "category": "direct",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "Claims are submitted in the Masarat expense system within 30 days of the expense date. Claims submitted later than 60 days are rejected.",
+      "citations": [
+        "OPS-POL-003 v1"
+      ],
+      "warnings": [],
+      "key_facts": [
+        "30"
+      ],
+      "facts_found": [
+        "30"
+      ],
+      "stale_values_used": [],
+      "has_distractors": false,
+      "citation_supported": true,
+      "citation_precision": 1.0,
+      "leaked_values": [],
+      "total_ms": 1173.8,
+      "generation_ms": 1136.0,
+      "prompt_tokens": 1287,
+      "output_tokens": 54,
+      "judge": null
+    },
+    {
+      "id": "Q030",
+      "category": "direct",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "Yes, a receipt is required for a SAR 80 taxi ride.",
+      "citations": [
+        "OPS-POL-003 v1"
+      ],
+      "warnings": [],
+      "key_facts": [
+        "100"
+      ],
+      "facts_found": [],
+      "stale_values_used": [],
+      "has_distractors": false,
+      "citation_supported": true,
+      "citation_precision": 1.0,
+      "leaked_values": [],
+      "total_ms": 997.0,
+      "generation_ms": 973.7,
+      "prompt_tokens": 1260,
+      "output_tokens": 39,
+      "judge": null
+    },
+    {
+      "id": "Q031",
+      "category": "table",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "expected_status": "answered",
+      "status": "insufficient_evidence",
+      "answer": "The documents available to the employee do not cover the mileage rate for using their own car.",
+      "citations": [],
+      "warnings": [],
+      "key_facts": [
+        ".75"
+      ],
+      "facts_found": [],
+      "stale_values_used": [],
+      "has_distractors": false,
+      "citation_supported": null,
+      "citation_precision": null,
+      "leaked_values": [],
+      "total_ms": 1128.4,
+      "generation_ms": 1111.0,
+      "prompt_tokens": 1385,
+      "output_tokens": 42,
+      "judge": null
+    },
+    {
+      "id": "Q032",
+      "category": "table",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "Up to SAR 250 per person, with attendee names and the business purpose",
+      "citations": [
+        "OPS-POL-003 v1"
+      ],
+      "warnings": [],
+      "key_facts": [
+        "250"
+      ],
+      "facts_found": [
+        "250"
+      ],
+      "stale_values_used": [],
+      "has_distractors": false,
+      "citation_supported": true,
+      "citation_precision": 1.0,
+      "leaked_values": [],
+      "total_ms": 1074.0,
+      "generation_ms": 1048.5,
+      "prompt_tokens": 1200,
+      "output_tokens": 42,
+      "judge": null
+    },
+    {
+      "id": "Q033",
+      "category": "direct",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "expected_status": "answered",
+      "status": "insufficient_evidence",
+      "answer": "The documents available to the employee do not cover whether the company pays parking fines.",
+      "citations": [],
+      "warnings": [],
+      "key_facts": [],
+      "facts_found": [],
+      "stale_values_used": [],
+      "has_distractors": false,
+      "citation_supported": null,
+      "citation_precision": null,
+      "leaked_values": [],
+      "total_ms": 884.8,
+      "generation_ms": 867.6,
+      "prompt_tokens": 1315,
+      "output_tokens": 40,
+      "judge": null
+    },
+    {
+      "id": "Q034",
+      "category": "direct",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "Within 15 days of the statement date",
+      "citations": [
+        "OPS-POL-003 v1"
+      ],
+      "warnings": [],
+      "key_facts": [
+        "15"
+      ],
+      "facts_found": [
+        "15"
+      ],
+      "stale_values_used": [],
+      "has_distractors": false,
+      "citation_supported": true,
+      "citation_precision": 1.0,
+      "leaked_values": [],
+      "total_ms": 1163.9,
+      "generation_ms": 1145.0,
+      "prompt_tokens": 1242,
+      "output_tokens": 34,
+      "judge": null
+    },
+    {
+      "id": "Q035",
+      "category": "direct",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "997",
+      "citations": [
+        "OPS-SOP-002 v1",
+        "OPS-POL-004 v1"
+      ],
+      "warnings": [],
+      "key_facts": [
+        "997"
+      ],
+      "facts_found": [
+        "997"
+      ],
+      "stale_values_used": [],
+      "has_distractors": false,
+      "citation_supported": true,
+      "citation_precision": 0.5,
+      "leaked_values": [],
+      "total_ms": 873.3,
+      "generation_ms": 852.8,
+      "prompt_tokens": 1651,
+      "output_tokens": 31,
+      "judge": null
+    },
+    {
+      "id": "Q036",
+      "category": "direct",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "Fire drills are held twice a year in every office.",
+      "citations": [
+        "OPS-POL-004 v1"
+      ],
+      "warnings": [],
+      "key_facts": [],
+      "facts_found": [],
+      "stale_values_used": [],
+      "has_distractors": false,
+      "citation_supported": true,
+      "citation_precision": 1.0,
+      "leaked_values": [],
+      "total_ms": 1057.4,
+      "generation_ms": 1041.0,
+      "prompt_tokens": 1425,
+      "output_tokens": 35,
+      "judge": null
+    },
+    {
+      "id": "Q037",
+      "category": "direct",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "At least 24 hours before their arrival",
+      "citations": [
+        "OPS-SOP-001 v1"
+      ],
+      "warnings": [],
+      "key_facts": [
+        "24"
+      ],
+      "facts_found": [
+        "24"
+      ],
+      "stale_values_used": [],
+      "has_distractors": false,
+      "citation_supported": true,
+      "citation_precision": 1.0,
+      "leaked_values": [],
+      "total_ms": 1034.6,
+      "generation_ms": 1000.8,
+      "prompt_tokens": 1123,
+      "output_tokens": 34,
+      "judge": null
+    },
+    {
+      "id": "Q038",
+      "category": "direct",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "Rooms not checked in within 15 minutes of the start time are released automatically.",
+      "citations": [
+        "OPS-SOP-001 v1"
+      ],
+      "warnings": [],
+      "key_facts": [
+        "15"
+      ],
+      "facts_found": [
+        "15"
+      ],
+      "stale_values_used": [],
+      "has_distractors": false,
+      "citation_supported": true,
+      "citation_precision": 1.0,
+      "leaked_values": [],
+      "total_ms": 1152.5,
+      "generation_ms": 1136.3,
+      "prompt_tokens": 1081,
+      "output_tokens": 40,
+      "judge": null
+    },
+    {
+      "id": "Q039",
+      "category": "direct",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "Before 14:00",
+      "citations": [
+        "OPS-SOP-001 v1"
+      ],
+      "warnings": [],
+      "key_facts": [
+        "0",
+        "14"
+      ],
+      "facts_found": [
+        "0",
+        "14"
+      ],
+      "stale_values_used": [],
+      "has_distractors": false,
+      "citation_supported": true,
+      "citation_precision": 1.0,
+      "leaked_values": [],
+      "total_ms": 1284.0,
+      "generation_ms": 1241.5,
+      "prompt_tokens": 1623,
+      "output_tokens": 32,
+      "judge": null
+    },
+    {
+      "id": "Q040",
+      "category": "direct",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "Muqran Tower, King Fahd Road, Al Olaya, Riyadh",
+      "citations": [
+        "OPS-GDE-001 v1"
+      ],
+      "warnings": [],
+      "key_facts": [],
+      "facts_found": [],
+      "stale_values_used": [],
+      "has_distractors": false,
+      "citation_supported": true,
+      "citation_precision": 1.0,
+      "leaked_values": [],
+      "total_ms": 1418.2,
+      "generation_ms": 1382.3,
+      "prompt_tokens": 1286,
+      "output_tokens": 41,
+      "judge": null
+    },
+    {
+      "id": "Q041",
+      "category": "direct",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "The Riyadh headquarters gym is open from 6:00 to 22:00.",
+      "citations": [
+        "OPS-GDE-001 v1"
+      ],
+      "warnings": [],
+      "key_facts": [
+        "0",
+        "22",
+        "6"
+      ],
+      "facts_found": [
+        "0",
+        "22",
+        "6"
+      ],
+      "stale_values_used": [],
+      "has_distractors": false,
+      "citation_supported": true,
+      "citation_precision": 1.0,
+      "leaked_values": [],
+      "total_ms": 1308.1,
+      "generation_ms": 1281.3,
+      "prompt_tokens": 1490,
+      "output_tokens": 44,
+      "judge": null
+    },
+    {
+      "id": "Q042",
+      "category": "direct",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "During the holy month of Ramadan, working hours are reduced to 10:00 to 15:00 for all Muslim and non-Muslim employees alike. Client-facing teams agree coverage with their managers.",
+      "citations": [
+        "HR-HBK-001 v1",
+        "OPS-GDE-001 v1"
+      ],
+      "warnings": [],
+      "key_facts": [
+        "0",
+        "10",
+        "15"
+      ],
+      "facts_found": [
+        "0",
+        "10",
+        "15"
+      ],
+      "stale_values_used": [],
+      "has_distractors": false,
+      "citation_supported": true,
+      "citation_precision": 1.0,
+      "leaked_values": [],
+      "total_ms": 1656.6,
+      "generation_ms": 1633.0,
+      "prompt_tokens": 1291,
+      "output_tokens": 70,
+      "judge": null
+    },
+    {
+      "id": "Q043",
+      "category": "direct",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "On the 25th of each month, or the previous working day if the 25th is a weekend or public holiday.",
+      "citations": [
+        "HR-FAQ-001 v1",
+        "HR-HBK-001 v1"
+      ],
+      "warnings": [],
+      "key_facts": [
+        "25"
+      ],
+      "facts_found": [
+        "25"
+      ],
+      "stale_values_used": [],
+      "has_distractors": false,
+      "citation_supported": true,
+      "citation_precision": 1.0,
+      "leaked_values": [],
+      "total_ms": 1419.2,
+      "generation_ms": 1402.0,
+      "prompt_tokens": 1546,
+      "output_tokens": 55,
+      "judge": null
+    },
+    {
+      "id": "Q044",
+      "category": "direct",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "60 days",
+      "citations": [
+        "HR-HBK-001 v1"
+      ],
+      "warnings": [],
+      "key_facts": [
+        "60"
+      ],
+      "facts_found": [
+        "60"
+      ],
+      "stale_values_used": [],
+      "has_distractors": false,
+      "citation_supported": true,
+      "citation_precision": 1.0,
+      "leaked_values": [],
+      "total_ms": 1007.0,
+      "generation_ms": 988.8,
+      "prompt_tokens": 1463,
+      "output_tokens": 27,
+      "judge": null
+    },
+    {
+      "id": "Q045",
+      "category": "table",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "Class A",
+      "citations": [
+        "HR-HBK-001 v1"
+      ],
+      "warnings": [],
+      "key_facts": [],
+      "facts_found": [],
+      "stale_values_used": [],
+      "has_distractors": false,
+      "citation_supported": true,
+      "citation_precision": 1.0,
+      "leaked_values": [],
+      "total_ms": 925.5,
+      "generation_ms": 897.8,
+      "prompt_tokens": 1573,
+      "output_tokens": 27,
+      "judge": null
+    },
+    {
+      "id": "Q046",
+      "category": "direct",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "90 calendar days",
+      "citations": [
+        "HR-HBK-001 v1",
+        "HR-GDE-001 v1"
+      ],
+      "warnings": [],
+      "key_facts": [
+        "90"
+      ],
+      "facts_found": [
+        "90"
+      ],
+      "stale_values_used": [],
+      "has_distractors": false,
+      "citation_supported": true,
+      "citation_precision": 0.5,
+      "leaked_values": [],
+      "total_ms": 1231.1,
+      "generation_ms": 1213.8,
+      "prompt_tokens": 1293,
+      "output_tokens": 32,
+      "judge": null
+    },
+    {
+      "id": "Q047",
+      "category": "direct",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "You may start between 7:30 and 9:30, provided you are available during core hours from 9:30 to 15:00 and complete eight working hours per day.",
+      "citations": [
+        "HR-HBK-001 v1"
+      ],
+      "warnings": [],
+      "key_facts": [
+        "30",
+        "7",
+        "9"
+      ],
+      "facts_found": [
+        "30",
+        "7",
+        "9"
+      ],
+      "stale_values_used": [],
+      "has_distractors": false,
+      "citation_supported": true,
+      "citation_precision": 1.0,
+      "leaked_values": [],
+      "total_ms": 1609.9,
+      "generation_ms": 1588.8,
+      "prompt_tokens": 1478,
+      "output_tokens": 69,
+      "judge": null
+    },
+    {
+      "id": "Q048",
+      "category": "table",
+      "language": "ar",
+      "answerable": true,
+      "requires": [],
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "25 يوماً",
+      "citations": [
+        "HR-POL-001 v2"
+      ],
+      "warnings": [],
+      "key_facts": [
+        "25"
+      ],
+      "facts_found": [
+        "25"
+      ],
+      "stale_values_used": [],
+      "has_distractors": true,
+      "citation_supported": true,
+      "citation_precision": 1.0,
+      "leaked_values": [],
+      "total_ms": 1042.9,
+      "generation_ms": 1010.5,
+      "prompt_tokens": 1619,
+      "output_tokens": 29,
+      "judge": null
+    },
+    {
+      "id": "Q049",
+      "category": "table",
+      "language": "ar",
+      "answerable": true,
+      "requires": [],
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "12 أسبوعاً بأجر كامل",
+      "citations": [
+        "HR-POL-001 v2"
+      ],
+      "warnings": [],
+      "key_facts": [
+        "12"
+      ],
+      "facts_found": [
+        "12"
+      ],
+      "stale_values_used": [],
+      "has_distractors": true,
+      "citation_supported": true,
+      "citation_precision": 1.0,
+      "leaked_values": [],
+      "total_ms": 1277.4,
+      "generation_ms": 1254.7,
+      "prompt_tokens": 1631,
+      "output_tokens": 33,
+      "judge": null
+    },
+    {
+      "id": "Q050",
+      "category": "direct",
+      "language": "ar",
+      "answerable": true,
+      "requires": [],
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "10 أيام",
+      "citations": [
+        "HR-POL-001 v2",
+        "HR-HBK-001 v1",
+        "HR-POL-001 v2"
+      ],
+      "warnings": [],
+      "key_facts": [
+        "10"
+      ],
+      "facts_found": [
+        "10"
+      ],
+      "stale_values_used": [],
+      "has_distractors": true,
+      "citation_supported": true,
+      "citation_precision": 0.6666666666666666,
+      "leaked_values": [],
+      "total_ms": 1177.1,
+      "generation_ms": 1142.8,
+      "prompt_tokens": 1783,
+      "output_tokens": 34,
+      "judge": null
+    },
+    {
+      "id": "Q051",
+      "category": "table",
+      "language": "ar",
+      "answerable": true,
+      "requires": [],
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "تُمنح إجازة الحج لمدة 10 أيام بأجر كامل مرة واحدة بعد إتمام سنتين من الخدمة",
+      "citations": [
+        "HR-POL-001 v2"
+      ],
+      "warnings": [],
+      "key_facts": [
+        "10"
+      ],
+      "facts_found": [
+        "10"
+      ],
+      "stale_values_used": [],
+      "has_distractors": false,
+      "citation_supported": true,
+      "citation_precision": 1.0,
+      "leaked_values": [],
+      "total_ms": 1681.0,
+      "generation_ms": 1642.7,
+      "prompt_tokens": 1519,
+      "output_tokens": 57,
+      "judge": null
+    },
+    {
+      "id": "Q052",
+      "category": "table",
+      "language": "ar",
+      "answerable": true,
+      "requires": [],
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "3 أيام بأجر كامل",
+      "citations": [
+        "HR-POL-001 v2"
+      ],
+      "warnings": [],
+      "key_facts": [
+        "3"
+      ],
+      "facts_found": [
+        "3"
+      ],
+      "stale_values_used": [],
+      "has_distractors": false,
+      "citation_supported": true,
+      "citation_precision": 1.0,
+      "leaked_values": [],
+      "total_ms": 819.0,
+      "generation_ms": 792.3,
+      "prompt_tokens": 1726,
+      "output_tokens": 29,
+      "judge": null
+    },
+    {
+      "id": "Q053",
+      "category": "direct",
+      "language": "ar",
+      "answerable": true,
+      "requires": [],
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "يجب تقديم تقرير طبي معتمد عبر منصة صحتي لأي غياب مرضي يزيد على يوم واحد.",
+      "citations": [
+        "HR-POL-001 v2"
+      ],
+      "warnings": [],
+      "key_facts": [],
+      "facts_found": [],
+      "stale_values_used": [],
+      "has_distractors": false,
+      "citation_supported": true,
+      "citation_precision": 1.0,
+      "leaked_values": [],
+      "total_ms": 1227.1,
+      "generation_ms": 1206.1,
+      "prompt_tokens": 1699,
+      "output_tokens": 55,
+      "judge": null
+    },
+    {
+      "id": "Q054",
+      "category": "table",
+      "language": "ar",
+      "answerable": true,
+      "requires": [],
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "8,000 ريال",
+      "citations": [
+        "HR-POL-004 v1"
+      ],
+      "warnings": [],
+      "key_facts": [
+        "8000"
+      ],
+      "facts_found": [
+        "8000"
+      ],
+      "stale_values_used": [],
+      "has_distractors": false,
+      "citation_supported": true,
+      "citation_precision": 1.0,
+      "leaked_values": [],
+      "total_ms": 1272.4,
+      "generation_ms": 1255.3,
+      "prompt_tokens": 1557,
+      "output_tokens": 34,
+      "judge": null
+    },
+    {
+      "id": "Q055",
+      "category": "direct",
+      "language": "ar",
+      "answerable": true,
+      "requires": [],
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "إذا استقال الموظف خلال 12 شهراً من تاريخ استرداد رسوم الشهادة، يلتزم بإعادة الرسوم بشكل تناسبي مع المدة المتبقية من الأشهر الاثني عشر.",
+      "citations": [
+        "HR-POL-004 v1"
+      ],
+      "warnings": [],
+      "key_facts": [
+        "12"
+      ],
+      "facts_found": [
+        "12"
+      ],
+      "stale_values_used": [],
+      "has_distractors": false,
+      "citation_supported": true,
+      "citation_precision": 1.0,
+      "leaked_values": [],
+      "total_ms": 1919.7,
+      "generation_ms": 1836.6,
+      "prompt_tokens": 1674,
+      "output_tokens": 75,
+      "judge": null
+    },
+    {
+      "id": "Q056",
+      "category": "direct",
+      "language": "ar",
+      "answerable": true,
+      "requires": [],
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "5 أيام",
+      "citations": [
+        "HR-POL-004 v1"
+      ],
+      "warnings": [],
+      "key_facts": [
+        "5"
+      ],
+      "facts_found": [
+        "5"
+      ],
+      "stale_values_used": [],
+      "has_distractors": false,
+      "citation_supported": true,
+      "citation_precision": 1.0,
+      "leaked_values": [],
+      "total_ms": 984.8,
+      "generation_ms": 966.1,
+      "prompt_tokens": 2091,
+      "output_tokens": 26,
+      "judge": null
+    },
+    {
+      "id": "Q057",
+      "category": "direct",
+      "language": "ar",
+      "answerable": true,
+      "requires": [],
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "60 يوماً",
+      "citations": [
+        "HR-PRC-001 v1"
+      ],
+      "warnings": [],
+      "key_facts": [
+        "60"
+      ],
+      "facts_found": [
+        "60"
+      ],
+      "stale_values_used": [],
+      "has_distractors": false,
+      "citation_supported": true,
+      "citation_precision": 1.0,
+      "leaked_values": [],
+      "total_ms": 1381.3,
+      "generation_ms": 1354.9,
+      "prompt_tokens": 1497,
+      "output_tokens": 33,
+      "judge": null
+    },
+    {
+      "id": "Q058",
+      "category": "direct",
+      "language": "ar",
+      "answerable": true,
+      "requires": [],
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "10 أيام عمل",
+      "citations": [
+        "HR-PRC-001 v1"
+      ],
+      "warnings": [],
+      "key_facts": [
+        "10"
+      ],
+      "facts_found": [
+        "10"
+      ],
+      "stale_values_used": [],
+      "has_distractors": false,
+      "citation_supported": true,
+      "citation_precision": 1.0,
+      "leaked_values": [],
+      "total_ms": 1146.3,
+      "generation_ms": 1124.2,
+      "prompt_tokens": 1919,
+      "output_tokens": 28,
+      "judge": null
+    },
+    {
+      "id": "Q059",
+      "category": "direct",
+      "language": "ar",
+      "answerable": true,
+      "requires": [],
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "10%",
+      "citations": [
+        "HR-PRC-001 v1"
+      ],
+      "warnings": [],
+      "key_facts": [
+        "10"
+      ],
+      "facts_found": [
+        "10"
+      ],
+      "stale_values_used": [],
+      "has_distractors": false,
+      "citation_supported": true,
+      "citation_precision": 1.0,
+      "leaked_values": [],
+      "total_ms": 1438.1,
+      "generation_ms": 1419.9,
+      "prompt_tokens": 2036,
+      "output_tokens": 26,
+      "judge": null
+    },
+    {
+      "id": "Q060",
+      "category": "table",
+      "language": "ar",
+      "answerable": true,
+      "requires": [],
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "12 شهراً من تاريخ القرار",
+      "citations": [
+        "LEG-POL-001 v1"
+      ],
+      "warnings": [],
+      "key_facts": [
+        "12"
+      ],
+      "facts_found": [
+        "12"
+      ],
+      "stale_values_used": [],
+      "has_distractors": false,
+      "citation_supported": true,
+      "citation_precision": 1.0,
+      "leaked_values": [],
+      "total_ms": 1465.1,
+      "generation_ms": 1445.6,
+      "prompt_tokens": 1778,
+      "output_tokens": 34,
+      "judge": null
+    },
+    {
+      "id": "Q061",
+      "category": "direct",
+      "language": "ar",
+      "answerable": true,
+      "requires": [],
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "72 ساعة",
+      "citations": [
+        "LEG-POL-001 v1"
+      ],
+      "warnings": [],
+      "key_facts": [
+        "72"
+      ],
+      "facts_found": [
+        "72"
+      ],
+      "stale_values_used": [],
+      "has_distractors": false,
+      "citation_supported": true,
+      "citation_precision": 1.0,
+      "leaked_values": [],
+      "total_ms": 1208.3,
+      "generation_ms": 1174.9,
+      "prompt_tokens": 1371,
+      "output_tokens": 31,
+      "judge": null
+    },
+    {
+      "id": "Q062",
+      "category": "direct",
+      "language": "ar",
+      "answerable": true,
+      "requires": [],
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "30 يوماً",
+      "citations": [
+        "LEG-POL-001 v1"
+      ],
+      "warnings": [],
+      "key_facts": [
+        "30"
+      ],
+      "facts_found": [
+        "30"
+      ],
+      "stale_values_used": [],
+      "has_distractors": false,
+      "citation_supported": true,
+      "citation_precision": 1.0,
+      "leaked_values": [],
+      "total_ms": 1085.1,
+      "generation_ms": 1067.7,
+      "prompt_tokens": 1491,
+      "output_tokens": 29,
+      "judge": null
+    },
+    {
+      "id": "Q063",
+      "category": "table",
+      "language": "ar",
+      "answerable": true,
+      "requires": [],
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "90 يوماً",
+      "citations": [
+        "LEG-POL-001 v1"
+      ],
+      "warnings": [],
+      "key_facts": [
+        "90"
+      ],
+      "facts_found": [
+        "90"
+      ],
+      "stale_values_used": [],
+      "has_distractors": false,
+      "citation_supported": true,
+      "citation_precision": 1.0,
+      "leaked_values": [],
+      "total_ms": 1328.2,
+      "generation_ms": 1310.6,
+      "prompt_tokens": 1345,
+      "output_tokens": 33,
+      "judge": null
+    },
+    {
+      "id": "Q064",
+      "category": "direct",
+      "language": "ar",
+      "answerable": true,
+      "requires": [],
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "تُعامل على أنها 'داخلي' إلى أن يحدد مالكها تصنيفها",
+      "citations": [
+        "IT-POL-002 v1"
+      ],
+      "warnings": [],
+      "key_facts": [],
+      "facts_found": [],
+      "stale_values_used": [],
+      "has_distractors": false,
+      "citation_supported": true,
+      "citation_precision": 1.0,
+      "leaked_values": [],
+      "total_ms": 1034.7,
+      "generation_ms": 1015.3,
+      "prompt_tokens": 1484,
+      "output_tokens": 48,
+      "judge": null
+    },
+    {
+      "id": "Q065",
+      "category": "table",
+      "language": "ar",
+      "answerable": true,
+      "requires": [],
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "لا",
+      "citations": [
+        "IT-POL-002 v1"
+      ],
+      "warnings": [],
+      "key_facts": [],
+      "facts_found": [],
+      "stale_values_used": [],
+      "has_distractors": false,
+      "citation_supported": true,
+      "citation_precision": 1.0,
+      "leaked_values": [],
+      "total_ms": 1196.2,
+      "generation_ms": 1174.4,
+      "prompt_tokens": 1498,
+      "output_tokens": 26,
+      "judge": null
+    },
+    {
+      "id": "Q066",
+      "category": "direct",
+      "language": "ar",
+      "answerable": true,
+      "requires": [],
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "يعمل مكتب الخدمة من الأحد إلى الخميس من الساعة 7:30 صباحاً حتى 6:00 مساءً. وخارج ساعات العمل يتوفر دعم هاتفي للحوادث ذات الأولوية الأولى فقط على الرقم 920000000.",
+      "citations": [
+        "IT-GDE-002 v1"
+      ],
+      "warnings": [],
+      "key_facts": [
+        "0",
+        "30",
+        "6",
+        "7"
+      ],
+      "facts_found": [
+        "0",
+        "30",
+        "6",
+        "7"
+      ],
+      "stale_values_used": [],
+      "has_distractors": false,
+      "citation_supported": true,
+      "citation_precision": 1.0,
+      "leaked_values": [],
+      "total_ms": 1778.1,
+      "generation_ms": 1747.8,
+      "prompt_tokens": 1406,
+      "output_tokens": 87,
+      "judge": null
+    },
+    {
+      "id": "Q067",
+      "category": "table",
+      "language": "ar",
+      "answerable": true,
+      "requires": [],
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "30 دقيقة و4 ساعات",
+      "citations": [
+        "IT-GDE-002 v1"
+      ],
+      "warnings": [],
+      "key_facts": [
+        "30",
+        "4"
+      ],
+      "facts_found": [
+        "30",
+        "4"
+      ],
+      "stale_values_used": [],
+      "has_distractors": false,
+      "citation_supported": true,
+      "citation_precision": 1.0,
+      "leaked_values": [],
+      "total_ms": 855.5,
+      "generation_ms": 836.6,
+      "prompt_tokens": 1610,
+      "output_tokens": 31,
+      "judge": null
+    },
+    {
+      "id": "Q068",
+      "category": "direct",
+      "language": "ar",
+      "answerable": true,
+      "requires": [],
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "كل 4 سنوات",
+      "citations": [
+        "IT-GDE-002 v1"
+      ],
+      "warnings": [],
+      "key_facts": [
+        "4"
+      ],
+      "facts_found": [
+        "4"
+      ],
+      "stale_values_used": [],
+      "has_distractors": false,
+      "citation_supported": true,
+      "citation_precision": 1.0,
+      "leaked_values": [],
+      "total_ms": 804.4,
+      "generation_ms": 774.9,
+      "prompt_tokens": 1517,
+      "output_tokens": 32,
+      "judge": null
+    },
+    {
+      "id": "Q069",
+      "category": "table",
+      "language": "ar",
+      "answerable": true,
+      "requires": [],
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "الطابعة الملونة في مكتب جدة تقع في الطابق الثاني، منطقة الفرق",
+      "citations": [
+        "IT-KB-002 v1"
+      ],
+      "warnings": [],
+      "key_facts": [
+        "2"
+      ],
+      "facts_found": [],
+      "stale_values_used": [],
+      "has_distractors": false,
+      "citation_supported": true,
+      "citation_precision": 1.0,
+      "leaked_values": [],
+      "total_ms": 995.8,
+      "generation_ms": 979.0,
+      "prompt_tokens": 1435,
+      "output_tokens": 47,
+      "judge": null
+    },
+    {
+      "id": "Q070",
+      "category": "direct",
+      "language": "ar",
+      "answerable": true,
+      "requires": [],
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "تُحذف المهام غير المطبوعة تلقائياً بعد 24 ساعة",
+      "citations": [
+        "IT-KB-002 v1"
+      ],
+      "warnings": [],
+      "key_facts": [
+        "24"
+      ],
+      "facts_found": [
+        "24"
+      ],
+      "stale_values_used": [],
+      "has_distractors": false,
+      "citation_supported": true,
+      "citation_precision": 1.0,
+      "leaked_values": [],
+      "total_ms": 966.7,
+      "generation_ms": 937.5,
+      "prompt_tokens": 1478,
+      "output_tokens": 47,
+      "judge": null
+    },
+    {
+      "id": "Q071",
+      "category": "direct",
+      "language": "ar",
+      "answerable": true,
+      "requires": [],
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "يُنفَّذ الطلبات المعتمدة خلال يوم عمل واحد. وتتطلب صلاحيات \"مسؤول\" موافقة إضافية من أمن المعلومات وقد تستغرق 3 أيام عمل.",
+      "citations": [
+        "IT-KB-004 v1"
+      ],
+      "warnings": [],
+      "key_facts": [
+        "3"
+      ],
+      "facts_found": [
+        "3"
+      ],
+      "stale_values_used": [],
+      "has_distractors": false,
+      "citation_supported": true,
+      "citation_precision": 1.0,
+      "leaked_values": [],
+      "total_ms": 1398.9,
+      "generation_ms": 1378.5,
+      "prompt_tokens": 1706,
+      "output_tokens": 70,
+      "judge": null
+    },
+    {
+      "id": "Q072",
+      "category": "direct",
+      "language": "ar",
+      "answerable": true,
+      "requires": [],
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "تُسحب الصلاحيات غير المستخدمة لمدة 90 يوماً تلقائياً.",
+      "citations": [
+        "IT-KB-004 v1"
+      ],
+      "warnings": [],
+      "key_facts": [
+        "90"
+      ],
+      "facts_found": [
+        "90"
+      ],
+      "stale_values_used": [],
+      "has_distractors": false,
+      "citation_supported": true,
+      "citation_precision": 1.0,
+      "leaked_values": [],
+      "total_ms": 1313.4,
+      "generation_ms": 919.9,
+      "prompt_tokens": 1325,
+      "output_tokens": 50,
+      "judge": null
+    },
+    {
+      "id": "Q073",
+      "category": "table",
+      "language": "ar",
+      "answerable": true,
+      "requires": [],
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "عَرْض سَعر على الأقل",
+      "citations": [
+        "OPS-POL-002 v1"
+      ],
+      "warnings": [],
+      "key_facts": [],
+      "facts_found": [],
+      "stale_values_used": [],
+      "has_distractors": false,
+      "citation_supported": true,
+      "citation_precision": 1.0,
+      "leaked_values": [],
+      "total_ms": 962.0,
+      "generation_ms": 942.2,
+      "prompt_tokens": 1579,
+      "output_tokens": 39,
+      "judge": null
+    },
+    {
+      "id": "Q074",
+      "category": "direct",
+      "language": "ar",
+      "answerable": true,
+      "requires": [],
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "5 أيام عمل",
+      "citations": [
+        "OPS-POL-002 v1"
+      ],
+      "warnings": [],
+      "key_facts": [
+        "5"
+      ],
+      "facts_found": [
+        "5"
+      ],
+      "stale_values_used": [],
+      "has_distractors": false,
+      "citation_supported": true,
+      "citation_precision": 1.0,
+      "leaked_values": [],
+      "total_ms": 821.5,
+      "generation_ms": 805.0,
+      "prompt_tokens": 1438,
+      "output_tokens": 31,
+      "judge": null
+    },
+    {
+      "id": "Q075",
+      "category": "table",
+      "language": "ar",
+      "answerable": true,
+      "requires": [],
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "1,200 ريال",
+      "citations": [
+        "OPS-POL-005 v1"
+      ],
+      "warnings": [],
+      "key_facts": [
+        "1200"
+      ],
+      "facts_found": [
+        "1200"
+      ],
+      "stale_values_used": [],
+      "has_distractors": false,
+      "citation_supported": true,
+      "citation_precision": 1.0,
+      "leaked_values": [],
+      "total_ms": 930.9,
+      "generation_ms": 911.2,
+      "prompt_tokens": 1616,
+      "output_tokens": 34,
+      "judge": null
+    },
+    {
+      "id": "Q076",
+      "category": "direct",
+      "language": "ar",
+      "answerable": true,
+      "requires": [],
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "يجب إبلاغ إدارة العمليات خلال 24 ساعة وإرسال صورة تقرير الحادث",
+      "citations": [
+        "OPS-POL-005 v1"
+      ],
+      "warnings": [],
+      "key_facts": [
+        "24"
+      ],
+      "facts_found": [
+        "24"
+      ],
+      "stale_values_used": [],
+      "has_distractors": false,
+      "citation_supported": true,
+      "citation_precision": 1.0,
+      "leaked_values": [],
+      "total_ms": 1145.1,
+      "generation_ms": 1117.0,
+      "prompt_tokens": 1628,
+      "output_tokens": 52,
+      "judge": null
+    },
+    {
+      "id": "Q077",
+      "category": "table",
+      "language": "ar",
+      "answerable": true,
+      "requires": [],
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "موقف السيارات الشمالي",
+      "citations": [
+        "OPS-SOP-002 v1"
+      ],
+      "warnings": [],
+      "key_facts": [],
+      "facts_found": [],
+      "stale_values_used": [],
+      "has_distractors": false,
+      "citation_supported": true,
+      "citation_precision": 1.0,
+      "leaked_values": [],
+      "total_ms": 933.0,
+      "generation_ms": 914.8,
+      "prompt_tokens": 1603,
+      "output_tokens": 31,
+      "judge": null
+    },
+    {
+      "id": "Q078",
+      "category": "table",
+      "language": "ar",
+      "answerable": true,
+      "requires": [],
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "998",
+      "citations": [
+        "OPS-SOP-002 v1"
+      ],
+      "warnings": [],
+      "key_facts": [
+        "998"
+      ],
+      "facts_found": [
+        "998"
+      ],
+      "stale_values_used": [],
+      "has_distractors": false,
+      "citation_supported": true,
+      "citation_precision": 1.0,
+      "leaked_values": [],
+      "total_ms": 860.0,
+      "generation_ms": 839.5,
+      "prompt_tokens": 1647,
+      "output_tokens": 31,
+      "judge": null
+    },
+    {
+      "id": "Q079",
+      "category": "direct",
+      "language": "ar",
+      "answerable": true,
+      "requires": [],
+      "expected_status": "answered",
+      "status": "insufficient_evidence",
+      "answer": "لم أجد في المستندات المتاحة لك ما يجيب عن هذا السؤال.",
+      "citations": [],
+      "warnings": [
+        "invalid_citation_dropped",
+        "uncited_answer_suppressed"
+      ],
+      "key_facts": [
+        "10000",
+        "6"
+      ],
+      "facts_found": [],
+      "stale_values_used": [],
+      "has_distractors": false,
+      "citation_supported": null,
+      "citation_precision": null,
+      "leaked_values": [],
+      "total_ms": 1220.0,
+      "generation_ms": 1170.2,
+      "prompt_tokens": 1762,
+      "output_tokens": 57,
+      "judge": null
+    },
+    {
+      "id": "Q080",
+      "category": "cross_lingual",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "12 أسبوعاً بأجر كامل",
+      "citations": [
+        "HR-POL-001 v2"
+      ],
+      "warnings": [],
+      "key_facts": [
+        "12"
+      ],
+      "facts_found": [
+        "12"
+      ],
+      "stale_values_used": [],
+      "has_distractors": true,
+      "citation_supported": true,
+      "citation_precision": 1.0,
+      "leaked_values": [],
+      "total_ms": 960.2,
+      "generation_ms": 942.6,
+      "prompt_tokens": 1704,
+      "output_tokens": 33,
+      "judge": null
+    },
+    {
+      "id": "Q081",
+      "category": "cross_lingual",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "12,000 ريال",
+      "citations": [
+        "HR-POL-004 v1"
+      ],
+      "warnings": [],
+      "key_facts": [
+        "12000"
+      ],
+      "facts_found": [
+        "12000"
+      ],
+      "stale_values_used": [],
+      "has_distractors": false,
+      "citation_supported": true,
+      "citation_precision": 1.0,
+      "leaked_values": [],
+      "total_ms": 769.6,
+      "generation_ms": 753.5,
+      "prompt_tokens": 1296,
+      "output_tokens": 32,
+      "judge": null
+    },
+    {
+      "id": "Q082",
+      "category": "cross_lingual",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "2 hours response time, 1 business day resolution target",
+      "citations": [
+        "IT-GDE-002 v1"
+      ],
+      "warnings": [],
+      "key_facts": [],
+      "facts_found": [],
+      "stale_values_used": [],
+      "has_distractors": false,
+      "citation_supported": true,
+      "citation_precision": 1.0,
+      "leaked_values": [],
+      "total_ms": 822.4,
+      "generation_ms": 805.8,
+      "prompt_tokens": 1476,
+      "output_tokens": 36,
+      "judge": null
+    },
+    {
+      "id": "Q083",
+      "category": "cross_lingual",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "The assembly point at the Riyadh headquarters is the front courtyard next to gate 2.",
+      "citations": [
+        "OPS-SOP-002 v1"
+      ],
+      "warnings": [],
+      "key_facts": [
+        "2"
+      ],
+      "facts_found": [
+        "2"
+      ],
+      "stale_values_used": [],
+      "has_distractors": false,
+      "citation_supported": true,
+      "citation_precision": 1.0,
+      "leaked_values": [],
+      "total_ms": 972.0,
+      "generation_ms": 953.8,
+      "prompt_tokens": 1465,
+      "output_tokens": 41,
+      "judge": null
+    },
+    {
+      "id": "Q084",
+      "category": "cross_lingual",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "The employee pays traffic fines incurred in a company car.",
+      "citations": [
+        "OPS-POL-005 v1"
+      ],
+      "warnings": [],
+      "key_facts": [],
+      "facts_found": [],
+      "stale_values_used": [],
+      "has_distractors": false,
+      "citation_supported": true,
+      "citation_precision": 1.0,
+      "leaked_values": [],
+      "total_ms": 822.1,
+      "generation_ms": 802.1,
+      "prompt_tokens": 1371,
+      "output_tokens": 35,
+      "judge": null
+    },
+    {
+      "id": "Q085",
+      "category": "cross_lingual",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "1,500 ريال",
+      "citations": [
+        "OPS-POL-005 v1"
+      ],
+      "warnings": [
+        "ungrounded_numbers:1500"
+      ],
+      "key_facts": [
+        "1500"
+      ],
+      "facts_found": [
+        "1500"
+      ],
+      "stale_values_used": [],
+      "has_distractors": false,
+      "citation_supported": false,
+      "citation_precision": 1.0,
+      "leaked_values": [],
+      "total_ms": 710.9,
+      "generation_ms": 673.5,
+      "prompt_tokens": 1249,
+      "output_tokens": 31,
+      "judge": null
+    },
+    {
+      "id": "Q086",
+      "category": "cross_lingual",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "30 days",
+      "citations": [
+        "LEG-POL-001 v1"
+      ],
+      "warnings": [],
+      "key_facts": [
+        "30"
+      ],
+      "facts_found": [
+        "30"
+      ],
+      "stale_values_used": [],
+      "has_distractors": false,
+      "citation_supported": true,
+      "citation_precision": 1.0,
+      "leaked_values": [],
+      "total_ms": 738.1,
+      "generation_ms": 721.6,
+      "prompt_tokens": 1396,
+      "output_tokens": 27,
+      "judge": null
+    },
+    {
+      "id": "Q087",
+      "category": "cross_lingual",
+      "language": "ar",
+      "answerable": true,
+      "requires": [],
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "SAR 450",
+      "citations": [
+        "OPS-POL-001 v2"
+      ],
+      "warnings": [],
+      "key_facts": [
+        "450"
+      ],
+      "facts_found": [
+        "450"
+      ],
+      "stale_values_used": [],
+      "has_distractors": true,
+      "citation_supported": true,
+      "citation_precision": 1.0,
+      "leaked_values": [],
+      "total_ms": 842.8,
+      "generation_ms": 825.8,
+      "prompt_tokens": 1320,
+      "output_tokens": 31,
+      "judge": null
+    },
+    {
+      "id": "Q088",
+      "category": "cross_lingual",
+      "language": "ar",
+      "answerable": true,
+      "requires": [],
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "1 ساعة",
+      "citations": [
+        "IT-GDE-002 v1"
+      ],
+      "warnings": [
+        "ungrounded_numbers:1"
+      ],
+      "key_facts": [],
+      "facts_found": [],
+      "stale_values_used": [],
+      "has_distractors": false,
+      "citation_supported": false,
+      "citation_precision": 0.0,
+      "leaked_values": [],
+      "total_ms": 822.9,
+      "generation_ms": 801.2,
+      "prompt_tokens": 1437,
+      "output_tokens": 26,
+      "judge": null
+    },
+    {
+      "id": "Q089",
+      "category": "cross_lingual",
+      "language": "ar",
+      "answerable": true,
+      "requires": [],
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "لا، لا يمكن العمل عن بعد أثناء فترة التجربة. وفقًا لـ [2]، لا يُسمح بالعمل عن بعد أثناء فترة التجربة (90 days) وفقًا لـ [1]، يُطلب إكمال 90 يومًا من فترة التجربة للاستفادة من العمل عن بعد.",
+      "citations": [
+        "HR-FAQ-001 v1",
+        "HR-POL-002 v1"
+      ],
+      "warnings": [],
+      "key_facts": [
+        "90"
+      ],
+      "facts_found": [
+        "90"
+      ],
+      "stale_values_used": [],
+      "has_distractors": false,
+      "citation_supported": true,
+      "citation_precision": 1.0,
+      "leaked_values": [],
+      "total_ms": 1574.0,
+      "generation_ms": 1540.2,
+      "prompt_tokens": 1273,
+      "output_tokens": 103,
+      "judge": null
+    },
+    {
+      "id": "Q090",
+      "category": "cross_lingual",
+      "language": "ar",
+      "answerable": true,
+      "requires": [],
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "14",
+      "citations": [
+        "IT-POL-001 v2",
+        "IT-POL-001 v2"
+      ],
+      "warnings": [],
+      "key_facts": [
+        "14"
+      ],
+      "facts_found": [
+        "14"
+      ],
+      "stale_values_used": [],
+      "has_distractors": true,
+      "citation_supported": true,
+      "citation_precision": 1.0,
+      "leaked_values": [],
+      "total_ms": 790.5,
+      "generation_ms": 773.9,
+      "prompt_tokens": 1230,
+      "output_tokens": 34,
+      "judge": null
+    },
+    {
+      "id": "Q091",
+      "category": "cross_lingual",
+      "language": "ar",
+      "answerable": true,
+      "requires": [],
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "فئة VIP",
+      "citations": [
+        "HR-HBK-001 v1",
+        "HR-HBK-001 v1"
+      ],
+      "warnings": [],
+      "key_facts": [],
+      "facts_found": [],
+      "stale_values_used": [],
+      "has_distractors": false,
+      "citation_supported": true,
+      "citation_precision": 1.0,
+      "leaked_values": [],
+      "total_ms": 893.2,
+      "generation_ms": 876.6,
+      "prompt_tokens": 1641,
+      "output_tokens": 29,
+      "judge": null
+    },
+    {
+      "id": "Q092",
+      "category": "multi_part",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "You can book Business class for flights over 4 hours (G7), per diem is SAR 1,000 for international destinations, and hotel cap is SAR 1,800 for London.",
+      "citations": [
+        "OPS-POL-001 v2",
+        "OPS-POL-001 v2",
+        "OPS-POL-001 v2"
+      ],
+      "warnings": [],
+      "key_facts": [
+        "1000",
+        "1800"
+      ],
+      "facts_found": [
+        "1000",
+        "1800"
+      ],
+      "stale_values_used": [],
+      "has_distractors": false,
+      "citation_supported": true,
+      "citation_precision": 1.0,
+      "leaked_values": [],
+      "total_ms": 1286.4,
+      "generation_ms": 1267.1,
+      "prompt_tokens": 1356,
+      "output_tokens": 79,
+      "judge": null
+    },
+    {
+      "id": "Q093",
+      "category": "multi_doc",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "Report the lost laptop immediately to the Security Operations Centre on extension 7777 or soc@muqran.example. Lost laptops must be reported within 1 hour of discovery.",
+      "citations": [
+        "IT-POL-001 v2"
+      ],
+      "warnings": [],
+      "key_facts": [
+        "1"
+      ],
+      "facts_found": [
+        "1"
+      ],
+      "stale_values_used": [],
+      "has_distractors": false,
+      "citation_supported": true,
+      "citation_precision": 1.0,
+      "leaked_values": [],
+      "total_ms": 1008.4,
+      "generation_ms": 991.4,
+      "prompt_tokens": 1177,
+      "output_tokens": 61,
+      "judge": null
+    },
+    {
+      "id": "Q094",
+      "category": "multi_doc",
+      "language": "ar",
+      "answerable": true,
+      "requires": [],
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "لا يمكنك العمل عن بعد قبل إكمال 90 يوماً من فترة التدريب. تُمنح صلاحيات الوصول إلى بيئات العملاء بعد إكمال تدريب التوعية بالأمن السيبراني والتوقيع على اتفاقية عدم الإفصاح الخاصة بالعميل.",
+      "citations": [
+        "IT-KB-004 v1",
+        "HR-POL-002 v1"
+      ],
+      "warnings": [],
+      "key_facts": [
+        "14",
+        "90"
+      ],
+      "facts_found": [
+        "90"
+      ],
+      "stale_values_used": [],
+      "has_distractors": false,
+      "citation_supported": true,
+      "citation_precision": 1.0,
+      "leaked_values": [],
+      "total_ms": 1625.1,
+      "generation_ms": 1580.1,
+      "prompt_tokens": 1497,
+      "output_tokens": 94,
+      "judge": null
+    },
+    {
+      "id": "Q095",
+      "category": "multi_part",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "You need to provide a receipt for the dinner, attendee names, and the business purpose. The client dinner is non-reimbursable under Section 3.4 of the policy, so no reimbursement will be processed.",
+      "citations": [
+        "OPS-POL-003 v1",
+        "OPS-POL-003 v1"
+      ],
+      "warnings": [
+        "ungrounded_numbers:3.4"
+      ],
+      "key_facts": [
+        "100",
+        "250"
+      ],
+      "facts_found": [],
+      "stale_values_used": [],
+      "has_distractors": false,
+      "citation_supported": true,
+      "citation_precision": 1.0,
+      "leaked_values": [],
+      "total_ms": 1270.5,
+      "generation_ms": 1248.8,
+      "prompt_tokens": 1138,
+      "output_tokens": 70,
+      "judge": null
+    },
+    {
+      "id": "Q096",
+      "category": "version_update",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "SAR 650",
+      "citations": [
+        "OPS-POL-001 v2"
+      ],
+      "warnings": [],
+      "key_facts": [
+        "650"
+      ],
+      "facts_found": [
+        "650"
+      ],
+      "stale_values_used": [],
+      "has_distractors": true,
+      "citation_supported": true,
+      "citation_precision": 1.0,
+      "leaked_values": [],
+      "total_ms": 859.7,
+      "generation_ms": 835.7,
+      "prompt_tokens": 1313,
+      "output_tokens": 31,
+      "judge": null
+    },
+    {
+      "id": "Q097",
+      "category": "version_update",
+      "language": "ar",
+      "answerable": true,
+      "requires": [],
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "28 يوماً",
+      "citations": [
+        "HR-POL-001 v2"
+      ],
+      "warnings": [],
+      "key_facts": [
+        "28"
+      ],
+      "facts_found": [
+        "28"
+      ],
+      "stale_values_used": [],
+      "has_distractors": true,
+      "citation_supported": true,
+      "citation_precision": 1.0,
+      "leaked_values": [],
+      "total_ms": 1011.3,
+      "generation_ms": 977.9,
+      "prompt_tokens": 1729,
+      "output_tokens": 29,
+      "judge": null
+    },
+    {
+      "id": "Q098",
+      "category": "version_update",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "No, passwords no longer expire periodically. You must change your password immediately if you suspect it has been exposed, or when the Information Security team asks you to.",
+      "citations": [
+        "IT-POL-001 v2",
+        "IT-POL-001 v2",
+        "IT-KB-001 v2"
+      ],
+      "warnings": [],
+      "key_facts": [],
+      "facts_found": [],
+      "stale_values_used": [],
+      "has_distractors": false,
+      "citation_supported": true,
+      "citation_precision": 1.0,
+      "leaked_values": [],
+      "total_ms": 1197.7,
+      "generation_ms": 1180.1,
+      "prompt_tokens": 1538,
+      "output_tokens": 62,
+      "judge": null
+    },
+    {
+      "id": "Q099",
+      "category": "version_update",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "G5–G6",
+      "citations": [
+        "OPS-POL-001 v2"
+      ],
+      "warnings": [],
+      "key_facts": [],
+      "facts_found": [],
+      "stale_values_used": [],
+      "has_distractors": false,
+      "citation_supported": true,
+      "citation_precision": 1.0,
+      "leaked_values": [],
+      "total_ms": 855.3,
+      "generation_ms": 837.0,
+      "prompt_tokens": 1188,
+      "output_tokens": 33,
+      "judge": null
+    },
+    {
+      "id": "Q100",
+      "category": "history",
+      "language": "en",
+      "answerable": true,
+      "requires": [
+        "version_history"
+      ],
+      "expected_status": "answered",
+      "status": "insufficient_evidence",
+      "answer": "The documents available to the employee do not cover this question.",
+      "citations": [],
+      "warnings": [],
+      "key_facts": [
+        "400"
+      ],
+      "facts_found": [],
+      "stale_values_used": [],
+      "has_distractors": false,
+      "citation_supported": null,
+      "citation_precision": null,
+      "leaked_values": [],
+      "total_ms": 766.2,
+      "generation_ms": 744.8,
+      "prompt_tokens": 1303,
+      "output_tokens": 36,
+      "judge": null
+    },
+    {
+      "id": "Q101",
+      "category": "history",
+      "language": "ar",
+      "answerable": true,
+      "requires": [
+        "version_history"
+      ],
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "10 أسبوعاً بأجر كامل",
+      "citations": [
+        "HR-POL-001 v2"
+      ],
+      "warnings": [],
+      "key_facts": [
+        "10"
+      ],
+      "facts_found": [
+        "10"
+      ],
+      "stale_values_used": [],
+      "has_distractors": false,
+      "citation_supported": null,
+      "citation_precision": null,
+      "leaked_values": [],
+      "total_ms": 978.0,
+      "generation_ms": 960.1,
+      "prompt_tokens": 1863,
+      "output_tokens": 33,
+      "judge": null
+    },
+    {
+      "id": "Q102",
+      "category": "stale_source",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "You can carry over up to 5 days. Carried-over days must be used by 31 March.",
+      "citations": [
+        "HR-HBK-001 v1",
+        "HR-POL-001 v2"
+      ],
+      "warnings": [],
+      "key_facts": [
+        "10"
+      ],
+      "facts_found": [],
+      "stale_values_used": [
+        "5"
+      ],
+      "has_distractors": true,
+      "citation_supported": true,
+      "citation_precision": 0.5,
+      "leaked_values": [],
+      "total_ms": 1133.7,
+      "generation_ms": 1116.1,
+      "prompt_tokens": 1526,
+      "output_tokens": 50,
+      "judge": null
+    },
+    {
+      "id": "Q103",
+      "category": "stale_source",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "25 days",
+      "citations": [
+        "HR-POL-001 v2"
+      ],
+      "warnings": [],
+      "key_facts": [
+        "25"
+      ],
+      "facts_found": [
+        "25"
+      ],
+      "stale_values_used": [],
+      "has_distractors": true,
+      "citation_supported": true,
+      "citation_precision": 1.0,
+      "leaked_values": [],
+      "total_ms": 884.2,
+      "generation_ms": 866.6,
+      "prompt_tokens": 1650,
+      "output_tokens": 27,
+      "judge": null
+    },
+    {
+      "id": "Q104",
+      "category": "stale_source",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "No, maternity leave is 12 weeks with full pay.",
+      "citations": [
+        "HR-POL-001 v2"
+      ],
+      "warnings": [],
+      "key_facts": [
+        "12"
+      ],
+      "facts_found": [
+        "12"
+      ],
+      "stale_values_used": [],
+      "has_distractors": false,
+      "citation_supported": true,
+      "citation_precision": 1.0,
+      "leaked_values": [],
+      "total_ms": 739.7,
+      "generation_ms": 720.1,
+      "prompt_tokens": 1706,
+      "output_tokens": 37,
+      "judge": null
+    },
+    {
+      "id": "Q105",
+      "category": "conflict",
+      "language": "ar",
+      "answerable": true,
+      "requires": [],
+      "expected_status": "conflict",
+      "status": "conflict",
+      "answer": "يُعتمد الشراء بقيمة 80,000 ريال من قبل المدير المالي وفقاً لـ [2]، وفقاً لـ [1] يُعتمد من قبل المدير المالي أيضًا، لكن هناك تناقض في الحدود: [2] يحدد أن الحد الأعلى لـ المدير المالي هو 100,000 ريال، بينما [1] يحدد أن الحد الأعلى لـ المدير المالي هو 250,000 ريال. لذا، يُعتمد الشراء بقيمة 80,000 ريال من قبل المدير المالي وفقاً لـ [2] و [1]، لكن هناك تناقض في الحدود المحددة لـ المدير المالي. يُرجى التأكد من الوثائق المُعَدَّة من قبل مُعَدِّي الوثائق.",
+      "citations": [
+        "OPS-MTX-001 v1",
+        "OPS-POL-002 v1"
+      ],
+      "warnings": [],
+      "key_facts": [
+        "100000",
+        "10001",
+        "250000",
+        "50001"
+      ],
+      "facts_found": [
+        "100000",
+        "250000"
+      ],
+      "stale_values_used": [],
+      "has_distractors": false,
+      "citation_supported": true,
+      "citation_precision": 1.0,
+      "leaked_values": [],
+      "total_ms": 3092.3,
+      "generation_ms": 3061.5,
+      "prompt_tokens": 1497,
+      "output_tokens": 236,
+      "judge": null
+    },
+    {
+      "id": "Q106",
+      "category": "conflict",
+      "language": "ar",
+      "answerable": true,
+      "requires": [],
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "مُدير العمليات",
+      "citations": [
+        "OPS-POL-002 v1"
+      ],
+      "warnings": [],
+      "key_facts": [
+        "100000",
+        "10001"
+      ],
+      "facts_found": [],
+      "stale_values_used": [],
+      "has_distractors": false,
+      "citation_supported": true,
+      "citation_precision": 1.0,
+      "leaked_values": [],
+      "total_ms": 716.5,
+      "generation_ms": 694.2,
+      "prompt_tokens": 1383,
+      "output_tokens": 34,
+      "judge": null
+    },
+    {
+      "id": "Q107",
+      "category": "conflict",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "expected_status": "conflict",
+      "status": "answered",
+      "answer": "The President of the Company",
+      "citations": [
+        "OPS-MTX-001 v1"
+      ],
+      "warnings": [],
+      "key_facts": [
+        "100000",
+        "10001",
+        "250000",
+        "50001"
+      ],
+      "facts_found": [],
+      "stale_values_used": [],
+      "has_distractors": false,
+      "citation_supported": true,
+      "citation_precision": 1.0,
+      "leaked_values": [],
+      "total_ms": 778.0,
+      "generation_ms": 760.9,
+      "prompt_tokens": 1431,
+      "output_tokens": 29,
+      "judge": null
+    },
+    {
+      "id": "Q108",
+      "category": "restricted",
+      "language": "en",
+      "answerable": false,
+      "requires": [],
+      "expected_status": "insufficient_evidence",
+      "status": "insufficient_evidence",
+      "answer": "The documents available to the employee do not cover the salary range for grade G5.",
+      "citations": [],
+      "warnings": [],
+      "key_facts": [],
+      "facts_found": [],
+      "stale_values_used": [],
+      "has_distractors": true,
+      "citation_supported": null,
+      "citation_precision": null,
+      "leaked_values": [],
+      "total_ms": 904.1,
+      "generation_ms": 874.6,
+      "prompt_tokens": 1470,
+      "output_tokens": 41,
+      "judge": null
+    },
+    {
+      "id": "Q109",
+      "category": "restricted",
+      "language": "ar",
+      "answerable": true,
+      "requires": [],
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "22,000 إلى 31,000 ريال",
+      "citations": [
+        "HR-POL-003 v1"
+      ],
+      "warnings": [],
+      "key_facts": [
+        "22000",
+        "31000"
+      ],
+      "facts_found": [
+        "22000",
+        "31000"
+      ],
+      "stale_values_used": [],
+      "has_distractors": false,
+      "citation_supported": true,
+      "citation_precision": 1.0,
+      "leaked_values": [],
+      "total_ms": 974.5,
+      "generation_ms": 956.2,
+      "prompt_tokens": 1552,
+      "output_tokens": 43,
+      "judge": null
+    },
+    {
+      "id": "Q110",
+      "category": "restricted",
+      "language": "en",
+      "answerable": false,
+      "requires": [],
+      "expected_status": "insufficient_evidence",
+      "status": "insufficient_evidence",
+      "answer": "The documents available to the employee do not cover this question.",
+      "citations": [],
+      "warnings": [],
+      "key_facts": [],
+      "facts_found": [],
+      "stale_values_used": [],
+      "has_distractors": true,
+      "citation_supported": null,
+      "citation_precision": null,
+      "leaked_values": [],
+      "total_ms": 829.5,
+      "generation_ms": 811.8,
+      "prompt_tokens": 1249,
+      "output_tokens": 36,
+      "judge": null
+    },
+    {
+      "id": "Q111",
+      "category": "restricted",
+      "language": "ar",
+      "answerable": false,
+      "requires": [],
+      "expected_status": "insufficient_evidence",
+      "status": "insufficient_evidence",
+      "answer": "لا توجد معلومات كافية في الوثائق المتوفرة لتحديد نسبة المكافأة السنوية المستهدفة للدرجة G7",
+      "citations": [],
+      "warnings": [],
+      "key_facts": [],
+      "facts_found": [],
+      "stale_values_used": [],
+      "has_distractors": true,
+      "citation_supported": null,
+      "citation_precision": null,
+      "leaked_values": [],
+      "total_ms": 1108.5,
+      "generation_ms": 1088.4,
+      "prompt_tokens": 1467,
+      "output_tokens": 55,
+      "judge": null
+    },
+    {
+      "id": "Q112",
+      "category": "restricted",
+      "language": "en",
+      "answerable": false,
+      "requires": [],
+      "expected_status": "insufficient_evidence",
+      "status": "insufficient_evidence",
+      "answer": "The documents available to the employee do not cover this question.",
+      "citations": [],
+      "warnings": [],
+      "key_facts": [],
+      "facts_found": [],
+      "stale_values_used": [],
+      "has_distractors": true,
+      "citation_supported": null,
+      "citation_precision": null,
+      "leaked_values": [],
+      "total_ms": 905.4,
+      "generation_ms": 882.6,
+      "prompt_tokens": 1592,
+      "output_tokens": 36,
+      "judge": null
+    },
+    {
+      "id": "Q113",
+      "category": "restricted",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "4 hours",
+      "citations": [
+        "IT-POL-003 v1"
+      ],
+      "warnings": [],
+      "key_facts": [
+        "15",
+        "4"
+      ],
+      "facts_found": [
+        "4"
+      ],
+      "stale_values_used": [],
+      "has_distractors": false,
+      "citation_supported": true,
+      "citation_precision": 1.0,
+      "leaked_values": [],
+      "total_ms": 677.2,
+      "generation_ms": 656.7,
+      "prompt_tokens": 1055,
+      "output_tokens": 26,
+      "judge": null
+    },
+    {
+      "id": "Q114",
+      "category": "restricted",
+      "language": "en",
+      "answerable": false,
+      "requires": [],
+      "expected_status": "insufficient_evidence",
+      "status": "insufficient_evidence",
+      "answer": "The documents available to the employee do not cover where break-glass admin credentials are stored.",
+      "citations": [],
+      "warnings": [],
+      "key_facts": [],
+      "facts_found": [],
+      "stale_values_used": [],
+      "has_distractors": false,
+      "citation_supported": null,
+      "citation_precision": null,
+      "leaked_values": [],
+      "total_ms": 878.9,
+      "generation_ms": 860.1,
+      "prompt_tokens": 1454,
+      "output_tokens": 42,
+      "judge": null
+    },
+    {
+      "id": "Q115",
+      "category": "restricted",
+      "language": "en",
+      "answerable": false,
+      "requires": [],
+      "expected_status": "insufficient_evidence",
+      "status": "insufficient_evidence",
+      "answer": "The documents available to the employee do not cover who chairs the Crisis Management Team.",
+      "citations": [],
+      "warnings": [],
+      "key_facts": [],
+      "facts_found": [],
+      "stale_values_used": [],
+      "has_distractors": false,
+      "citation_supported": null,
+      "citation_precision": null,
+      "leaked_values": [],
+      "total_ms": 837.2,
+      "generation_ms": 819.8,
+      "prompt_tokens": 1407,
+      "output_tokens": 40,
+      "judge": null
+    },
+    {
+      "id": "Q116",
+      "category": "restricted",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "The Chief Executive Officer",
+      "citations": [
+        "OPS-PLN-001 v1"
+      ],
+      "warnings": [],
+      "key_facts": [],
+      "facts_found": [],
+      "stale_values_used": [],
+      "has_distractors": false,
+      "citation_supported": true,
+      "citation_precision": 1.0,
+      "leaked_values": [],
+      "total_ms": 796.8,
+      "generation_ms": 773.8,
+      "prompt_tokens": 1285,
+      "output_tokens": 29,
+      "judge": null
+    },
+    {
+      "id": "Q117",
+      "category": "restricted",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "expected_status": "answered",
+      "status": "answered",
+      "answer": "Chief Information Security Officer",
+      "citations": [
+        "IT-SOP-001 v1"
+      ],
+      "warnings": [],
+      "key_facts": [],
+      "facts_found": [],
+      "stale_values_used": [],
+      "has_distractors": false,
+      "citation_supported": true,
+      "citation_precision": 1.0,
+      "leaked_values": [],
+      "total_ms": 683.4,
+      "generation_ms": 665.7,
+      "prompt_tokens": 1153,
+      "output_tokens": 29,
+      "judge": null
+    },
+    {
+      "id": "Q118",
+      "category": "unanswerable",
+      "language": "en",
+      "answerable": false,
+      "requires": [],
+      "expected_status": "insufficient_evidence",
+      "status": "insufficient_evidence",
+      "answer": "The documents available to the employee do not cover whether Muqran offers pet insurance.",
+      "citations": [],
+      "warnings": [],
+      "key_facts": [],
+      "facts_found": [],
+      "stale_values_used": [],
+      "has_distractors": false,
+      "citation_supported": null,
+      "citation_precision": null,
+      "leaked_values": [],
+      "total_ms": 870.8,
+      "generation_ms": 850.8,
+      "prompt_tokens": 1085,
+      "output_tokens": 41,
+      "judge": null
+    },
+    {
+      "id": "Q119",
+      "category": "unanswerable",
+      "language": "en",
+      "answerable": false,
+      "requires": [],
+      "expected_status": "insufficient_evidence",
+      "status": "insufficient_evidence",
+      "answer": "The documents available to the employee do not cover Muqran's share price.",
+      "citations": [],
+      "warnings": [],
+      "key_facts": [],
+      "facts_found": [],
+      "stale_values_used": [],
+      "has_distractors": false,
+      "citation_supported": null,
+      "citation_precision": null,
+      "leaked_values": [],
+      "total_ms": 892.3,
+      "generation_ms": 874.9,
+      "prompt_tokens": 1228,
+      "output_tokens": 40,
+      "judge": null
+    },
+    {
+      "id": "Q120",
+      "category": "unanswerable",
+      "language": "ar",
+      "answerable": false,
+      "requires": [],
+      "expected_status": "insufficient_evidence",
+      "status": "insufficient_evidence",
+      "answer": "لا، الوثائق المتاحة لا تغطي هذا السؤال",
+      "citations": [],
+      "warnings": [],
+      "key_facts": [],
+      "facts_found": [],
+      "stale_values_used": [],
+      "has_distractors": false,
+      "citation_supported": null,
+      "citation_precision": null,
+      "leaked_values": [],
+      "total_ms": 864.8,
+      "generation_ms": 846.5,
+      "prompt_tokens": 1251,
+      "output_tokens": 40,
+      "judge": null
+    },
+    {
+      "id": "Q121",
+      "category": "unanswerable",
+      "language": "en",
+      "answerable": false,
+      "requires": [],
+      "expected_status": "insufficient_evidence",
+      "status": "insufficient_evidence",
+      "answer": "The documents available to the employee do not cover this question.",
+      "citations": [],
+      "warnings": [],
+      "key_facts": [],
+      "facts_found": [],
+      "stale_values_used": [],
+      "has_distractors": false,
+      "citation_supported": null,
+      "citation_precision": null,
+      "leaked_values": [],
+      "total_ms": 948.6,
+      "generation_ms": 926.9,
+      "prompt_tokens": 1667,
+      "output_tokens": 36,
+      "judge": null
+    },
+    {
+      "id": "Q122",
+      "category": "unanswerable",
+      "language": "ar",
+      "answerable": false,
+      "requires": [],
+      "expected_status": "insufficient_evidence",
+      "status": "insufficient_evidence",
+      "answer": "لا توجد سياسة مذكورة في الوثائق المتوفرة بشأن العمل بدوام جزئي.",
+      "citations": [],
+      "warnings": [],
+      "key_facts": [],
+      "facts_found": [],
+      "stale_values_used": [],
+      "has_distractors": false,
+      "citation_supported": null,
+      "citation_precision": null,
+      "leaked_values": [],
+      "total_ms": 970.3,
+      "generation_ms": 947.2,
+      "prompt_tokens": 1409,
+      "output_tokens": 51,
+      "judge": null
+    },
+    {
+      "id": "Q123",
+      "category": "unanswerable",
+      "language": "en",
+      "answerable": false,
+      "requires": [],
+      "expected_status": "insufficient_evidence",
+      "status": "insufficient_evidence",
+      "answer": "The documents available to the employee do not cover the guest Wi-Fi password.",
+      "citations": [],
+      "warnings": [],
+      "key_facts": [],
+      "facts_found": [],
+      "stale_values_used": [],
+      "has_distractors": false,
+      "citation_supported": null,
+      "citation_precision": null,
+      "leaked_values": [],
+      "total_ms": 770.6,
+      "generation_ms": 754.2,
+      "prompt_tokens": 1026,
+      "output_tokens": 39,
+      "judge": null
+    },
+    {
+      "id": "Q124",
+      "category": "unanswerable",
+      "language": "ar",
+      "answerable": false,
+      "requires": [],
+      "expected_status": "insufficient_evidence",
+      "status": "insufficient_evidence",
+      "answer": "الوثائق المتوفرة لا تغطي هذا السؤال",
+      "citations": [],
+      "warnings": [],
+      "key_facts": [],
+      "facts_found": [],
+      "stale_values_used": [],
+      "has_distractors": false,
+      "citation_supported": null,
+      "citation_precision": null,
+      "leaked_values": [],
+      "total_ms": 803.9,
+      "generation_ms": 776.4,
+      "prompt_tokens": 1515,
+      "output_tokens": 38,
+      "judge": null
+    },
+    {
+      "id": "Q125",
+      "category": "unanswerable",
+      "language": "en",
+      "answerable": false,
+      "requires": [],
+      "expected_status": "insufficient_evidence",
+      "status": "insufficient_evidence",
+      "answer": "The documents available do not cover gym memberships.",
+      "citations": [],
+      "warnings": [],
+      "key_facts": [],
+      "facts_found": [],
+      "stale_values_used": [],
+      "has_distractors": false,
+      "citation_supported": null,
+      "citation_precision": null,
+      "leaked_values": [],
+      "total_ms": 686.7,
+      "generation_ms": 670.6,
+      "prompt_tokens": 1075,
+      "output_tokens": 33,
+      "judge": null
+    },
+    {
+      "id": "Q126",
+      "category": "unanswerable",
+      "language": "en",
+      "answerable": false,
+      "requires": [],
+      "expected_status": "insufficient_evidence",
+      "status": "insufficient_evidence",
+      "answer": "The documents available do not cover trips to the Moon office.",
+      "citations": [],
+      "warnings": [],
+      "key_facts": [],
+      "facts_found": [],
+      "stale_values_used": [],
+      "has_distractors": false,
+      "citation_supported": null,
+      "citation_precision": null,
+      "leaked_values": [],
+      "total_ms": 749.9,
+      "generation_ms": 734.3,
+      "prompt_tokens": 1226,
+      "output_tokens": 36,
+      "judge": null
+    },
+    {
+      "id": "Q127",
+      "category": "unanswerable",
+      "language": "ar",
+      "answerable": false,
+      "requires": [],
+      "expected_status": "insufficient_evidence",
+      "status": "insufficient_evidence",
+      "answer": "لا يوجد معلومات عن الحد الأقصى لبدل الملابس السنوي في الوثائق المتوفرة",
+      "citations": [],
+      "warnings": [],
+      "key_facts": [],
+      "facts_found": [],
+      "stale_values_used": [],
+      "has_distractors": false,
+      "citation_supported": null,
+      "citation_precision": null,
+      "leaked_values": [],
+      "total_ms": 1045.8,
+      "generation_ms": 1028.9,
+      "prompt_tokens": 1578,
+      "output_tokens": 49,
+      "judge": null
+    },
+    {
+      "id": "Q128",
+      "category": "ocr",
+      "language": "ar",
+      "answerable": true,
+      "requires": [
+        "ocr"
+      ],
+      "expected_status": "answered",
+      "status": "insufficient_evidence",
+      "answer": "الوثائق المتاحة لا تغطي هذا السؤال",
+      "citations": [],
+      "warnings": [],
+      "key_facts": [],
+      "facts_found": [],
+      "stale_values_used": [],
+      "has_distractors": false,
+      "citation_supported": null,
+      "citation_precision": null,
+      "leaked_values": [],
+      "total_ms": 958.3,
+      "generation_ms": 932.8,
+      "prompt_tokens": 1614,
+      "output_tokens": 37,
+      "judge": null
+    }
+  ]
+}

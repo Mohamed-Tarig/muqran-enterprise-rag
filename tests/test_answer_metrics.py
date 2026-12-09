@@ -119,3 +119,15 @@ def test_restricted_value_in_answer_is_a_leak():
     )
 
     assert result.leaked_values == ["22000", "31000"]
+
+
+def test_stale_value_named_in_reference_still_counts_as_stale():
+    from eval.answers.metrics import stale_values
+
+    record = {
+        "question": "How many leave days can I carry over?",
+        "expected_answer": "Up to 10 days. (The FAQ still says 5 days.)",
+        "evidence": [{"external_id": "HR-POL-001", "text": "carry over 10 days"}],
+        "distractors": [{"external_id": "HR-FAQ-001", "text": "up to 5 days"}],
+    }
+    assert stale_values(record) == {"5"}
