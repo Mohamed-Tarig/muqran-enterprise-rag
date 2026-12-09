@@ -38,6 +38,8 @@ Build a secure, reliable, measurable, and deployable enterprise knowledge assist
 - [Generation: Grounded Answers, Citations & Answer Evaluation](docs/GENERATION.md)
 - [Query API](docs/API.md)
 - [Security: Threat Model & Prompt-Injection Evaluation](docs/SECURITY.md)
+- [Performance & Capacity (load tests)](docs/PERFORMANCE.md)
+- [Deployment (containers, Azure target)](docs/DEPLOYMENT.md)
 - [Project Handover & 30-Day Plan](docs/PROJECT_HANDOVER.md)
 - [Learning Reviews](docs/learning/)
 
@@ -45,7 +47,9 @@ Build a secure, reliable, measurable, and deployable enterprise knowledge assist
 
 Under active development.
 
-Current phase: Milestone 06 complete. BM25 sparse vectors with a bilingual tokenizer (Arabic normalization) in the same Qdrant collection, and query routing: questions that name a document ID or code use hybrid search (RRF, ACL filter in every branch), others use dense. Document-ID lookups found at rank 1: 35% → 86% (p = 2e-6), with no change on ordinary questions. Hybrid-for-everything, query translation and a cross-encoder reranker were built, measured end to end, and left off because they did not improve answers (the reranker demoted official sources). End to end: 82% judged correct, 100% abstention on unanswerable and restricted questions, zero leaks, 0/16 injection attacks, about 1.5 s p50. Earlier: authenticated API, directory-resolved authorization, audit and metrics ([API.md](docs/API.md), [SECURITY.md](docs/SECURITY.md)). See [ADR-011](docs/adr/011-hybrid-retrieval.md). Next: performance and deployment.
+Current phase: Milestone 07 complete. Load-tested on one RTX 3060: saturation at about 55–60 completed requests per minute; at the target peak of 10 concurrent users p95 is 12.3 s (target ≤ 15 s) with nothing rejected, and 8 of the 10 seconds is waiting for a GPU slot (retrieval 41 ms, generation 2 s). Above capacity the gate rejects within 130 ms with Retry-After. A mixed test exposed that clients ignoring Retry-After took 88% of the throughput from clients honouring it; the gate now enforces each caller's Retry-After, which restored fairness (polite clients 33 vs 4 per minute). Two generation slots give 36% more throughput than one. One non-root image (API, worker, migrations) runs the whole stack with Docker Compose. The Azure target, release prerequisites and cost model are in [ADR-012](docs/adr/012-azure-deployment-and-cost.md); see [PERFORMANCE.md](docs/PERFORMANCE.md) and [DEPLOYMENT.md](docs/DEPLOYMENT.md). No token streaming, by design: every answer is validated before release.
+
+Milestone 06: BM25 sparse vectors with a bilingual tokenizer (Arabic normalization) in the same Qdrant collection, and query routing: questions that name a document ID or code use hybrid search (RRF, ACL filter in every branch), others use dense. Document-ID lookups found at rank 1: 35% → 86% (p = 2e-6), with no change on ordinary questions. Hybrid-for-everything, query translation and a cross-encoder reranker were built, measured end to end, and left off because they did not improve answers (the reranker demoted official sources). End to end: 82% judged correct, 100% abstention on unanswerable and restricted questions, zero leaks, 0/16 injection attacks, about 1.5 s p50. Earlier: authenticated API, directory-resolved authorization, audit and metrics ([API.md](docs/API.md), [SECURITY.md](docs/SECURITY.md)). See [ADR-011](docs/adr/011-hybrid-retrieval.md).
 
 ## Disclaimer
 

@@ -1,0 +1,163 @@
+{
+  "levels": [
+    {
+      "concurrent_users": 10,
+      "client_backoff": true,
+      "send_seconds": 90.0,
+      "elapsed_seconds": 101.8,
+      "requests": 174,
+      "http_200_per_minute": 5.9,
+      "answered_per_minute": 4.7,
+      "latency_ms_p50": 7581.5,
+      "latency_ms_p95": 16560.9,
+      "latency_ms_p99": 16560.9,
+      "status_codes": {
+        "503": 164,
+        "200": 10
+      },
+      "statuses": {
+        "answered": 8,
+        "insufficient_evidence": 2
+      },
+      "rejection_reasons": {
+        "capacity": 164
+      },
+      "rejections_with_retry_after": 164,
+      "rejected_rate": 0.943,
+      "latencies_ms": [
+        4062,
+        5330,
+        6173,
+        6863,
+        7582,
+        8682,
+        11217,
+        12549,
+        15314,
+        16561
+      ],
+      "server_stages": {
+        "queue": {
+          "count": 80,
+          "mean_ms": 9565.7,
+          "p95_ms_at_most": 13000
+        },
+        "retrieval": {
+          "count": 80,
+          "mean_ms": 45.0,
+          "p95_ms_at_most": 100
+        },
+        "generation": {
+          "count": 80,
+          "mean_ms": 2487.5,
+          "p95_ms_at_most": 5000
+        },
+        "total": {
+          "count": 80,
+          "mean_ms": 12107.4,
+          "p95_ms_at_most": 20000
+        }
+      },
+      "gpu_memory_peak_mib": 8185,
+      "gpu_util_mean_pct": 69,
+      "storm_users": 10,
+      "storm": {
+        "requests": 9615,
+        "http_200_per_minute": 41.3,
+        "answered_per_minute": 34.8,
+        "latency_ms_p50": 12817.4,
+        "latency_ms_p95": 14799.7,
+        "latency_ms_p99": 16907.5,
+        "status_codes": {
+          "503": 9545,
+          "200": 70
+        },
+        "statuses": {
+          "insufficient_evidence": 11,
+          "answered": 59
+        },
+        "rejection_reasons": {
+          "capacity": 9545
+        },
+        "rejections_with_retry_after": 9545,
+        "rejected_rate": 0.993,
+        "latencies_ms": [
+          9551,
+          9896,
+          9966,
+          10048,
+          10110,
+          10241,
+          10292,
+          10326,
+          10350,
+          10441,
+          10627,
+          10688,
+          10767,
+          10844,
+          10848,
+          10905,
+          10925,
+          10928,
+          11007,
+          11357,
+          11368,
+          11477,
+          11501,
+          11817,
+          11881,
+          11897,
+          11899,
+          12116,
+          12301,
+          12358,
+          12491,
+          12632,
+          12726,
+          12779,
+          12817,
+          12841,
+          12879,
+          12925,
+          12932,
+          12957,
+          13005,
+          13094,
+          13157,
+          13176,
+          13190,
+          13228,
+          13260,
+          13353,
+          13384,
+          13399,
+          13511,
+          13548,
+          13581,
+          13670,
+          13772,
+          13845,
+          13859,
+          13880,
+          14030,
+          14095,
+          14165,
+          14190,
+          14296,
+          14305,
+          14355,
+          14694,
+          14800,
+          15933,
+          15962,
+          16907
+        ]
+      }
+    }
+  ],
+  "label": "storm-mixed",
+  "server_note": "gate=2 (MAX_CONCURRENT_GENERATIONS=2, GENERATION_MAX_WAITING=8), OLLAMA_NUM_PARALLEL=2, RATE_LIMIT_PER_MINUTE=1000, RETRIEVAL_MODE=auto, warm qwen3:8b",
+  "command": "--base-url http://127.0.0.1:8077 --levels [10] --duration 90.0 --users 20 --storm-users 10 --label storm-mixed --server-note gate=2 (MAX_CONCURRENT_GENERATIONS=2, GENERATION_MAX_WAITING=8), OLLAMA_NUM_PARALLEL=2, RATE_LIMIT_PER_MINUTE=1000, RETRIEVAL_MODE=auto, warm qwen3:8b --seed 7",
+  "run_at": "2026-12-09T15:38:08+00:00"
+}

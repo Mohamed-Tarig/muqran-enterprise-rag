@@ -1,0 +1,147 @@
+{
+  "levels": [
+    {
+      "concurrent_users": 10,
+      "client_backoff": true,
+      "send_seconds": 90.0,
+      "elapsed_seconds": 103.9,
+      "requests": 74,
+      "http_200_per_minute": 32.9,
+      "answered_per_minute": 28.9,
+      "latency_ms_p50": 14982.2,
+      "latency_ms_p95": 21867.6,
+      "latency_ms_p99": 23683.0,
+      "status_codes": {
+        "200": 57,
+        "503": 17
+      },
+      "statuses": {
+        "answered": 50,
+        "insufficient_evidence": 7
+      },
+      "rejection_reasons": {
+        "capacity": 17
+      },
+      "rejections_with_retry_after": 17,
+      "rejected_rate": 0.23,
+      "latencies_ms": [
+        4743,
+        4868,
+        8494,
+        9973,
+        11174,
+        11953,
+        12106,
+        12507,
+        12652,
+        12657,
+        12715,
+        12824,
+        12840,
+        13000,
+        13011,
+        13022,
+        13034,
+        13211,
+        13411,
+        13559,
+        13756,
+        13850,
+        14012,
+        14106,
+        14125,
+        14568,
+        14807,
+        14914,
+        14982,
+        15274,
+        15552,
+        15578,
+        15638,
+        15640,
+        15752,
+        16021,
+        16059,
+        16695,
+        17136,
+        17289,
+        17364,
+        18073,
+        18097,
+        18363,
+        18489,
+        18686,
+        19009,
+        19031,
+        19908,
+        20340,
+        20373,
+        20843,
+        21366,
+        21683,
+        21868,
+        23388,
+        23683
+      ],
+      "server_stages": {
+        "queue": {
+          "count": 64,
+          "mean_ms": 11941.6,
+          "p95_ms_at_most": 20000
+        },
+        "retrieval": {
+          "count": 64,
+          "mean_ms": 78.6,
+          "p95_ms_at_most": 250
+        },
+        "generation": {
+          "count": 64,
+          "mean_ms": 3141.3,
+          "p95_ms_at_most": 8000
+        },
+        "total": {
+          "count": 64,
+          "mean_ms": 15209.7,
+          "p95_ms_at_most": 30000
+        }
+      },
+      "gpu_memory_peak_mib": 8197,
+      "gpu_util_mean_pct": 54,
+      "storm_users": 10,
+      "storm": {
+        "requests": 21946,
+        "http_200_per_minute": 4.0,
+        "answered_per_minute": 2.9,
+        "latency_ms_p50": 14365.1,
+        "latency_ms_p95": 15616.8,
+        "latency_ms_p99": 15616.8,
+        "status_codes": {
+          "503": 21939,
+          "200": 7
+        },
+        "statuses": {
+          "insufficient_evidence": 2,
+          "answered": 5
+        },
+        "rejection_reasons": {
+          "capacity": 21939
+        },
+        "rejections_with_retry_after": 21939,
+        "rejected_rate": 1.0,
+        "latencies_ms": [
+          12546,
+          12805,
+          13832,
+          14365,
+          15457,
+          15607,
+          15617
+        ]
+      }
+    }
+  ],
+  "label": "storm-mixed-enforced",
+  "server_note": "gate=2 (MAX_CONCURRENT_GENERATIONS=2, GENERATION_MAX_WAITING=8), Retry-After enforced per caller, OLLAMA_NUM_PARALLEL=2, RATE_LIMIT_PER_MINUTE=1000, RETRIEVAL_MODE=auto, warm qwen3:8b",
+  "command": "--base-url http://127.0.0.1:8077 --levels [10] --duration 90.0 --users 20 --storm-users 10 --label storm-mixed-enforced --server-note gate=2 (MAX_CONCURRENT_GENERATIONS=2, GENERATION_MAX_WAITING=8), Retry-After enforced per caller, OLLAMA_NUM_PARALLEL=2, RATE_LIMIT_PER_MINUTE=1000, RETRIEVAL_MODE=auto, warm qwen3:8b --seed 7",
+  "run_at": "2026-12-09T15:41:50+00:00"
+}

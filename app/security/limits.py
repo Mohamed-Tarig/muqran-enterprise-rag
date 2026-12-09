@@ -44,7 +44,13 @@ class RateLimiter:
 
 
 class CapacityError(Exception):
-    """No generation slot became free in time, or the waiting line is full."""
+    """No generation slot became free in time, or the waiting line is full.
+    ``retry_after`` is the wait the client is told, in seconds."""
+
+    def __init__(self, retry_after: float = 0.0, early: bool = False):
+        super().__init__()
+        self.retry_after = retry_after
+        self.early = early  # the caller came back before its Retry-After
 
 
 class GenerationGate:
@@ -60,24 +66,51 @@ class GenerationGate:
     Waiting and generating happen on the gate's own thread pool, never on the
     server's shared one: a burst of questions cannot starve authentication,
     feedback or health checks.
+
+    A rejected caller must honour ``Retry-After``: until it has passed, the
+    same key is rejected again without being considered. Otherwise a client
+    that retries in a tight loop takes every slot the moment it frees, and
+    callers that wait as asked are starved (measured: 6 answers a minute for
+    them against 41 for the aggressive ones, before this rule).
     """
 
-    def __init__(self, max_concurrent: int, timeout_seconds: float, max_waiting=8):
+    MAX_TRACKED_KEYS = 4096
+
+    def __init__(
+        self,
+        max_concurrent: int,
+        timeout_seconds: float,
+        max_waiting=8,
+        retry_after_seconds: float = 5.0,
+        clock: Callable[[], float] = time.monotonic,
+    ):
         self._semaphore = threading.BoundedSemaphore(max_concurrent)
         self.timeout = timeout_seconds
         self.limit = max_concurrent + max_waiting
+        self.retry_after = retry_after_seconds
+        self.clock = clock
         self._admitted = 0
+        self._not_before: dict[str, float] = {}
         self._lock = threading.Lock()
         self.executor = ThreadPoolExecutor(
             max_workers=self.limit, thread_name_prefix="generation"
         )
 
     @contextmanager
-    def admission(self):
-        """A place in line (running or waiting), or CapacityError at once."""
+    def admission(self, key: str | None = None):
+        """A place in line (running or waiting), or CapacityError at once.
+        ``key`` identifies the caller for Retry-After enforcement."""
         with self._lock:
+            now = self.clock()
+            if key is not None:
+                not_before = self._not_before.get(key, 0.0)
+                if now < not_before:
+                    raise CapacityError(not_before - now, early=True)
             if self._admitted >= self.limit:
-                raise CapacityError
+                if key is not None:
+                    self._remember(key, now + self.retry_after)
+                raise CapacityError(self.retry_after)
+            self._not_before.pop(key, None)
             self._admitted += 1
         try:
             yield
@@ -85,9 +118,16 @@ class GenerationGate:
             with self._lock:
                 self._admitted -= 1
 
+    def _remember(self, key: str, not_before: float) -> None:
+        if len(self._not_before) >= self.MAX_TRACKED_KEYS:
+            now = self.clock()
+            self._not_before = {k: t for k, t in self._not_before.items() if t > now}
+        if len(self._not_before) < self.MAX_TRACKED_KEYS:
+            self._not_before[key] = not_before
+
     def __enter__(self):
         if not self._semaphore.acquire(timeout=self.timeout):
-            raise CapacityError
+            raise CapacityError(self.retry_after)
         return self
 
     def __exit__(self, *exc):

@@ -22,4 +22,6 @@ Lower operational overhead and more time for RAG evaluation; less independent sc
 
 Verify reproducible deployment, module boundaries, worker independence and resource contention.
 
-Implementation details are deferred; this record does not claim completed implementation or measured results.
+## Outcome (Milestone 07)
+
+Implemented as one container image with three roles (API, worker, migration job), run with Docker Compose; the model runtime stays a separate service (host Ollama or a GPU container). Measured capacity and the resource contention on the single GPU are in [PERFORMANCE.md](../PERFORMANCE.md); the run and release procedure is in [DEPLOYMENT.md](../DEPLOYMENT.md); the production target on Azure is [ADR-012](012-azure-deployment-and-cost.md).
