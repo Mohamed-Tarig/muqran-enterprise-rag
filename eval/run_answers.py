@@ -65,7 +65,7 @@ def main() -> None:
 
     indexer = build_indexer(settings)
     llm = OllamaChat(args.model, base_url=settings.ollama_url, think=args.think)
-    retriever = build_retriever(settings, indexer, engine, llm)
+    retriever = build_retriever(settings, indexer, engine, args.model)
     service = AnswerService(retriever, llm, top_k=args.top_k)
 
     dataset = load_dataset()[: args.limit]

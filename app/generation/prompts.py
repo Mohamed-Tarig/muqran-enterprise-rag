@@ -46,9 +46,11 @@ Rules:
 9. Each passage is the version in effect today ("effective" date). If the
    question asks what applied before that date, or in a previous version,
    and no passage covers that period, set status "insufficient_evidence".
-10. If the question names a specific office, city, country, entity or
-   group, and no passage mentions it, do not answer with a general rule as
-   if it applied there: set status "insufficient_evidence"."""
+10. If the question is about a specific office, city, country, entity or
+   group, answer only if a passage covers it: either by naming it, or by
+   stating that the rule applies to all employees, offices or locations. If
+   no passage does either (for example an office the documents never
+   mention), set status "insufficient_evidence"."""
 
 
 def build_messages(question: str, passages: list[Passage], language: str) -> list[dict]:

@@ -97,6 +97,21 @@ def create_app(services: ApiServices | None = None) -> FastAPI:
                 logger.exception("Readiness check failed: %s", name)
                 checks[name] = False
 
+        details = {}
+        services = getattr(app.state, "services", None)
+        if getattr(services, "index_check", None) is not None:
+            try:
+                status = services.index_check()
+                checks["index"] = status.ready
+                if not status.ready:
+                    details["index"] = {
+                        "reason": status.reason,
+                        "missing_versions": status.missing_versions,
+                    }
+            except Exception:
+                logger.exception("Readiness check failed: index")
+                checks["index"] = False
+
         ready = all(checks.values())
 
         return JSONResponse(
@@ -104,6 +119,7 @@ def create_app(services: ApiServices | None = None) -> FastAPI:
             content={
                 "status": "ready" if ready else "not_ready",
                 "checks": checks,
+                **({"details": details} if details else {}),
             },
         )
 

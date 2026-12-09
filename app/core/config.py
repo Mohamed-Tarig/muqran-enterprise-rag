@@ -27,10 +27,12 @@ class Settings(BaseSettings):
     # Hybrid retrieval: BM25 sparse vectors in the index, fused with dense
     # results (RRF), then optionally reranked by a cross-encoder.
     # Hybrid retrieval (ADR-011): BM25 sparse vectors in the index, fused
-    # with dense results by RRF, over the question and its translation.
+    # with dense results by RRF; used for identifier queries (auto mode).
     index_lexical: bool = True
-    retrieval_mode: str = "hybrid"  # dense | lexical | hybrid
-    retrieval_translate: bool = True
+    # auto: hybrid for queries naming an identifier, dense otherwise.
+    retrieval_mode: str = "auto"  # dense | lexical | hybrid | auto
+    retrieval_translate: bool = False
+    translation_timeout_seconds: float = 5.0
     retrieval_candidates: int = 30  # per search, before fusion
     # Off by default: measured to demote conflicting and current sources.
     rerank_model: str | None = None  # e.g. "BAAI/bge-reranker-v2-m3"

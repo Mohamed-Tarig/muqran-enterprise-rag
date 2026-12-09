@@ -24,15 +24,48 @@ from scripts.build_corpus import load_catalog
 TEMPLATES = ("{id}", "What does {id} say?", "ما محتوى {id}؟")
 
 
-def probe(retriever, documents, groups) -> dict[str, bool]:
-    """Top-1 hit per (template, document)."""
+def probe(retriever, documents, groups) -> dict[tuple[str, str], bool]:
+    """Top-1 hit per (document, template)."""
     hits = {}
     for template in TEMPLATES:
         for doc in documents:
-            query = template.format(id=doc.external_id)
-            got = retriever.retrieve(query, groups, 5)
-            hits[query] = bool(got) and got[0].external_id == doc.external_id
+            got = retriever.retrieve(template.format(id=doc.external_id), groups, 5)
+            hits[(doc.external_id, template)] = (
+                bool(got) and got[0].external_id == doc.external_id
+            )
     return hits
+
+
+def indexed_ids(index) -> set[str]:
+    ids, offset = set(), None
+    while True:
+        points, offset = index.client.scroll(
+            index.collection, limit=1000, offset=offset, with_payload=["external_id"]
+        )
+        ids.update(p.payload["external_id"] for p in points if p.payload)
+        if offset is None:
+            return ids
+
+
+def compare(baseline: dict, hits: dict) -> dict:
+    """Per query and per document. The three templates of one document are
+    not independent, so the significance test counts documents: a document
+    improves if more of its templates hit, worsens if fewer."""
+    b = sum(baseline[k] and not hits[k] for k in hits)
+    c = sum(hits[k] and not baseline[k] for k in hits)
+    docs = {d for d, _ in hits}
+    score = {d: sum(hits[(d, t)] for t in TEMPLATES) for d in docs}
+    base = {d: sum(baseline[(d, t)] for t in TEMPLATES) for d in docs}
+    worse = sum(score[d] < base[d] for d in docs)
+    better = sum(score[d] > base[d] for d in docs)
+    return {
+        "top1": round(sum(hits.values()) / len(hits), 3),
+        "queries": len(hits),
+        "documents": len(docs),
+        "queries_lost_gained": f"{b}/{c}",
+        "documents_worse_better": f"{worse}/{better}",
+        "p_documents": float(f"{mcnemar_p(worse, better):.2g}"),
+    }
 
 
 def main() -> None:
@@ -41,20 +74,26 @@ def main() -> None:
     args = parser.parse_args()
 
     indexer = build_indexer(settings)
-    documents = load_catalog()
-    groups = sorted({d.access_group for d in documents} | {"all_employees"})
+    catalog = load_catalog()
+    # Coverage is separate from ranking: a document with no text layer (a
+    # scanned form) cannot be found by any retriever.
+    present = indexed_ids(indexer.vector_index)
+    documents = [d for d in catalog if d.external_id in present]
+    not_indexed = sorted(d.external_id for d in catalog if d.external_id not in present)
+    groups = sorted({d.access_group for d in catalog} | {"all_employees"})
     translator = None
     if args.translate:
-        from app.generation import OllamaChat
-        from app.retrieval.expansion import QueryTranslator
+        from app.retrieval.expansion import build_translator
 
-        translator = QueryTranslator(
-            OllamaChat(
-                args.translate, base_url=settings.ollama_url, max_output_tokens=128
-            )
+        # Same client settings as serving; cached only to save repeat calls.
+        translator = build_translator(
+            args.translate,
+            settings.ollama_url,
+            settings.translation_timeout_seconds,
+            cache_size=1024,
         )
 
-    configs = [("dense", None), ("hybrid", None)]
+    configs = [("dense", None), ("hybrid", None), ("auto", None)]
     if translator:
         configs.append(("hybrid", translator))
     runs = {}
@@ -69,26 +108,20 @@ def main() -> None:
         runs[retriever.name] = probe(retriever, documents, groups)
 
     baseline = runs["dense"]
-    summary = {}
-    for name, hits in runs.items():
-        b = sum(baseline[q] and not hits[q] for q in hits)
-        c = sum(hits[q] and not baseline[q] for q in hits)
-        summary[name] = {
-            "top1": round(sum(hits.values()) / len(hits), 3),
-            "queries": len(hits),
-            "vs_dense": f"{b}/{c}, p={mcnemar_p(b, c):.2g}",
-        }
+    summary = {name: compare(baseline, hits) for name, hits in runs.items()}
     report = {
         "run_at": datetime.now(UTC).isoformat(timespec="seconds"),
         "generation": indexer.generation.name,
+        "not_indexed": not_indexed,
         "summary": summary,
         "misses": {
-            n: sorted(q for q, ok in h.items() if not ok) for n, h in runs.items()
+            name: sorted(f"{d} | {t}" for (d, t), ok in hits.items() if not ok)
+            for name, hits in runs.items()
         },
     }
     out = RESULTS / "known_item.json"
     out.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(json.dumps(summary, indent=2))
+    print(json.dumps({"not_indexed": not_indexed, **summary}, indent=2))
     print(f"Saved {out}")
 
 

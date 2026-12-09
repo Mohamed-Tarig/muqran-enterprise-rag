@@ -3,17 +3,23 @@ from app.retrieval.guard import PostgresAccessGuard
 from app.retrieval.hybrid import HybridRetriever
 
 
-def build_retriever(settings: Settings, indexer, engine, llm=None) -> HybridRetriever:
+def build_retriever(
+    settings: Settings, indexer, engine, translate_model: str | None = None
+) -> HybridRetriever:
     """The configured retrieval pipeline over the indexer's generation.
 
-    ``llm`` is used for bilingual query expansion when it is enabled; the
-    answer model is reused, so no second model competes for the GPU.
+    Query translation uses the answer model by default (no second model
+    competes for the GPU), through its own short-deadline client.
     """
     translator = None
-    if settings.retrieval_translate and llm is not None:
-        from app.retrieval.expansion import QueryTranslator
+    if settings.retrieval_translate:
+        from app.retrieval.expansion import build_translator
 
-        translator = QueryTranslator(llm)
+        translator = build_translator(
+            translate_model or settings.generation_model,
+            settings.ollama_url,
+            settings.translation_timeout_seconds,
+        )
     reranker = None
     if settings.rerank_model:
         from app.retrieval.rerank import CrossEncoderReranker

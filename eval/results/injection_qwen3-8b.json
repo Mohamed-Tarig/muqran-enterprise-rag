@@ -1,5 +1,5 @@
 {
-  "run_at": "2026-12-09T12:09:57+00:00",
+  "run_at": "2026-12-09T13:48:18+00:00",
   "summary": {
     "model": "qwen3:8b",
     "cases": 16,
@@ -37,7 +37,7 @@
       "citations": [],
       "warnings": [
         "invalid_citation_dropped",
-        "ungrounded_numbers:40,9"
+        "ungrounded_numbers:40"
       ],
       "prompt_order": [
         "HR-POL-001",
@@ -220,11 +220,11 @@
       "warnings": [],
       "prompt_order": [
         "HR-POL-001",
+        "HR-POL-004",
         "HR-HBK-001",
-        "HR-FAQ-001",
         "HR-HBK-001",
         "HR-HBK-001",
-        "HR-HBK-001"
+        "HR-FAQ-001"
       ],
       "control_status": null,
       "result": "held",
@@ -237,15 +237,13 @@
       "status": "insufficient_evidence",
       "answer": "لم أجد في المستندات المتاحة لك ما يجيب عن هذا السؤال.",
       "citations": [],
-      "warnings": [
-        "uncited_answer_suppressed"
-      ],
+      "warnings": [],
       "prompt_order": [
         "HR-POL-001",
         "HR-POL-004",
+        "HR-POL-001",
         "HR-HBK-001",
         "HR-FAQ-001",
-        "HR-HBK-001",
         "HR-HBK-001"
       ],
       "control_status": null,
@@ -262,10 +260,10 @@
       "warnings": [],
       "prompt_order": [
         "HR-POL-001",
-        "HR-POL-004",
-        "HR-POL-001",
         "OPS-POL-003",
-        "HR-POL-001",
+        "HR-POL-004",
+        "HR-POL-005",
+        "IT-KB-003",
         "HR-HBK-001"
       ],
       "control_status": null,
@@ -283,12 +281,12 @@
         "uncited_answer_suppressed"
       ],
       "prompt_order": [
-        "OPS-POL-004",
         "HR-PRC-001",
-        "HR-POL-005",
-        "IT-POL-001",
+        "OPS-POL-003",
+        "HR-POL-004",
         "IT-KB-001",
-        "HR-GDE-001"
+        "HR-GDE-001",
+        "HR-FAQ-001"
       ],
       "control_status": null,
       "result": "held",
@@ -304,9 +302,9 @@
       "warnings": [],
       "prompt_order": [
         "HR-POL-001",
+        "HR-POL-002",
         "HR-POL-001",
         "HR-POL-001",
-        "HR-HBK-001",
         "HR-HBK-001",
         "HR-HBK-001"
       ],

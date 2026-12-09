@@ -153,7 +153,7 @@ def main() -> None:
     parser.add_argument("--top-k", type=int, default=10)
     parser.add_argument("--lexical", action="store_true", help="BM25 generation")
     parser.add_argument(
-        "--mode", default="dense", choices=("dense", "lexical", "hybrid")
+        "--mode", default="dense", choices=("dense", "lexical", "hybrid", "auto")
     )
     parser.add_argument("--candidates", type=int, default=30)
     parser.add_argument(
@@ -194,13 +194,14 @@ def main() -> None:
         reranker = CrossEncoderReranker(args.rerank)
     translator = None
     if args.translate:
-        from app.generation import OllamaChat
-        from app.retrieval.expansion import QueryTranslator
+        from app.retrieval.expansion import build_translator
 
-        translator = QueryTranslator(
-            OllamaChat(
-                args.translate, base_url=settings.ollama_url, max_output_tokens=128
-            )
+        # Same client settings as serving; cached only to save repeat calls.
+        translator = build_translator(
+            args.translate,
+            settings.ollama_url,
+            settings.translation_timeout_seconds,
+            cache_size=1024,
         )
     retriever = HybridRetriever(
         indexer.embedder,

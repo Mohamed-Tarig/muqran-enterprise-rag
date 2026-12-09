@@ -353,7 +353,7 @@ def main() -> None:
     from app.storage.postgres import engine
 
     indexer = build_indexer(settings)
-    retriever = build_retriever(settings, indexer, engine, llm)
+    retriever = build_retriever(settings, indexer, engine, args.model)
     service = AnswerService(retriever, llm)
     for case in QUESTION_CASES:
         outcomes.append(evaluate(case, service.answer(case.question, case.user_groups)))

@@ -3,6 +3,7 @@ import uuid
 from dataclasses import dataclass
 
 from app.embeddings.base import model_slug
+from app.retrieval.lexical import LEXICAL_VERSION
 
 CHUNK_NAMESPACE = uuid.UUID("6f1d6c2e-8f3b-4c55-9a51-0d6c2a7e4b10")
 
@@ -52,7 +53,7 @@ class IndexGeneration:
     def name(self) -> str:
         header = "" if self.contextual_header else "-noctx"
         params = "".join(f"-{p}" for p in self.chunk_params)
-        lexical = "-bm25" if self.lexical else ""
+        lexical = f"-bm25v{LEXICAL_VERSION}" if self.lexical else ""
         return (
             f"{self.chunker_name}-{self.chunker_version}{params}{header}"
             f"__{model_slug(self.embedding_model)}{lexical}"

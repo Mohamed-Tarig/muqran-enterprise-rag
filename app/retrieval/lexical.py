@@ -17,29 +17,41 @@ import unicodedata
 from collections import Counter
 from dataclasses import dataclass
 
-# BM25 parameters. ``avg_length`` is the typical chunk length in tokens: chunks
-# are bounded by the chunker (about 1,000 characters), so a fixed estimate is
-# close enough and avoids a corpus-wide statistic that changes with every
-# document.
+# Version of the tokenizer, hashing and BM25 constants. Any change alters
+# the sparse coordinates or weights, so it is part of the index generation
+# name: points built by another version are re-indexed, never mixed.
+LEXICAL_VERSION = "2"
+
+# BM25 parameters. ``AVG_LENGTH`` is the mean number of terms in an indexed
+# chunk, measured when this version was pinned (``python -m
+# eval.lexical_stats``: 74.6 over 144 chunks, December 2026). It is fixed
+# rather than recomputed per build, so a document's weights do not change
+# when other documents are added; a new measurement means a new
+# LEXICAL_VERSION.
 K1 = 1.2
 B = 0.75
-AVG_LENGTH = 150.0
+AVG_LENGTH = 75.0
 
 _DIACRITICS = re.compile("[ؐ-ًؚ-ٰٟۖ-ۭـ]")
 _ALEF = str.maketrans({"أ": "ا", "إ": "ا", "آ": "ا", "ٱ": "ا", "ى": "ي", "ة": "ه"})
 _DIGITS = str.maketrans("٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹", "01234567890123456789")
-# Thousands separators inside numbers: "80,000" and "80٬000" are one number.
-_THOUSANDS = re.compile(r"(?<=\d)[,٬](?=\d{3}\b)")
-# Identifiers keep their hyphens ("hr-pol-002"); words are letters or digits.
-_TOKEN = re.compile(r"[a-z]+(?:-[a-z0-9]+)+|\w+")
+# Thousands separators inside numbers: "80,000", "80٬000" and "80,000SAR".
+_THOUSANDS = re.compile(r"(?<=\d)[,٬](?=\d{3}(?!\d))")
+# Hyphen look-alikes (non-breaking hyphen, en dash, minus...) in identifiers.
+_DASHES = re.compile("[\u2010-\u2015\u2212\ufe63\uff0d]")
+# Identifiers keep their hyphens ("hr-pol-002"); decimals stay one number
+# ("1.25"); otherwise words are runs of letters or digits.
+_TOKEN = re.compile(r"[a-z]+(?:-[a-z0-9]+)+|\d+(?:\.\d+)?|\w+")
 
 _AR_PREFIXES = ("وبال", "وال", "بال", "كال", "فال", "لل", "ال")
+_AR_CONJUNCTIONS = ("و", "ف")
 _AR_SUFFIXES = ("ات", "ون", "ين", "ها", "ه")
 
 
 def normalize(text: str) -> str:
     text = unicodedata.normalize("NFKC", text).lower()
     text = _DIACRITICS.sub("", text).translate(_ALEF).translate(_DIGITS)
+    text = _DASHES.sub("-", text).replace("٫", ".")
     return _THOUSANDS.sub("", text)
 
 
@@ -71,6 +83,21 @@ def _stem_english(token: str) -> str:
     return token
 
 
+def _arabic_terms(word: str) -> list[str]:
+    """The normalized surface form, plus conservative stems as extra terms.
+
+    Keeping the surface form means stemming can only add matches, never
+    erase a distinction ("مدينة" city and "مدين" debtor share a stem, but
+    their surface forms still differ). A leading conjunction ("وإجازة",
+    "and leave") is tried as a separate stem, since it cannot be told apart
+    from a root letter by rule alone.
+    """
+    terms = {word, _stem_arabic(word)}
+    if word.startswith(_AR_CONJUNCTIONS) and len(word) >= 5:
+        terms.add(_stem_arabic(word[1:]))
+    return sorted(t for t in terms if t not in STOPWORDS)
+
+
 def tokenize(text: str) -> list[str]:
     """Normalized terms. An identifier yields itself and its parts, so
     "HR-POL-002" matches both the exact ID and a question about "POL-002"."""
@@ -85,9 +112,7 @@ def tokenize(text: str) -> list[str]:
         if raw.isascii():
             terms.append(_stem_english(raw) if raw.isalpha() else raw)
         else:
-            stemmed = _stem_arabic(raw)
-            if stemmed not in STOPWORDS:
-                terms.append(stemmed)
+            terms.extend(_arabic_terms(raw))
     return terms
 
 

@@ -45,10 +45,10 @@ uv run python -m scripts.run_worker --drain
 # Periodically: activate versions whose effective date arrived, repair drift
 uv run python -m scripts.reconcile_index
 
-# Evaluate the serving pipeline (hybrid + bilingual expansion, ADR-011)
-uv run python -m eval.run_retrieval --lexical --mode hybrid --translate qwen3:8b \
-    --label production
-uv run python -m eval.run_known_item --translate qwen3:8b   # ID lookups
+# Evaluate the serving pipeline (auto routing, ADR-011)
+uv run python -m eval.run_retrieval --lexical --mode auto --label production
+uv run python -m eval.run_known_item                        # ID lookups
+uv run python -m eval.lexical_stats                         # BM25 average length
 
 # Experiment: build an alternative generation into an exp__ collection
 uv run python -m eval.run_retrieval --build --prefix exp \
@@ -102,23 +102,23 @@ The production generation, rebuilt by the worker through `--stale-index`, reprod
 |---|---|---|
 | Stale secondary source outranks policy | Q102 carry-over: FAQ (5 days) at rank 1, policy at rank 5 | Unchanged by M06. A reranker made it worse; needs authority in ranking |
 | Near-duplicate content in another document | Q011, Q015: the handbook paraphrases the security guide | Q015 3 → 2 with hybrid; Q011 unchanged |
-| Exact identifiers and numbers | Q019 "E-403", Q035 ambulance number | **Fixed by hybrid (M06)**: Q019 4 → 1, Q035 3 → 2 |
-| Answer outside the top 10 | Q033 parking fines | **Fixed by hybrid (M06)**: now rank 3 |
+| Exact identifiers and numbers | Q019 "E-403", Q035 ambulance number | Q019 4 → 2 with auto routing (M06). Q035 unchanged (a phone number is not routed) |
+| Answer outside the top 10 | Q033 parking fines | Rank 3 with hybrid + translation, which is off by default (ADR-011) |
 | No text layer | Q128 (scanned form) | OCR, out of scope |
 
 ## Hybrid retrieval (Milestone 06)
 
-The serving pipeline is now BM25 and dense search over the question **and its translation**, fused by RRF inside one Qdrant query, with the ACL filter in every branch. Full design and numbers are in [ADR-011](adr/011-hybrid-retrieval.md). In summary:
+The index now carries a BM25 sparse vector next to the dense one (bilingual tokenizer, Arabic normalization). Serving uses **`auto` routing**: a query that names an identifier (`HR-POL-003`, `E-403`) goes to hybrid search (BM25 + dense fused by RRF in one Qdrant query, with the ACL filter in every branch). Every other query goes to dense search. Full design and numbers are in [ADR-011](adr/011-hybrid-retrieval.md).
 
-| | Dense (M03) | Hybrid + translation (M06) |
+| | Dense (M03) | Auto (M06) |
 |---|---|---|
-| hit@1 / hit@5 / recall@5 | 0.864 / 0.982 / 0.974 | 0.855 / **0.991** / **0.983** |
-| Cross-lingual hit@1 | 11/12 | **12/12** |
-| Document ID named in the query, top 1 (96 queries) | 34% | **83%** (p < 1e-13) |
+| QA set hit@1 / hit@5 / recall@5 | 0.864 / 0.982 / 0.974 | 0.864 / 0.982 / 0.974 |
+| Document ID named in the query, rank 1 (93 queries, 31 documents) | 35% | **86%** (20 documents better, 0 worse, p = 2e-6) |
+| End-to-end judge correct (8B) | 0.827 | 0.818 (1 question, noise) |
 | Leaks | 0 | 0 |
-| Latency p50 | 17 ms | 370 ms (translation call) |
+| Latency p50 (retrieval) | 19 ms | 18 ms |
 
-On the QA set the differences are not significant (it has almost no ID lookups). Exact-ID lookups and the targeted failures (Q019, Q033, Q107) are where the change shows. BM25 without translation was worse than dense on cross-lingual questions (3/12). A cross-encoder reranker was measured and left off: it demoted the procurement policy in Q107 and promoted outdated summaries.
+Hybrid for every query was worse end to end. Hybrid with query translation had the best recall@5 (0.988) but no better answers. A cross-encoder reranker demoted official and conflicting sources. All three are implemented, measured and switched off.
 
 ### Limitations of this evaluation
 
