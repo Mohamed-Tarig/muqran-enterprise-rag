@@ -89,11 +89,20 @@ def init_keys(force: bool) -> None:
     print(f"Wrote {private_path} and {public_path}")
 
 
-def seed_users() -> None:
+def load_test_users(count: int) -> list[tuple]:
+    """Synthetic employees for load tests: one identity per virtual user, so
+    per-user rate limits behave as they would with real people."""
+    return [
+        (f"loadtest.{i:02d}", f"Load Test {i:02d}", "Sales", ["all_employees"], True)
+        for i in range(1, count + 1)
+    ]
+
+
+def seed_users(directory=DIRECTORY) -> None:
     from app.storage.postgres import engine
 
     with Session(engine) as session, session.begin():
-        for username, name, department, groups, active in DIRECTORY:
+        for username, name, department, groups, active in directory:
             email = f"{username}@{DOMAIN}"
             user = session.scalar(select(User).where(User.email == email))
             if user is None:
@@ -109,7 +118,7 @@ def seed_users() -> None:
             session.add_all(
                 GroupMembership(user_id=user.id, group_name=g) for g in groups
             )
-    print(f"Seeded {len(DIRECTORY)} users")
+    print(f"Seeded {len(directory)} users")
 
 
 def issue_token(email: str, minutes: int) -> str:
@@ -136,6 +145,8 @@ def main() -> None:
     keys = sub.add_parser("init-keys")
     keys.add_argument("--force", action="store_true")
     sub.add_parser("seed-users")
+    load = sub.add_parser("seed-load-users")
+    load.add_argument("--count", type=int, default=20)
     token = sub.add_parser("token")
     token.add_argument("email")
     token.add_argument("--minutes", type=int, default=60)
@@ -145,6 +156,8 @@ def main() -> None:
         init_keys(args.force)
     elif args.command == "seed-users":
         seed_users()
+    elif args.command == "seed-load-users":
+        seed_users(load_test_users(args.count))
     else:
         print(issue_token(args.email, args.minutes))
 

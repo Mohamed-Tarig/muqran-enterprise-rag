@@ -1,0 +1,46 @@
+{
+  "levels": [
+    {
+      "concurrent_users": 2,
+      "client_backoff": true,
+      "requests": 62,
+      "answers_per_minute": 40.4,
+      "latency_ms_p50": 2972.6,
+      "latency_ms_p95": 3886.2,
+      "latency_ms_p99": 4155.1,
+      "status_codes": {
+        "200": 62
+      },
+      "rejected_rate": 0.0,
+      "server_stage_ms_mean": {
+        "retrieval": 30.5,
+        "generation": 1453.6,
+        "total": 2937.5
+      },
+      "gpu_memory_peak_mib": 8264,
+      "gpu_util_mean_pct": 82
+    },
+    {
+      "concurrent_users": 4,
+      "client_backoff": true,
+      "requests": 67,
+      "answers_per_minute": 42.5,
+      "latency_ms_p50": 5638.7,
+      "latency_ms_p95": 7072.5,
+      "latency_ms_p99": 7564.8,
+      "status_codes": {
+        "200": 67
+      },
+      "rejected_rate": 0.0,
+      "server_stage_ms_mean": {
+        "retrieval": 26.6,
+        "generation": 1382.2,
+        "total": 5490.5
+      },
+      "gpu_memory_peak_mib": 8189,
+      "gpu_util_mean_pct": 82
+    }
+  ],
+  "label": "gate1",
+  "run_at": "2026-12-09T15:07:10+00:00"
+}

@@ -1,3 +1,25 @@
+# Local deployment of the whole system.
+#
+#   docker compose up -d                       # Ollama on the host (default)
+#   docker compose --profile gpu up -d         # Ollama in a GPU container
+#
+# Settings come from .env (see .env.example). Container-to-container
+# addresses are set here and override .env.
+
+x-app: &app
+  build: .
+  image: muqran-knowledge-hub:local
+  restart: unless-stopped
+  env_file: .env
+  environment: &app-env
+    POSTGRES_HOST: postgres
+    POSTGRES_PORT: "5432"
+    QDRANT_URL: http://qdrant:6333
+    OLLAMA_URL: ${COMPOSE_OLLAMA_URL:-http://host.docker.internal:11434}
+    ENVIRONMENT: ${COMPOSE_ENVIRONMENT:-local}
+  extra_hosts:
+    - "host.docker.internal:host-gateway"
+
 services:
   postgres:
     image: postgres:17.6
@@ -24,7 +46,70 @@ services:
       - "127.0.0.1:6334:6334"
     volumes:
       - qdrant_data:/qdrant/storage
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c ':> /dev/tcp/127.0.0.1/6333' || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Schema migrations run once, before the API and worker start.
+  migrate:
+    <<: *app
+    restart: "no"
+    command: ["alembic", "upgrade", "head"]
+    healthcheck:
+      disable: true
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  api:
+    <<: *app
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      # Public key only: the API verifies tokens, it never signs them.
+      - ./secrets/jwt_public.pem:/app/secrets/jwt_public.pem:ro
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      qdrant:
+        condition: service_healthy
+
+  worker:
+    <<: *app
+    command: ["python", "-m", "scripts.run_worker"]
+    volumes:
+      - ./data:/app/data
+    healthcheck:
+      disable: true
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      qdrant:
+        condition: service_healthy
+
+  # Optional: the model server in a container with the GPU. Set
+  # COMPOSE_OLLAMA_URL=http://ollama:11434 and stop the host's Ollama first, since
+  # both would hold the GPU.
+  ollama:
+    image: ${OLLAMA_IMAGE:-ollama/ollama:latest}
+    profiles: ["gpu"]
+    restart: unless-stopped
+    environment:
+      OLLAMA_NUM_PARALLEL: "2"
+      OLLAMA_KEEP_ALIVE: "24h"
+    volumes:
+      - ollama_models:/root/.ollama
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
 
 volumes:
   postgres_data:
   qdrant_data:
+  ollama_models:

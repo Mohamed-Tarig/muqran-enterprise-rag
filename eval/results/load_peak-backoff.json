@@ -1,0 +1,49 @@
+{
+  "levels": [
+    {
+      "concurrent_users": 12,
+      "client_backoff": true,
+      "requests": 128,
+      "answers_per_minute": 54.8,
+      "latency_ms_p50": 11023.8,
+      "latency_ms_p95": 12567.1,
+      "latency_ms_p99": 13588.1,
+      "status_codes": {
+        "503": 36,
+        "200": 92
+      },
+      "rejected_rate": 0.281,
+      "server_stage_ms_mean": {
+        "retrieval": 43.8,
+        "generation": 2119.1,
+        "total": 10383.4
+      },
+      "gpu_memory_peak_mib": 8269,
+      "gpu_util_mean_pct": 80
+    },
+    {
+      "concurrent_users": 16,
+      "client_backoff": true,
+      "requests": 203,
+      "answers_per_minute": 56.0,
+      "latency_ms_p50": 10555.0,
+      "latency_ms_p95": 12346.5,
+      "latency_ms_p99": 12676.1,
+      "status_codes": {
+        "503": 108,
+        "200": 94,
+        "0": 1
+      },
+      "rejected_rate": 0.537,
+      "server_stage_ms_mean": {
+        "retrieval": 37.8,
+        "generation": 2092.1,
+        "total": 10235.2
+      },
+      "gpu_memory_peak_mib": 8258,
+      "gpu_util_mean_pct": 78
+    }
+  ],
+  "label": "peak-backoff",
+  "run_at": "2026-12-09T15:03:35+00:00"
+}

@@ -1,0 +1,82 @@
+{
+  "levels": [
+    {
+      "concurrent_users": 1,
+      "requests": 50,
+      "answers_per_minute": 32.9,
+      "latency_ms_p50": 1666.6,
+      "latency_ms_p95": 2555.6,
+      "latency_ms_p99": 9633.0,
+      "status_codes": {
+        "200": 50
+      },
+      "rejected_rate": 0.0,
+      "server_stage_ms_mean": {
+        "retrieval": 84.6,
+        "generation": 1723.6,
+        "total": 1812.5
+      },
+      "gpu_memory_peak_mib": 8366,
+      "gpu_util_mean_pct": 64
+    },
+    {
+      "concurrent_users": 2,
+      "requests": 79,
+      "answers_per_minute": 50.9,
+      "latency_ms_p50": 2256.3,
+      "latency_ms_p95": 3701.0,
+      "latency_ms_p99": 4601.4,
+      "status_codes": {
+        "200": 79
+      },
+      "rejected_rate": 0.0,
+      "server_stage_ms_mean": {
+        "retrieval": 32.1,
+        "generation": 2303.8,
+        "total": 2341.2
+      },
+      "gpu_memory_peak_mib": 8252,
+      "gpu_util_mean_pct": 75
+    },
+    {
+      "concurrent_users": 4,
+      "requests": 83,
+      "answers_per_minute": 53.5,
+      "latency_ms_p50": 4484.0,
+      "latency_ms_p95": 6018.1,
+      "latency_ms_p99": 7493.5,
+      "status_codes": {
+        "200": 83
+      },
+      "rejected_rate": 0.0,
+      "server_stage_ms_mean": {
+        "retrieval": 39.6,
+        "generation": 2197.8,
+        "total": 4434.7
+      },
+      "gpu_memory_peak_mib": 8245,
+      "gpu_util_mean_pct": 75
+    },
+    {
+      "concurrent_users": 8,
+      "requests": 94,
+      "answers_per_minute": 56.7,
+      "latency_ms_p50": 8077.0,
+      "latency_ms_p95": 10729.9,
+      "latency_ms_p99": 11471.6,
+      "status_codes": {
+        "200": 94
+      },
+      "rejected_rate": 0.0,
+      "server_stage_ms_mean": {
+        "retrieval": 41.4,
+        "generation": 2041.6,
+        "total": 8041.4
+      },
+      "gpu_memory_peak_mib": 8259,
+      "gpu_util_mean_pct": 73
+    }
+  ],
+  "label": "gate2",
+  "run_at": "2026-12-09T14:49:32+00:00"
+}

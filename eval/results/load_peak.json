@@ -1,0 +1,26 @@
+{
+  "levels": [
+    {
+      "concurrent_users": 10,
+      "client_backoff": true,
+      "requests": 96,
+      "answers_per_minute": 56.2,
+      "latency_ms_p50": 10379.7,
+      "latency_ms_p95": 13192.1,
+      "latency_ms_p99": 14222.2,
+      "status_codes": {
+        "200": 96
+      },
+      "rejected_rate": 0.0,
+      "server_stage_ms_mean": {
+        "retrieval": 43.8,
+        "generation": 2084.2,
+        "total": 10093.4
+      },
+      "gpu_memory_peak_mib": 8284,
+      "gpu_util_mean_pct": 81
+    }
+  ],
+  "label": "peak",
+  "run_at": "2026-12-09T14:59:29+00:00"
+}
