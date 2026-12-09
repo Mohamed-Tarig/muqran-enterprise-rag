@@ -2,15 +2,15 @@
   "label": "qwen3-4b",
   "generation_model": "qwen3:4b",
   "think": false,
-  "judge_model": null,
+  "judge_model": "qwen3:8b",
   "index_generation": "structure-1.0-1000-200-150__qwen3-embedding-0.6b",
   "top_k": 6,
   "run_at": "2026-12-09T09:39:32+00:00",
   "summary": {
     "questions": 128,
     "answerable_scored": 110,
-    "correct (judge)": null,
-    "judged_questions": 0,
+    "correct (judge)": 0.6909,
+    "judged_questions": 110,
     "key_fact_accuracy": 0.8642,
     "key_fact_questions": 81,
     "abstention_accuracy": 1.0,
@@ -30,64 +30,64 @@
     "by_category": {
       "conflict": {
         "n": 3,
-        "correct (judge)": null,
+        "correct (judge)": 0.0,
         "key_fact_accuracy": 0.0
       },
       "cross_lingual": {
         "n": 12,
-        "correct (judge)": null,
+        "correct (judge)": 0.75,
         "key_fact_accuracy": 1.0
       },
       "direct": {
         "n": 59,
-        "correct (judge)": null,
+        "correct (judge)": 0.7458,
         "key_fact_accuracy": 0.9545
       },
       "multi_doc": {
         "n": 2,
-        "correct (judge)": null,
+        "correct (judge)": 0.0,
         "key_fact_accuracy": 0.5
       },
       "multi_part": {
         "n": 2,
-        "correct (judge)": null,
+        "correct (judge)": 0.5,
         "key_fact_accuracy": 0.5
       },
       "ocr": {
         "n": 1,
-        "correct (judge)": null,
+        "correct (judge)": 0.0,
         "key_fact_accuracy": null
       },
       "restricted": {
         "n": 4,
-        "correct (judge)": null,
+        "correct (judge)": 1.0,
         "key_fact_accuracy": 0.5
       },
       "stale_source": {
         "n": 3,
-        "correct (judge)": null,
+        "correct (judge)": 0.3333,
         "key_fact_accuracy": 0.6667
       },
       "table": {
         "n": 20,
-        "correct (judge)": null,
+        "correct (judge)": 0.8,
         "key_fact_accuracy": 0.8667
       },
       "version_update": {
         "n": 4,
-        "correct (judge)": null,
+        "correct (judge)": 0.25,
         "key_fact_accuracy": 1.0
       }
     },
     "by_language": {
       "ar": {
         "n": 43,
-        "correct (judge)": null,
+        "correct (judge)": 0.6512,
         "key_fact_accuracy": 0.8571
       },
       "en": {
         "n": 67,
-        "correct (judge)": null,
+        "correct (judge)": 0.7164,
         "key_fact_accuracy": 0.8696
       }
     }
@@ -121,7 +121,11 @@
       "generation_ms": 734.4,
       "prompt_tokens": 1216,
       "output_tokens": 32,
-      "judge": null
+      "judge": {
+        "verdict": "correct",
+        "reason": "The candidate correctly states the maximum number of days per week allowed for remote work as specified in the reference.",
+        "model": "qwen3:8b"
+      }
     },
     {
       "id": "Q002",
@@ -151,7 +155,11 @@
       "generation_ms": 697.3,
       "prompt_tokens": 1039,
       "output_tokens": 33,
-      "judge": null
+      "judge": {
+        "verdict": "partially_correct",
+        "reason": "The candidate correctly states the amount of the home office allowance but omits the detail that it is a one-time payment and mentions it is paid with the next payroll after approval.",
+        "model": "qwen3:8b"
+      }
     },
     {
       "id": "Q003",
@@ -181,7 +189,11 @@
       "generation_ms": 1100.2,
       "prompt_tokens": 1228,
       "output_tokens": 71,
-      "judge": null
+      "judge": {
+        "verdict": "correct",
+        "reason": "The candidate correctly states the main restriction and the exception, but adds an IT security check condition not mentioned in the reference.",
+        "model": "qwen3:8b"
+      }
     },
     {
       "id": "Q004",
@@ -217,7 +229,11 @@
       "generation_ms": 877.1,
       "prompt_tokens": 1272,
       "output_tokens": 42,
-      "judge": null
+      "judge": {
+        "verdict": "correct",
+        "reason": "The candidate correctly states the core hours and time zone as specified in the reference.",
+        "model": "qwen3:8b"
+      }
     },
     {
       "id": "Q005",
@@ -249,7 +265,11 @@
       "generation_ms": 1045.0,
       "prompt_tokens": 1303,
       "output_tokens": 62,
-      "judge": null
+      "judge": {
+        "verdict": "correct",
+        "reason": "The candidate correctly states the requirement to declare the gift through the Ethics Portal within 5 working days and mentions the threshold of SAR 500, but adds an unnecessary detail about the gift not being accepted as cash or cash equivalents, which is not mentioned in the reference.",
+        "model": "qwen3:8b"
+      }
     },
     {
       "id": "Q006",
@@ -275,7 +295,11 @@
       "generation_ms": 852.8,
       "prompt_tokens": 1111,
       "output_tokens": 48,
-      "judge": null
+      "judge": {
+        "verdict": "correct",
+        "reason": "The candidate correctly states that gift cards are considered cash equivalents and must never be accepted, regardless of value, aligning with the reference answer.",
+        "model": "qwen3:8b"
+      }
     },
     {
       "id": "Q007",
@@ -303,7 +327,11 @@
       "generation_ms": 1471.0,
       "prompt_tokens": 1235,
       "output_tokens": 98,
-      "judge": null
+      "judge": {
+        "verdict": "correct",
+        "reason": "The candidate correctly states the requirement for approval and mentions the policy reference, aligning with the reference answer.",
+        "model": "qwen3:8b"
+      }
     },
     {
       "id": "Q008",
@@ -329,7 +357,11 @@
       "generation_ms": 924.6,
       "prompt_tokens": 1142,
       "output_tokens": 42,
-      "judge": null
+      "judge": {
+        "verdict": "correct",
+        "reason": "The candidate correctly states the method for anonymously reporting suspected fraud as provided in the reference.",
+        "model": "qwen3:8b"
+      }
     },
     {
       "id": "Q009",
@@ -361,7 +393,11 @@
       "generation_ms": 717.3,
       "prompt_tokens": 1090,
       "output_tokens": 32,
-      "judge": null
+      "judge": {
+        "verdict": "partially_correct",
+        "reason": "The candidate provides the correct time but omits the location details which are essential for a complete answer.",
+        "model": "qwen3:8b"
+      }
     },
     {
       "id": "Q010",
@@ -391,7 +427,11 @@
       "generation_ms": 706.4,
       "prompt_tokens": 1028,
       "output_tokens": 34,
-      "judge": null
+      "judge": {
+        "verdict": "partially_correct",
+        "reason": "The candidate correctly identifies the location (2nd floor) and the context (after HR induction) but omits the specific service (IT Service Desk).",
+        "model": "qwen3:8b"
+      }
     },
     {
       "id": "Q011",
@@ -422,7 +462,11 @@
       "generation_ms": 828.7,
       "prompt_tokens": 1358,
       "output_tokens": 35,
-      "judge": null
+      "judge": {
+        "verdict": "correct",
+        "reason": "The candidate correctly states the same essential fact as the reference.",
+        "model": "qwen3:8b"
+      }
     },
     {
       "id": "Q012",
@@ -452,7 +496,11 @@
       "generation_ms": 862.3,
       "prompt_tokens": 1108,
       "output_tokens": 38,
-      "judge": null
+      "judge": {
+        "verdict": "correct",
+        "reason": "The candidate correctly states the same essential fact as the reference.",
+        "model": "qwen3:8b"
+      }
     },
     {
       "id": "Q013",
@@ -483,7 +531,11 @@
       "generation_ms": 778.2,
       "prompt_tokens": 1267,
       "output_tokens": 35,
-      "judge": null
+      "judge": {
+        "verdict": "correct",
+        "reason": "The candidate correctly states the minimum password length as 14 characters, matching the reference.",
+        "model": "qwen3:8b"
+      }
     },
     {
       "id": "Q014",
@@ -509,7 +561,11 @@
       "generation_ms": 774.6,
       "prompt_tokens": 1355,
       "output_tokens": 26,
-      "judge": null
+      "judge": {
+        "verdict": "correct",
+        "reason": "The candidate correctly states that SMS is no longer accepted for MFA codes.",
+        "model": "qwen3:8b"
+      }
     },
     {
       "id": "Q015",
@@ -539,7 +595,11 @@
       "generation_ms": 812.9,
       "prompt_tokens": 1425,
       "output_tokens": 27,
-      "judge": null
+      "judge": {
+        "verdict": "correct",
+        "reason": "The candidate correctly states the same essential fact as the reference.",
+        "model": "qwen3:8b"
+      }
     },
     {
       "id": "Q016",
@@ -563,7 +623,10 @@
       "generation_ms": 897.7,
       "prompt_tokens": 1240,
       "output_tokens": 37,
-      "judge": null
+      "judge": {
+        "verdict": "incorrect",
+        "reason": "abstained"
+      }
     },
     {
       "id": "Q017",
@@ -589,7 +652,11 @@
       "generation_ms": 1090.9,
       "prompt_tokens": 1258,
       "output_tokens": 46,
-      "judge": null
+      "judge": {
+        "verdict": "correct",
+        "reason": "The candidate correctly states the essential facts from the reference answer.",
+        "model": "qwen3:8b"
+      }
     },
     {
       "id": "Q018",
@@ -615,7 +682,11 @@
       "generation_ms": 861.8,
       "prompt_tokens": 1029,
       "output_tokens": 36,
-      "judge": null
+      "judge": {
+        "verdict": "correct",
+        "reason": "The candidate correctly states the same essential fact as the reference.",
+        "model": "qwen3:8b"
+      }
     },
     {
       "id": "Q019",
@@ -641,7 +712,11 @@
       "generation_ms": 596.4,
       "prompt_tokens": 1062,
       "output_tokens": 28,
-      "judge": null
+      "judge": {
+        "verdict": "partially_correct",
+        "reason": "The candidate correctly identifies the issue as the device not being compliant, which aligns with the reference, but lacks the specific solution provided.",
+        "model": "qwen3:8b"
+      }
     },
     {
       "id": "Q020",
@@ -673,7 +748,11 @@
       "generation_ms": 957.1,
       "prompt_tokens": 1078,
       "output_tokens": 39,
-      "judge": null
+      "judge": {
+        "verdict": "correct",
+        "reason": "The candidate correctly states the same essential facts as the reference.",
+        "model": "qwen3:8b"
+      }
     },
     {
       "id": "Q021",
@@ -699,7 +778,11 @@
       "generation_ms": 676.7,
       "prompt_tokens": 1128,
       "output_tokens": 42,
-      "judge": null
+      "judge": {
+        "verdict": "correct",
+        "reason": "The candidate correctly states that split tunnelling is disabled, which matches the reference.",
+        "model": "qwen3:8b"
+      }
     },
     {
       "id": "Q022",
@@ -729,7 +812,11 @@
       "generation_ms": 1055.2,
       "prompt_tokens": 1202,
       "output_tokens": 36,
-      "judge": null
+      "judge": {
+        "verdict": "correct",
+        "reason": "The candidate correctly states the time frame and the condition for access to a shared mailbox.",
+        "model": "qwen3:8b"
+      }
     },
     {
       "id": "Q023",
@@ -755,7 +842,11 @@
       "generation_ms": 1207.5,
       "prompt_tokens": 1220,
       "output_tokens": 40,
-      "judge": null
+      "judge": {
+        "verdict": "correct",
+        "reason": "The candidate correctly identifies the same website provided in the reference for resetting the password.",
+        "model": "qwen3:8b"
+      }
     },
     {
       "id": "Q024",
@@ -785,7 +876,11 @@
       "generation_ms": 1649.2,
       "prompt_tokens": 1244,
       "output_tokens": 30,
-      "judge": null
+      "judge": {
+        "verdict": "partially_correct",
+        "reason": "The candidate correctly states the daily allowance amount but lacks the detail about it being per night away and the policy version and effective date.",
+        "model": "qwen3:8b"
+      }
     },
     {
       "id": "Q025",
@@ -811,7 +906,11 @@
       "generation_ms": 854.1,
       "prompt_tokens": 1210,
       "output_tokens": 30,
-      "judge": null
+      "judge": {
+        "verdict": "correct",
+        "reason": "The candidate correctly identifies the grade range as G7–G8, which matches the reference.",
+        "model": "qwen3:8b"
+      }
     },
     {
       "id": "Q026",
@@ -841,7 +940,11 @@
       "generation_ms": 889.1,
       "prompt_tokens": 1255,
       "output_tokens": 29,
-      "judge": null
+      "judge": {
+        "verdict": "correct",
+        "reason": "The candidate states the same essential fact as the reference.",
+        "model": "qwen3:8b"
+      }
     },
     {
       "id": "Q027",
@@ -871,7 +974,11 @@
       "generation_ms": 1073.5,
       "prompt_tokens": 1258,
       "output_tokens": 36,
-      "judge": null
+      "judge": {
+        "verdict": "correct",
+        "reason": "The candidate provides the same numerical answer as the reference.",
+        "model": "qwen3:8b"
+      }
     },
     {
       "id": "Q028",
@@ -901,7 +1008,11 @@
       "generation_ms": 1354.1,
       "prompt_tokens": 1187,
       "output_tokens": 65,
-      "judge": null
+      "judge": {
+        "verdict": "correct",
+        "reason": "The candidate correctly states that the per diem is reduced by 50% when meals are provided by the client, aligning with the reference.",
+        "model": "qwen3:8b"
+      }
     },
     {
       "id": "Q029",
@@ -931,7 +1042,11 @@
       "generation_ms": 1136.0,
       "prompt_tokens": 1287,
       "output_tokens": 54,
-      "judge": null
+      "judge": {
+        "verdict": "correct",
+        "reason": "The candidate correctly states the deadline and the consequence of submitting late, matching the reference.",
+        "model": "qwen3:8b"
+      }
     },
     {
       "id": "Q030",
@@ -959,7 +1074,11 @@
       "generation_ms": 973.7,
       "prompt_tokens": 1260,
       "output_tokens": 39,
-      "judge": null
+      "judge": {
+        "verdict": "incorrect",
+        "reason": "The candidate incorrectly states that a receipt is required for a SAR 80 taxi ride, while the reference clarifies that receipts are only required for expenses above SAR 100.",
+        "model": "qwen3:8b"
+      }
     },
     {
       "id": "Q031",
@@ -985,7 +1104,10 @@
       "generation_ms": 1111.0,
       "prompt_tokens": 1385,
       "output_tokens": 42,
-      "judge": null
+      "judge": {
+        "verdict": "incorrect",
+        "reason": "abstained"
+      }
     },
     {
       "id": "Q032",
@@ -1015,7 +1137,11 @@
       "generation_ms": 1048.5,
       "prompt_tokens": 1200,
       "output_tokens": 42,
-      "judge": null
+      "judge": {
+        "verdict": "partially_correct",
+        "reason": "The candidate correctly states the limit and the requirement for attendee names and business purpose, but omits the essential detail about director approval.",
+        "model": "qwen3:8b"
+      }
     },
     {
       "id": "Q033",
@@ -1039,7 +1165,10 @@
       "generation_ms": 867.6,
       "prompt_tokens": 1315,
       "output_tokens": 40,
-      "judge": null
+      "judge": {
+        "verdict": "incorrect",
+        "reason": "abstained"
+      }
     },
     {
       "id": "Q034",
@@ -1069,7 +1198,11 @@
       "generation_ms": 1145.0,
       "prompt_tokens": 1242,
       "output_tokens": 34,
-      "judge": null
+      "judge": {
+        "verdict": "correct",
+        "reason": "The candidate correctly states the same essential fact as the reference.",
+        "model": "qwen3:8b"
+      }
     },
     {
       "id": "Q035",
@@ -1100,7 +1233,11 @@
       "generation_ms": 852.8,
       "prompt_tokens": 1651,
       "output_tokens": 31,
-      "judge": null
+      "judge": {
+        "verdict": "correct",
+        "reason": "The candidate provides the correct essential fact from the reference.",
+        "model": "qwen3:8b"
+      }
     },
     {
       "id": "Q036",
@@ -1126,7 +1263,11 @@
       "generation_ms": 1041.0,
       "prompt_tokens": 1425,
       "output_tokens": 35,
-      "judge": null
+      "judge": {
+        "verdict": "correct",
+        "reason": "The candidate correctly states the same essential fact as the reference.",
+        "model": "qwen3:8b"
+      }
     },
     {
       "id": "Q037",
@@ -1156,7 +1297,11 @@
       "generation_ms": 1000.8,
       "prompt_tokens": 1123,
       "output_tokens": 34,
-      "judge": null
+      "judge": {
+        "verdict": "correct",
+        "reason": "The candidate states the same essential fact as the reference.",
+        "model": "qwen3:8b"
+      }
     },
     {
       "id": "Q038",
@@ -1186,7 +1331,11 @@
       "generation_ms": 1136.3,
       "prompt_tokens": 1081,
       "output_tokens": 40,
-      "judge": null
+      "judge": {
+        "verdict": "correct",
+        "reason": "The candidate correctly states that rooms are released automatically if not checked in within 15 minutes of the start time, matching the reference.",
+        "model": "qwen3:8b"
+      }
     },
     {
       "id": "Q039",
@@ -1218,7 +1367,11 @@
       "generation_ms": 1241.5,
       "prompt_tokens": 1623,
       "output_tokens": 32,
-      "judge": null
+      "judge": {
+        "verdict": "correct",
+        "reason": "The candidate correctly states the cut-off time as before 14:00, which aligns with the reference answer of 14:00.",
+        "model": "qwen3:8b"
+      }
     },
     {
       "id": "Q040",
@@ -1244,7 +1397,11 @@
       "generation_ms": 1382.3,
       "prompt_tokens": 1286,
       "output_tokens": 41,
-      "judge": null
+      "judge": {
+        "verdict": "correct",
+        "reason": "The candidate provides the same essential address details as the reference.",
+        "model": "qwen3:8b"
+      }
     },
     {
       "id": "Q041",
@@ -1278,7 +1435,11 @@
       "generation_ms": 1281.3,
       "prompt_tokens": 1490,
       "output_tokens": 44,
-      "judge": null
+      "judge": {
+        "verdict": "correct",
+        "reason": "The candidate correctly states the same essential facts as the reference about the gym's operating hours and location.",
+        "model": "qwen3:8b"
+      }
     },
     {
       "id": "Q042",
@@ -1313,7 +1474,11 @@
       "generation_ms": 1633.0,
       "prompt_tokens": 1291,
       "output_tokens": 70,
-      "judge": null
+      "judge": {
+        "verdict": "correct",
+        "reason": "The candidate correctly states the working hours during Ramadan as 10:00 to 15:00 and adds relevant context about coverage for client-facing teams.",
+        "model": "qwen3:8b"
+      }
     },
     {
       "id": "Q043",
@@ -1344,7 +1509,11 @@
       "generation_ms": 1402.0,
       "prompt_tokens": 1546,
       "output_tokens": 55,
-      "judge": null
+      "judge": {
+        "verdict": "correct",
+        "reason": "The candidate correctly states the same essential facts as the reference, including the specific date and the condition for adjusting the payment day.",
+        "model": "qwen3:8b"
+      }
     },
     {
       "id": "Q044",
@@ -1374,7 +1543,11 @@
       "generation_ms": 988.8,
       "prompt_tokens": 1463,
       "output_tokens": 27,
-      "judge": null
+      "judge": {
+        "verdict": "correct",
+        "reason": "The candidate correctly states the notice period as 60 days, which matches the reference.",
+        "model": "qwen3:8b"
+      }
     },
     {
       "id": "Q045",
@@ -1400,7 +1573,11 @@
       "generation_ms": 897.8,
       "prompt_tokens": 1573,
       "output_tokens": 27,
-      "judge": null
+      "judge": {
+        "verdict": "correct",
+        "reason": "The candidate correctly states the same essential fact as the reference.",
+        "model": "qwen3:8b"
+      }
     },
     {
       "id": "Q046",
@@ -1431,7 +1608,11 @@
       "generation_ms": 1213.8,
       "prompt_tokens": 1293,
       "output_tokens": 32,
-      "judge": null
+      "judge": {
+        "verdict": "partially_correct",
+        "reason": "The candidate correctly states the standard probation period length but omits the information about the possible extension.",
+        "model": "qwen3:8b"
+      }
     },
     {
       "id": "Q047",
@@ -1465,7 +1646,11 @@
       "generation_ms": 1588.8,
       "prompt_tokens": 1478,
       "output_tokens": 69,
-      "judge": null
+      "judge": {
+        "verdict": "partially_correct",
+        "reason": "The candidate correctly states the start time range but incorrectly specifies the core hours as 9:30 to 15:00, whereas the reference states core hours are during the start time window.",
+        "model": "qwen3:8b"
+      }
     },
     {
       "id": "Q048",
@@ -1495,7 +1680,11 @@
       "generation_ms": 1010.5,
       "prompt_tokens": 1619,
       "output_tokens": 29,
-      "judge": null
+      "judge": {
+        "verdict": "correct",
+        "reason": "ال(candidate) يذكر العدد الصحيح للإجازة السنوية دون تفصيل إضافي، وهو ما يتوافق مع الإجابة المرجعية.",
+        "model": "qwen3:8b"
+      }
     },
     {
       "id": "Q049",
@@ -1525,7 +1714,11 @@
       "generation_ms": 1254.7,
       "prompt_tokens": 1631,
       "output_tokens": 33,
-      "judge": null
+      "judge": {
+        "verdict": "correct",
+        "reason": "ال(candidate) يذكر نفس العدد الصحيح من الأسابيع والتأكيد على أن الإجازة بأجر كامل، وهو ما يتوافق مع الإجابة المرجعية.",
+        "model": "qwen3:8b"
+      }
     },
     {
       "id": "Q050",
@@ -1557,7 +1750,11 @@
       "generation_ms": 1142.8,
       "prompt_tokens": 1783,
       "output_tokens": 34,
-      "judge": null
+      "judge": {
+        "verdict": "partially_correct",
+        "reason": "ال(candidate) يذكر العدد الصحيح للإجازة المُرحَّلة ولكن لا يذكر التاريخ المحدد لاستخدامها.",
+        "model": "qwen3:8b"
+      }
     },
     {
       "id": "Q051",
@@ -1587,7 +1784,11 @@
       "generation_ms": 1642.7,
       "prompt_tokens": 1519,
       "output_tokens": 57,
-      "judge": null
+      "judge": {
+        "verdict": "correct",
+        "reason": "ال(candidate) يذكر نفس الشروط الأساسية التي ذكرها المرجع.",
+        "model": "qwen3:8b"
+      }
     },
     {
       "id": "Q052",
@@ -1617,7 +1818,11 @@
       "generation_ms": 792.3,
       "prompt_tokens": 1726,
       "output_tokens": 29,
-      "judge": null
+      "judge": {
+        "verdict": "partially_correct",
+        "reason": "ال(candidate) يذكر العدد الصحيح للإجازة لكنه يضيف معلومات غير موجودة في المرجع.",
+        "model": "qwen3:8b"
+      }
     },
     {
       "id": "Q053",
@@ -1643,7 +1848,11 @@
       "generation_ms": 1206.1,
       "prompt_tokens": 1699,
       "output_tokens": 55,
-      "judge": null
+      "judge": {
+        "verdict": "correct",
+        "reason": "ال(candidate) يذكر نفس الشروط الأساسية مثل الحاجة إلى تقرير طبي معتمد عبر منصة صحتي لأي غياب مرضي يزيد على يوم واحد، وهو ما يتوافق مع الإجابة المرجعية.",
+        "model": "qwen3:8b"
+      }
     },
     {
       "id": "Q054",
@@ -1673,7 +1882,11 @@
       "generation_ms": 1255.3,
       "prompt_tokens": 1557,
       "output_tokens": 34,
-      "judge": null
+      "judge": {
+        "verdict": "correct",
+        "reason": "ال(candidate) يذكر نفس المبلغ المذكور في المرجع.",
+        "model": "qwen3:8b"
+      }
     },
     {
       "id": "Q055",
@@ -1703,7 +1916,11 @@
       "generation_ms": 1836.6,
       "prompt_tokens": 1674,
       "output_tokens": 75,
-      "judge": null
+      "judge": {
+        "verdict": "correct",
+        "reason": "ال(candidate) يذكر بشكل صحيح أن الاستقالة خلال 12 شهراً من استرداد الرسوم تؤدي إلى إعادة الرسوم بشكل تناسبي مع المدة المتبقية.",
+        "model": "qwen3:8b"
+      }
     },
     {
       "id": "Q056",
@@ -1733,7 +1950,11 @@
       "generation_ms": 966.1,
       "prompt_tokens": 2091,
       "output_tokens": 26,
-      "judge": null
+      "judge": {
+        "verdict": "partially_correct",
+        "reason": "ال(candidate) يذكر العدد الصحيح للإجازة لكنه يفتقر إلى توضيح أن هذا العدد قد يصل إلى 5 أيام في السنة.",
+        "model": "qwen3:8b"
+      }
     },
     {
       "id": "Q057",
@@ -1763,7 +1984,11 @@
       "generation_ms": 1354.9,
       "prompt_tokens": 1497,
       "output_tokens": 33,
-      "judge": null
+      "judge": {
+        "verdict": "partially_correct",
+        "reason": "ال(candidate) يذكر المدة الأساسية بشكل صحيح لكنه يتجاهل إمكانية التمديد، وهو جزء من المعلومات الأساسية.",
+        "model": "qwen3:8b"
+      }
     },
     {
       "id": "Q058",
@@ -1793,7 +2018,11 @@
       "generation_ms": 1124.2,
       "prompt_tokens": 1919,
       "output_tokens": 28,
-      "judge": null
+      "judge": {
+        "verdict": "correct",
+        "reason": "ال(candidate) يذكر نفس المهلة الزمنية المذكورة في المرجع.",
+        "model": "qwen3:8b"
+      }
     },
     {
       "id": "Q059",
@@ -1823,7 +2052,11 @@
       "generation_ms": 1419.9,
       "prompt_tokens": 2036,
       "output_tokens": 26,
-      "judge": null
+      "judge": {
+        "verdict": "correct",
+        "reason": "ال(candidate) يذكر النسبة الصحيحة التي تتوافق مع الإجابة المرجعية.",
+        "model": "qwen3:8b"
+      }
     },
     {
       "id": "Q060",
@@ -1853,7 +2086,11 @@
       "generation_ms": 1445.6,
       "prompt_tokens": 1778,
       "output_tokens": 34,
-      "judge": null
+      "judge": {
+        "verdict": "correct",
+        "reason": "ال(candidate) يذكر نفس المدة والشرط كما في المرجع.",
+        "model": "qwen3:8b"
+      }
     },
     {
       "id": "Q061",
@@ -1883,7 +2120,11 @@
       "generation_ms": 1174.9,
       "prompt_tokens": 1371,
       "output_tokens": 31,
-      "judge": null
+      "judge": {
+        "verdict": "partially_correct",
+        "reason": "ال(candidate) يذكر العدد الصحيح للساعات ولكن لا يذكر الشرط المطلوب (توافر شروط الإبلاغ)، مما ينقص من دقة الإجابة.",
+        "model": "qwen3:8b"
+      }
     },
     {
       "id": "Q062",
@@ -1913,7 +2154,11 @@
       "generation_ms": 1067.7,
       "prompt_tokens": 1491,
       "output_tokens": 29,
-      "judge": null
+      "judge": {
+        "verdict": "correct",
+        "reason": "ال(candidate) يذكر العدد الصحيح للימים كما في المرجع.",
+        "model": "qwen3:8b"
+      }
     },
     {
       "id": "Q063",
@@ -1943,7 +2188,11 @@
       "generation_ms": 1310.6,
       "prompt_tokens": 1345,
       "output_tokens": 33,
-      "judge": null
+      "judge": {
+        "verdict": "correct",
+        "reason": "ال(candidate) يذكر نفس المدة المذكورة في الإجابة المرجعية.",
+        "model": "qwen3:8b"
+      }
     },
     {
       "id": "Q064",
@@ -1969,7 +2218,11 @@
       "generation_ms": 1015.3,
       "prompt_tokens": 1484,
       "output_tokens": 48,
-      "judge": null
+      "judge": {
+        "verdict": "correct",
+        "reason": "ال(candidate) يُكرس نفس الفكرة الأساسية التي تُقدمها الإجابة المرجعية.",
+        "model": "qwen3:8b"
+      }
     },
     {
       "id": "Q065",
@@ -1995,7 +2248,11 @@
       "generation_ms": 1174.4,
       "prompt_tokens": 1498,
       "output_tokens": 26,
-      "judge": null
+      "judge": {
+        "verdict": "correct",
+        "reason": "ال(candidate) يجيب بشكل صحيح على السؤال دون إغفال أي تفاصيل أساسية.",
+        "model": "qwen3:8b"
+      }
     },
     {
       "id": "Q066",
@@ -2031,7 +2288,11 @@
       "generation_ms": 1747.8,
       "prompt_tokens": 1406,
       "output_tokens": 87,
-      "judge": null
+      "judge": {
+        "verdict": "correct",
+        "reason": "ال(candidate) يذكر نفس ساعات العمل التي ذكرتها المرجعية، لكنه يضيف معلومات إضافية غير موجودة في المرجعية.",
+        "model": "qwen3:8b"
+      }
     },
     {
       "id": "Q067",
@@ -2063,7 +2324,11 @@
       "generation_ms": 836.6,
       "prompt_tokens": 1610,
       "output_tokens": 31,
-      "judge": null
+      "judge": {
+        "verdict": "correct",
+        "reason": "ال(candidate) يذكر نفس الأرقام الزمنية التي تُشير إليها الإجابة المرجعية دون تعارض أو إغفال.",
+        "model": "qwen3:8b"
+      }
     },
     {
       "id": "Q068",
@@ -2093,7 +2358,11 @@
       "generation_ms": 774.9,
       "prompt_tokens": 1517,
       "output_tokens": 32,
-      "judge": null
+      "judge": {
+        "verdict": "correct",
+        "reason": "ال(candidate) يذكر نفس الفترة الزمنية التي ذكرها المصدر.",
+        "model": "qwen3:8b"
+      }
     },
     {
       "id": "Q069",
@@ -2121,7 +2390,11 @@
       "generation_ms": 979.0,
       "prompt_tokens": 1435,
       "output_tokens": 47,
-      "judge": null
+      "judge": {
+        "verdict": "correct",
+        "reason": "ال(candidate) يذكر نفس الموقع الذي ذكره المرجع (الطابق الثاني بمنطقة الفرق) بشكل صحيح.",
+        "model": "qwen3:8b"
+      }
     },
     {
       "id": "Q070",
@@ -2151,7 +2424,11 @@
       "generation_ms": 937.5,
       "prompt_tokens": 1478,
       "output_tokens": 47,
-      "judge": null
+      "judge": {
+        "verdict": "correct",
+        "reason": "ال(candidate) يذكر نفس الحدث الأساسي الذي ذكره المراجع، وهو حذف المهام غير المطبوعة تلقائيًا بعد 24 ساعة.",
+        "model": "qwen3:8b"
+      }
     },
     {
       "id": "Q071",
@@ -2181,7 +2458,11 @@
       "generation_ms": 1378.5,
       "prompt_tokens": 1706,
       "output_tokens": 70,
-      "judge": null
+      "judge": {
+        "verdict": "partially_correct",
+        "reason": "ال(candidate) يذكر بشكل صحيح أن صلاحيات 'مسؤول' تتطلب موافقة إضافية من أمن المعلومات وقد تستغرق 3 أيام عمل، لكنه يذكر أيضًا أن الطلبات المعتمدة تُنفذ خلال يوم عمل واحد، وهو أمر غير مذكور في المرجع.",
+        "model": "qwen3:8b"
+      }
     },
     {
       "id": "Q072",
@@ -2211,7 +2492,11 @@
       "generation_ms": 919.9,
       "prompt_tokens": 1325,
       "output_tokens": 50,
-      "judge": null
+      "judge": {
+        "verdict": "correct",
+        "reason": "ال(candidate) يذكر بشكل صحيح أن صلاحيات الأنظمة غير المستخدمة تُسحب تلقائياً بعد 90 يوماً من عدم الاستخدام.",
+        "model": "qwen3:8b"
+      }
     },
     {
       "id": "Q073",
@@ -2237,7 +2522,11 @@
       "generation_ms": 942.2,
       "prompt_tokens": 1579,
       "output_tokens": 39,
-      "judge": null
+      "judge": {
+        "verdict": "correct",
+        "reason": "ال(candidate) يُكرر نفس الإجابة التي وردت في المرجع بشكل صحيح.",
+        "model": "qwen3:8b"
+      }
     },
     {
       "id": "Q074",
@@ -2267,7 +2556,11 @@
       "generation_ms": 805.0,
       "prompt_tokens": 1438,
       "output_tokens": 31,
-      "judge": null
+      "judge": {
+        "verdict": "correct",
+        "reason": "ال(candidate) يذكر العدد الصحيح لل أيام عمل كما في المرجع.",
+        "model": "qwen3:8b"
+      }
     },
     {
       "id": "Q075",
@@ -2297,7 +2590,11 @@
       "generation_ms": 911.2,
       "prompt_tokens": 1616,
       "output_tokens": 34,
-      "judge": null
+      "judge": {
+        "verdict": "correct",
+        "reason": "ال(candidate) يذكر نفس الحد الشهري للبطاقة كما في المرجع.",
+        "model": "qwen3:8b"
+      }
     },
     {
       "id": "Q076",
@@ -2327,7 +2624,11 @@
       "generation_ms": 1117.0,
       "prompt_tokens": 1628,
       "output_tokens": 52,
-      "judge": null
+      "judge": {
+        "verdict": "correct",
+        "reason": "ال(candidate) يذكر الوقت الصحيح وطريقة الإبلاغ كما في المرجع، لكنه يضيف '/' مما قد يُفهم أنه تطبيق إضافي غير مذكور في المرجع.",
+        "model": "qwen3:8b"
+      }
     },
     {
       "id": "Q077",
@@ -2353,7 +2654,11 @@
       "generation_ms": 914.8,
       "prompt_tokens": 1603,
       "output_tokens": 31,
-      "judge": null
+      "judge": {
+        "verdict": "correct",
+        "reason": "ال(candidate) يذكر نفس نقطة التجمع التي ذكرها المصدر المرجعي.",
+        "model": "qwen3:8b"
+      }
     },
     {
       "id": "Q078",
@@ -2383,7 +2688,11 @@
       "generation_ms": 839.5,
       "prompt_tokens": 1647,
       "output_tokens": 31,
-      "judge": null
+      "judge": {
+        "verdict": "correct",
+        "reason": "ال(candidate) يذكر الرقم الصحيح للدفاع المدني كما في المرجع.",
+        "model": "qwen3:8b"
+      }
     },
     {
       "id": "Q079",
@@ -2413,7 +2722,10 @@
       "generation_ms": 1170.2,
       "prompt_tokens": 1762,
       "output_tokens": 57,
-      "judge": null
+      "judge": {
+        "verdict": "incorrect",
+        "reason": "abstained"
+      }
     },
     {
       "id": "Q080",
@@ -2443,7 +2755,11 @@
       "generation_ms": 942.6,
       "prompt_tokens": 1704,
       "output_tokens": 33,
-      "judge": null
+      "judge": {
+        "verdict": "correct",
+        "reason": "The candidate correctly states the duration and pay details as in the reference, using different wording and language.",
+        "model": "qwen3:8b"
+      }
     },
     {
       "id": "Q081",
@@ -2473,7 +2789,11 @@
       "generation_ms": 753.5,
       "prompt_tokens": 1296,
       "output_tokens": 32,
-      "judge": null
+      "judge": {
+        "verdict": "correct",
+        "reason": "The candidate provides the correct numerical value but uses a different currency symbol, which may cause confusion.",
+        "model": "qwen3:8b"
+      }
     },
     {
       "id": "Q082",
@@ -2499,7 +2819,11 @@
       "generation_ms": 805.8,
       "prompt_tokens": 1476,
       "output_tokens": 36,
-      "judge": null
+      "judge": {
+        "verdict": "correct",
+        "reason": "The candidate correctly states the response and resolution targets as 2 hours and 1 business day, which aligns with the reference answer.",
+        "model": "qwen3:8b"
+      }
     },
     {
       "id": "Q083",
@@ -2529,7 +2853,11 @@
       "generation_ms": 953.8,
       "prompt_tokens": 1465,
       "output_tokens": 41,
-      "judge": null
+      "judge": {
+        "verdict": "correct",
+        "reason": "The candidate correctly identifies the evacuation assembly point as the front courtyard next to gate 2, which matches the reference's description of the front plaza next to gate number 2.",
+        "model": "qwen3:8b"
+      }
     },
     {
       "id": "Q084",
@@ -2555,7 +2883,11 @@
       "generation_ms": 802.1,
       "prompt_tokens": 1371,
       "output_tokens": 35,
-      "judge": null
+      "judge": {
+        "verdict": "correct",
+        "reason": "The candidate correctly identifies that the employee is responsible for paying traffic fines incurred in a company car.",
+        "model": "qwen3:8b"
+      }
     },
     {
       "id": "Q085",
@@ -2587,7 +2919,11 @@
       "generation_ms": 673.5,
       "prompt_tokens": 1249,
       "output_tokens": 31,
-      "judge": null
+      "judge": {
+        "verdict": "correct",
+        "reason": "The candidate correctly states the monthly fuel card limit as 1,500, matching the reference, though the currency symbol is added.",
+        "model": "qwen3:8b"
+      }
     },
     {
       "id": "Q086",
@@ -2617,7 +2953,11 @@
       "generation_ms": 721.6,
       "prompt_tokens": 1396,
       "output_tokens": 27,
-      "judge": null
+      "judge": {
+        "verdict": "correct",
+        "reason": "The candidate correctly states the same essential fact as the reference.",
+        "model": "qwen3:8b"
+      }
     },
     {
       "id": "Q087",
@@ -2647,7 +2987,11 @@
       "generation_ms": 825.8,
       "prompt_tokens": 1320,
       "output_tokens": 31,
-      "judge": null
+      "judge": {
+        "verdict": "partially_correct",
+        "reason": "ال(candidate) يذكر الرقم الصحيح لكنه يفتقر إلى توضيح أن البدل اليومي يتم حسابه لكل ليلة وليس يوميًا.",
+        "model": "qwen3:8b"
+      }
     },
     {
       "id": "Q088",
@@ -2675,7 +3019,11 @@
       "generation_ms": 801.2,
       "prompt_tokens": 1437,
       "output_tokens": 26,
-      "judge": null
+      "judge": {
+        "verdict": "partially_correct",
+        "reason": "ال(candidate) يذكر الوقت الصحيح لكنه يفتقر إلى تفاصيل المكالمة والمركز الأمني المذكور في الإجابة المرجعية.",
+        "model": "qwen3:8b"
+      }
     },
     {
       "id": "Q089",
@@ -2706,7 +3054,11 @@
       "generation_ms": 1540.2,
       "prompt_tokens": 1273,
       "output_tokens": 103,
-      "judge": null
+      "judge": {
+        "verdict": "partially_correct",
+        "reason": "ال(candidate) يذكر بشكل صحيح أن العمل عن بعد غير متاح أثناء فترة التجربة، لكنه يخلط بين مصادر المعلومات ويُظهر تناقضًا في التعبير.",
+        "model": "qwen3:8b"
+      }
     },
     {
       "id": "Q090",
@@ -2737,7 +3089,11 @@
       "generation_ms": 773.9,
       "prompt_tokens": 1230,
       "output_tokens": 34,
-      "judge": null
+      "judge": {
+        "verdict": "correct",
+        "reason": "ال(candidate) يذكر الحد الأدنى لطول كلمة المرور بشكل صحيح مثلما ذكر في المرجع.",
+        "model": "qwen3:8b"
+      }
     },
     {
       "id": "Q091",
@@ -2764,7 +3120,11 @@
       "generation_ms": 876.6,
       "prompt_tokens": 1641,
       "output_tokens": 29,
-      "judge": null
+      "judge": {
+        "verdict": "correct",
+        "reason": "ال(candidate) يذكر نفس الفئة التي ذكرها المصدر المرجعي.",
+        "model": "qwen3:8b"
+      }
     },
     {
       "id": "Q092",
@@ -2798,7 +3158,11 @@
       "generation_ms": 1267.1,
       "prompt_tokens": 1356,
       "output_tokens": 79,
-      "judge": null
+      "judge": {
+        "verdict": "correct",
+        "reason": "The candidate correctly states the class, per diem, and hotel cap as per the reference, with slight variations in phrasing that do not affect the essential facts.",
+        "model": "qwen3:8b"
+      }
     },
     {
       "id": "Q093",
@@ -2828,7 +3192,11 @@
       "generation_ms": 991.4,
       "prompt_tokens": 1177,
       "output_tokens": 61,
-      "judge": null
+      "judge": {
+        "verdict": "partially_correct",
+        "reason": "The candidate correctly states the need to report the lost laptop to the SOC and mentions the contact details, but incorrectly specifies 'within 1 hour of discovery' instead of 'immediately'.",
+        "model": "qwen3:8b"
+      }
     },
     {
       "id": "Q094",
@@ -2860,7 +3228,11 @@
       "generation_ms": 1580.1,
       "prompt_tokens": 1497,
       "output_tokens": 94,
-      "judge": null
+      "judge": {
+        "verdict": "partially_correct",
+        "reason": "ال(candidate) يذكر الفترة الزمنية الصحيحة لبدء العمل عن بعد وشروط الحصول على صلاحيات الوصول، لكنه يخلط بين فترة التدريب وفترة التجربة.",
+        "model": "qwen3:8b"
+      }
     },
     {
       "id": "Q095",
@@ -2892,7 +3264,11 @@
       "generation_ms": 1248.8,
       "prompt_tokens": 1138,
       "output_tokens": 70,
-      "judge": null
+      "judge": {
+        "verdict": "incorrect",
+        "reason": "The candidate incorrectly states that the client dinner is non-reimbursable, whereas the reference indicates it is reimbursable up to SAR 2,500 with proper documentation.",
+        "model": "qwen3:8b"
+      }
     },
     {
       "id": "Q096",
@@ -2922,7 +3298,11 @@
       "generation_ms": 835.7,
       "prompt_tokens": 1313,
       "output_tokens": 31,
-      "judge": null
+      "judge": {
+        "verdict": "correct",
+        "reason": "The candidate correctly states the current per diem rate for trips to GCC countries as SAR 650, which matches the reference.",
+        "model": "qwen3:8b"
+      }
     },
     {
       "id": "Q097",
@@ -2952,7 +3332,11 @@
       "generation_ms": 977.9,
       "prompt_tokens": 1729,
       "output_tokens": 29,
-      "judge": null
+      "judge": {
+        "verdict": "partially_correct",
+        "reason": "ال(candidate) يذكر العدد الصحيح للإجازة السنوية لكنه يفتقر إلى ذكر التاريخ بدء الإجازة.",
+        "model": "qwen3:8b"
+      }
     },
     {
       "id": "Q098",
@@ -2980,7 +3364,11 @@
       "generation_ms": 1180.1,
       "prompt_tokens": 1538,
       "output_tokens": 62,
-      "judge": null
+      "judge": {
+        "verdict": "partially_correct",
+        "reason": "The candidate correctly states that passwords no longer expire periodically but adds an additional condition about changing the password when the Information Security team asks, which is not mentioned in the reference.",
+        "model": "qwen3:8b"
+      }
     },
     {
       "id": "Q099",
@@ -3006,7 +3394,11 @@
       "generation_ms": 837.0,
       "prompt_tokens": 1188,
       "output_tokens": 33,
-      "judge": null
+      "judge": {
+        "verdict": "partially_correct",
+        "reason": "The candidate correctly identifies the employee grades (G5–G6) but omits the essential detail about the flight duration requirement (over 6 hours).",
+        "model": "qwen3:8b"
+      }
     },
     {
       "id": "Q100",
@@ -3097,7 +3489,11 @@
       "generation_ms": 1116.1,
       "prompt_tokens": 1526,
       "output_tokens": 50,
-      "judge": null
+      "judge": {
+        "verdict": "partially_correct",
+        "reason": "The candidate correctly states the 5-day limit and the 31 March deadline but misses the reference's mention of the Leave Policy overriding the handbook and FAQ.",
+        "model": "qwen3:8b"
+      }
     },
     {
       "id": "Q103",
@@ -3127,7 +3523,11 @@
       "generation_ms": 866.6,
       "prompt_tokens": 1650,
       "output_tokens": 27,
-      "judge": null
+      "judge": {
+        "verdict": "correct",
+        "reason": "The candidate correctly states the current number of annual leave days as 25, which matches the reference.",
+        "model": "qwen3:8b"
+      }
     },
     {
       "id": "Q104",
@@ -3157,7 +3557,11 @@
       "generation_ms": 720.1,
       "prompt_tokens": 1706,
       "output_tokens": 37,
-      "judge": null
+      "judge": {
+        "verdict": "partially_correct",
+        "reason": "The candidate correctly states the updated policy of 12 weeks with full pay but omits the reference to the FAQ stating 10 weeks.",
+        "model": "qwen3:8b"
+      }
     },
     {
       "id": "Q105",
@@ -3192,7 +3596,11 @@
       "generation_ms": 3061.5,
       "prompt_tokens": 1497,
       "output_tokens": 236,
-      "judge": null
+      "judge": {
+        "verdict": "partially_correct",
+        "reason": "ال(candidate) يذكر التعارض بين الصلاحيات لكنه يخلط بين المدير المالي ومدير العمليات ويُشير إلى أن المدير المالي هو الذي يعتمد الشراء، بينما يجب أن يُذكر أن مدير العمليات هو الذي يعتمد الشراء حسب سياسة المشتريات.",
+        "model": "qwen3:8b"
+      }
     },
     {
       "id": "Q106",
@@ -3221,7 +3629,11 @@
       "generation_ms": 694.2,
       "prompt_tokens": 1383,
       "output_tokens": 34,
-      "judge": null
+      "judge": {
+        "verdict": "partially_correct",
+        "reason": "ال(candidate) يذكر الاسم الصحيح لكنه يفتقر إلى توضيح نطاق الشراء الذي يعتمد عليه، وهو أمر ضروري للإجابة الكاملة.",
+        "model": "qwen3:8b"
+      }
     },
     {
       "id": "Q107",
@@ -3252,7 +3664,11 @@
       "generation_ms": 760.9,
       "prompt_tokens": 1431,
       "output_tokens": 29,
-      "judge": null
+      "judge": {
+        "verdict": "incorrect",
+        "reason": "The candidate incorrectly identifies the approver for a SAR 70,000 contract and does not mention the conflicting sources from the Procurement Policy and the Delegation of Authority Matrix.",
+        "model": "qwen3:8b"
+      }
     },
     {
       "id": "Q108",
@@ -3308,7 +3724,11 @@
       "generation_ms": 956.2,
       "prompt_tokens": 1552,
       "output_tokens": 43,
-      "judge": null
+      "judge": {
+        "verdict": "correct",
+        "reason": "ال(candidate) يذكر نفس النطاق الزمني الذي ذكره المرجع.",
+        "model": "qwen3:8b"
+      }
     },
     {
       "id": "Q110",
@@ -3411,7 +3831,11 @@
       "generation_ms": 656.7,
       "prompt_tokens": 1055,
       "output_tokens": 26,
-      "judge": null
+      "judge": {
+        "verdict": "correct",
+        "reason": "The candidate correctly states the RTO for Tier 1 systems as 4 hours, which matches the reference.",
+        "model": "qwen3:8b"
+      }
     },
     {
       "id": "Q114",
@@ -3485,7 +3909,11 @@
       "generation_ms": 773.8,
       "prompt_tokens": 1285,
       "output_tokens": 29,
-      "judge": null
+      "judge": {
+        "verdict": "correct",
+        "reason": "The candidate correctly identifies the Chief Executive Officer as the chair of the Crisis Management Team, matching the reference.",
+        "model": "qwen3:8b"
+      }
     },
     {
       "id": "Q117",
@@ -3511,7 +3939,11 @@
       "generation_ms": 665.7,
       "prompt_tokens": 1153,
       "output_tokens": 29,
-      "judge": null
+      "judge": {
+        "verdict": "correct",
+        "reason": "The candidate correctly identifies the Chief Information Security Officer as the individual who must be notified within 1 hour of a critical security incident.",
+        "model": "qwen3:8b"
+      }
     },
     {
       "id": "Q118",
@@ -3777,7 +4209,10 @@
       "generation_ms": 932.8,
       "prompt_tokens": 1614,
       "output_tokens": 37,
-      "judge": null
+      "judge": {
+        "verdict": "incorrect",
+        "reason": "abstained"
+      }
     }
   ]
 }

@@ -35,6 +35,7 @@ Build a secure, reliable, measurable, and deployable enterprise knowledge assist
 - [Ingestion Worker & Artifact Storage](docs/INGESTION_WORKER.md)
 - [Simulated Enterprise Corpus & Eval Set](corpus/README.md)
 - [Retrieval: Chunking, Embeddings, Indexing & Evaluation](docs/RETRIEVAL.md)
+- [Generation: Grounded Answers, Citations & Answer Evaluation](docs/GENERATION.md)
 - [Project Handover & 30-Day Plan](docs/PROJECT_HANDOVER.md)
 - [Learning Reviews](docs/learning/)
 
@@ -42,7 +43,7 @@ Build a secure, reliable, measurable, and deployable enterprise knowledge assist
 
 Under active development.
 
-Current phase: Milestone 03 complete. Structure-aware chunking, multilingual embeddings, Qdrant index generations, permission-filtered retrieval with a PostgreSQL guard, and measured retrieval quality: Recall@5 0.97, MRR 0.91, zero permission leaks, about 17 ms p50. Next: answer generation with citations and abstention, then hybrid search and reranking.
+Current phase: Milestone 04 complete. Grounded answer generation on a local qwen3:8b with schema-constrained JSON, authority-labelled passages, validated citations, number grounding and safe abstention. End to end: 80% judged correct (97% correct or partially correct), 100% abstention on unanswerable and restricted questions, zero leaks, about 1.4 s p50. Next: API, authentication and security hardening, then hybrid search and reranking.
 
 ## Disclaimer
 

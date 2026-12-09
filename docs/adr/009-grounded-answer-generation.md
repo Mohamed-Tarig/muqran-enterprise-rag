@@ -61,3 +61,12 @@ Passages are presented as data. The prompt tells the model to ignore instruction
 - Answer quality is bounded by the local model. The end-to-end evaluation compares models instead of assuming.
 - Suppressing uncited answers trades recall for trust. That cost is measured as the false abstention rate.
 - Number grounding is a check, not a proof. A correct number from the wrong row passes it. Citation accuracy and the judge cover that.
+
+## Outcome (2026-12-09)
+
+Measured on 110 answerable and 18 unanswerable questions (details in [GENERATION.md](../GENERATION.md)):
+
+- `qwen3:8b` is the default generator: judge correctness 0.80 vs 0.69 for `qwen3:4b` (McNemar p = 0.012), no false abstentions, no stale values, 1.4 s p50.
+- All unanswerable and restricted questions abstained for both models, with zero answer leaks.
+- Authority labels were enough for the 8B model on stale sources; reranking by document type stays unused.
+- The one missed conflict is a retrieval gap (the second document is not retrieved), not a generation failure.

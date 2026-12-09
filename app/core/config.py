@@ -27,7 +27,7 @@ class Settings(BaseSettings):
     contextual_header: bool = True
 
     # Answer generation (Ollama). The judge is only used by evaluation.
-    generation_model: str = "qwen3:4b"
+    generation_model: str = "qwen3:8b"
     judge_model: str = "qwen3:8b"
 
     model_config = SettingsConfigDict(
