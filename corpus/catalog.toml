@@ -1,0 +1,432 @@
+# Muqran Technologies — simulated enterprise knowledge corpus.
+# See corpus/README.md for the company profile and the challenge catalogue.
+#
+# Each document lists its revisions. The builder renders the latest revision
+# whose source_updated_at is on or before --as-of. Times are Riyadh (+03:00).
+#
+# Snapshots used by the project:
+#   2026-06-30  mid-year state (first revisions)
+#   2026-12-09  current state (leave, travel, password, FAQ updates; new docs)
+
+# ============================================================ corporate (HR, Legal)
+
+[[documents]]
+external_id = "HR-HBK-001"
+source = "corporate"
+title = "Employee Handbook"
+department = "HR"
+language = "en"
+access_group = "all_employees"
+format = "pdf"
+  [[documents.revisions]]
+  file = "hr-hbk-001.v1.md"
+  source_updated_at = "2026-01-15T10:00:00+03:00"
+  effective_from = "2026-01-15T00:00:00+03:00"
+
+[[documents]]
+external_id = "HR-POL-001"
+source = "corporate"
+title = "سياسة الإجازات"
+department = "HR"
+language = "ar"
+access_group = "all_employees"
+format = "docx"
+  [[documents.revisions]]
+  file = "hr-pol-001.v1.md"
+  source_updated_at = "2026-01-05T09:00:00+03:00"
+  effective_from = "2026-01-01T00:00:00+03:00"
+  [[documents.revisions]]
+  file = "hr-pol-001.v2.md"
+  source_updated_at = "2026-09-20T09:00:00+03:00"
+  effective_from = "2026-10-01T00:00:00+03:00"
+
+[[documents]]
+external_id = "HR-POL-002"
+source = "corporate"
+title = "Remote Work Policy"
+department = "HR"
+language = "en"
+access_group = "all_employees"
+format = "md"
+  [[documents.revisions]]
+  file = "hr-pol-002.v1.md"
+  source_updated_at = "2026-02-01T09:00:00+03:00"
+  effective_from = "2026-02-01T00:00:00+03:00"
+
+[[documents]]
+external_id = "HR-POL-003"
+source = "corporate"
+title = "سياسة المزايا والتعويضات"
+department = "HR"
+language = "ar"
+access_group = "hr_managers"
+format = "docx"
+  [[documents.revisions]]
+  file = "hr-pol-003.v1.md"
+  source_updated_at = "2026-01-10T09:00:00+03:00"
+  effective_from = "2026-01-01T00:00:00+03:00"
+
+[[documents]]
+external_id = "HR-POL-004"
+source = "corporate"
+title = "سياسة التدريب والتطوير"
+department = "HR"
+language = "ar"
+access_group = "all_employees"
+format = "md"
+  [[documents.revisions]]
+  file = "hr-pol-004.v1.md"
+  source_updated_at = "2026-03-01T09:00:00+03:00"
+  effective_from = "2026-03-01T00:00:00+03:00"
+
+[[documents]]
+external_id = "HR-POL-005"
+source = "corporate"
+title = "Code of Conduct and Conflict of Interest Policy"
+department = "HR"
+language = "en"
+access_group = "all_employees"
+format = "pdf"
+  [[documents.revisions]]
+  file = "hr-pol-005.v1.md"
+  source_updated_at = "2026-01-20T09:00:00+03:00"
+  effective_from = "2026-01-20T00:00:00+03:00"
+
+[[documents]]
+external_id = "HR-PRC-001"
+source = "corporate"
+title = "إجراء تقييم الأداء"
+department = "HR"
+language = "ar"
+access_group = "all_employees"
+format = "pdf"
+  [[documents.revisions]]
+  file = "hr-prc-001.v1.md"
+  source_updated_at = "2026-04-10T09:00:00+03:00"
+  effective_from = "2026-04-10T00:00:00+03:00"
+
+[[documents]]
+external_id = "HR-GDE-001"
+source = "corporate"
+title = "Onboarding Guide"
+department = "HR"
+language = "en"
+access_group = "all_employees"
+format = "md"
+  [[documents.revisions]]
+  file = "hr-gde-001.v1.md"
+  source_updated_at = "2026-02-15T09:00:00+03:00"
+  effective_from = "2026-02-15T00:00:00+03:00"
+
+[[documents]]
+external_id = "HR-FAQ-001"
+source = "corporate"
+title = "HR Frequently Asked Questions / الأسئلة الشائعة"
+department = "HR"
+language = "mixed"
+access_group = "all_employees"
+format = "md"
+  [[documents.revisions]]
+  file = "hr-faq-001.v1.md"
+  source_updated_at = "2026-05-12T09:00:00+03:00"
+
+[[documents]]
+external_id = "HR-FRM-001"
+source = "corporate"
+title = "نموذج طلب إجازة (نسخة ممسوحة ضوئياً)"
+department = "HR"
+language = "ar"
+access_group = "all_employees"
+format = "scanned-pdf"
+  [[documents.revisions]]
+  file = "hr-frm-001.v1.md"
+  source_updated_at = "2026-03-15T09:00:00+03:00"
+
+[[documents]]
+external_id = "LEG-POL-001"
+source = "corporate"
+title = "سياسة حماية البيانات الشخصية"
+department = "Legal"
+language = "ar"
+access_group = "all_employees"
+format = "pdf"
+  [[documents.revisions]]
+  file = "leg-pol-001.v1.md"
+  source_updated_at = "2026-02-20T09:00:00+03:00"
+  effective_from = "2026-03-01T00:00:00+03:00"
+
+# ============================================================ it
+
+[[documents]]
+external_id = "IT-POL-001"
+source = "it"
+title = "Information Security Policy"
+department = "IT"
+language = "en"
+access_group = "all_employees"
+format = "md"
+  [[documents.revisions]]
+  file = "it-pol-001.v1.md"
+  source_updated_at = "2026-01-08T09:00:00+03:00"
+  effective_from = "2026-01-01T00:00:00+03:00"
+  [[documents.revisions]]
+  file = "it-pol-001.v2.md"
+  source_updated_at = "2026-08-25T09:00:00+03:00"
+  effective_from = "2026-09-01T00:00:00+03:00"
+
+[[documents]]
+external_id = "IT-POL-002"
+source = "it"
+title = "سياسة تصنيف البيانات"
+department = "IT"
+language = "ar"
+access_group = "all_employees"
+format = "docx"
+  [[documents.revisions]]
+  file = "it-pol-002.v1.md"
+  source_updated_at = "2026-01-12T09:00:00+03:00"
+  effective_from = "2026-01-12T00:00:00+03:00"
+
+[[documents]]
+external_id = "IT-POL-003"
+source = "it"
+title = "Backup and Recovery Standard"
+department = "IT"
+language = "en"
+access_group = "it_admins"
+format = "pdf"
+  [[documents.revisions]]
+  file = "it-pol-003.v1.md"
+  source_updated_at = "2026-03-03T09:00:00+03:00"
+  effective_from = "2026-03-03T00:00:00+03:00"
+
+[[documents]]
+external_id = "IT-GDE-001"
+source = "it"
+title = "VPN Access Guide"
+department = "IT"
+language = "en"
+access_group = "all_employees"
+format = "md"
+  [[documents.revisions]]
+  file = "it-gde-001.v1.md"
+  source_updated_at = "2026-02-10T09:00:00+03:00"
+
+[[documents]]
+external_id = "IT-GDE-002"
+source = "it"
+title = "دليل الدعم الفني"
+department = "IT"
+language = "ar"
+access_group = "all_employees"
+format = "md"
+  [[documents.revisions]]
+  file = "it-gde-002.v1.md"
+  source_updated_at = "2026-02-10T09:00:00+03:00"
+
+[[documents]]
+external_id = "IT-SOP-001"
+source = "it"
+title = "Incident Response Procedures"
+department = "IT"
+language = "en"
+access_group = "it_managers"
+format = "md"
+  [[documents.revisions]]
+  file = "it-sop-001.v1.md"
+  source_updated_at = "2026-04-01T09:00:00+03:00"
+  effective_from = "2026-04-01T00:00:00+03:00"
+
+[[documents]]
+external_id = "IT-RUN-001"
+source = "it"
+title = "Production Incident Runbook"
+department = "IT"
+language = "en"
+access_group = "it_admins"
+format = "md"
+  [[documents.revisions]]
+  file = "it-run-001.v1.md"
+  source_updated_at = "2026-05-05T09:00:00+03:00"
+
+[[documents]]
+external_id = "IT-KB-001"
+source = "it"
+title = "How to reset your password"
+department = "IT"
+language = "en"
+access_group = "all_employees"
+format = "md"
+  [[documents.revisions]]
+  file = "it-kb-001.v1.md"
+  source_updated_at = "2026-02-12T09:00:00+03:00"
+  [[documents.revisions]]
+  file = "it-kb-001.v2.md"
+  source_updated_at = "2026-09-02T09:00:00+03:00"
+
+[[documents]]
+external_id = "IT-KB-002"
+source = "it"
+title = "إعداد الطابعات في مكتب جدة"
+department = "IT"
+language = "ar"
+access_group = "all_employees"
+format = "md"
+  [[documents.revisions]]
+  file = "it-kb-002.v1.md"
+  source_updated_at = "2026-03-20T09:00:00+03:00"
+
+[[documents]]
+external_id = "IT-KB-003"
+source = "it"
+title = "Accessing a shared mailbox in Outlook"
+department = "IT"
+language = "en"
+access_group = "all_employees"
+format = "md"
+  [[documents.revisions]]
+  file = "it-kb-003.v1.md"
+  source_updated_at = "2026-04-18T09:00:00+03:00"
+
+[[documents]]
+external_id = "IT-KB-004"
+source = "it"
+title = "طلب صلاحيات الوصول إلى الأنظمة"
+department = "IT"
+language = "ar"
+access_group = "all_employees"
+format = "md"
+  [[documents.revisions]]
+  file = "it-kb-004.v1.md"
+  source_updated_at = "2026-11-03T09:00:00+03:00"
+
+# ============================================================ operations
+
+[[documents]]
+external_id = "OPS-POL-001"
+source = "operations"
+title = "Business Travel Policy"
+department = "Operations"
+language = "en"
+access_group = "all_employees"
+format = "pdf"
+  [[documents.revisions]]
+  file = "ops-pol-001.v1.md"
+  source_updated_at = "2026-01-10T09:00:00+03:00"
+  effective_from = "2026-01-01T00:00:00+03:00"
+  [[documents.revisions]]
+  file = "ops-pol-001.v2.md"
+  source_updated_at = "2026-11-24T09:00:00+03:00"
+  effective_from = "2026-12-01T00:00:00+03:00"
+
+[[documents]]
+external_id = "OPS-POL-002"
+source = "operations"
+title = "سياسة المشتريات"
+department = "Operations"
+language = "ar"
+access_group = "all_employees"
+format = "docx"
+  [[documents.revisions]]
+  file = "ops-pol-002.v1.md"
+  source_updated_at = "2026-02-05T09:00:00+03:00"
+  effective_from = "2026-02-05T00:00:00+03:00"
+
+[[documents]]
+external_id = "OPS-POL-003"
+source = "operations"
+title = "Expense Reimbursement Policy"
+department = "Finance"
+language = "en"
+access_group = "all_employees"
+format = "docx"
+  [[documents.revisions]]
+  file = "ops-pol-003.v1.md"
+  source_updated_at = "2026-01-25T09:00:00+03:00"
+  effective_from = "2026-02-01T00:00:00+03:00"
+
+[[documents]]
+external_id = "OPS-POL-004"
+source = "operations"
+title = "Workplace Health and Safety Policy"
+department = "Operations"
+language = "en"
+access_group = "all_employees"
+format = "pdf"
+  [[documents.revisions]]
+  file = "ops-pol-004.v1.md"
+  source_updated_at = "2026-02-28T09:00:00+03:00"
+
+[[documents]]
+external_id = "OPS-POL-005"
+source = "operations"
+title = "سياسة استخدام مركبات الشركة"
+department = "Operations"
+language = "ar"
+access_group = "all_employees"
+format = "docx"
+  [[documents.revisions]]
+  file = "ops-pol-005.v1.md"
+  source_updated_at = "2026-11-15T09:00:00+03:00"
+  effective_from = "2026-12-01T00:00:00+03:00"
+
+[[documents]]
+external_id = "OPS-MTX-001"
+source = "operations"
+title = "مصفوفة صلاحيات الاعتماد"
+department = "Operations"
+language = "ar"
+access_group = "operations_managers"
+format = "docx"
+  [[documents.revisions]]
+  file = "ops-mtx-001.v1.md"
+  source_updated_at = "2026-02-05T09:00:00+03:00"
+  effective_from = "2026-02-05T00:00:00+03:00"
+
+[[documents]]
+external_id = "OPS-SOP-001"
+source = "operations"
+title = "Operating Procedures"
+department = "Operations"
+language = "en"
+access_group = "all_employees"
+format = "md"
+  [[documents.revisions]]
+  file = "ops-sop-001.v1.md"
+  source_updated_at = "2026-03-10T09:00:00+03:00"
+
+[[documents]]
+external_id = "OPS-SOP-002"
+source = "operations"
+title = "إجراء الإخلاء في حالات الطوارئ"
+department = "Operations"
+language = "ar"
+access_group = "all_employees"
+format = "pdf"
+  [[documents.revisions]]
+  file = "ops-sop-002.v1.md"
+  source_updated_at = "2026-03-10T09:00:00+03:00"
+
+[[documents]]
+external_id = "OPS-GDE-001"
+source = "operations"
+title = "Office Locations and Working Hours"
+department = "Operations"
+language = "en"
+access_group = "all_employees"
+format = "md"
+  [[documents.revisions]]
+  file = "ops-gde-001.v1.md"
+  source_updated_at = "2026-01-05T09:00:00+03:00"
+
+[[documents]]
+external_id = "OPS-PLN-001"
+source = "operations"
+title = "Business Continuity Plan"
+department = "Operations"
+language = "en"
+access_group = "executives"
+format = "pdf"
+  [[documents.revisions]]
+  file = "ops-pln-001.v1.md"
+  source_updated_at = "2026-06-01T09:00:00+03:00"

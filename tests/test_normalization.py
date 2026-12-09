@@ -174,3 +174,27 @@ def test_block_metadata_preserved():
     assert block.text == "Leave Policy"
     assert normalized.language == "ar"
     assert normalized.parser_version == "1.0"
+
+
+def test_folds_arabic_presentation_forms():
+    from app.ingestion.normalization import normalize_text
+
+    # "سياسة" written with contextual glyph forms, as PDF text layers produce.
+    assert normalize_text("ﺳﻴﺎﺳﺔ") == "سياسة"
+    # Lam-alef ligature expands to two letters.
+    assert normalize_text("ﻻ") == "لا"
+
+
+def test_presentation_form_folding_does_not_touch_other_compatibility_chars():
+    from app.ingestion.normalization import normalize_text
+
+    # Full NFKC would turn these into "2" and "fi"; meaning must be preserved.
+    assert normalize_text("m²") == "m²"
+    assert normalize_text("ﬁle") == "ﬁle"
+
+
+def test_isolated_diacritic_forms_do_not_split_words():
+    from app.ingestion.normalization import normalize_text
+
+    # U+FE76 is ARABIC FATHA ISOLATED FORM; NFKC alone gives " َ".
+    assert normalize_text("بﹶت") == "بَت"
