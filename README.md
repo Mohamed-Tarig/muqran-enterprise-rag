@@ -33,6 +33,7 @@ Build a secure, reliable, measurable, and deployable enterprise knowledge assist
 - [Enterprise Knowledge Data Model](docs/DATA_MODEL.md)
 - [Source Synchronization](docs/SOURCE_SYNCHRONIZATION.md)
 - [Ingestion Worker & Artifact Storage](docs/INGESTION_WORKER.md)
+- [Simulated Enterprise Corpus & Eval Set](corpus/README.md)
 - [Project Handover & 30-Day Plan](docs/PROJECT_HANDOVER.md)
 - [Learning Reviews](docs/learning/)
 
@@ -40,7 +41,7 @@ Build a secure, reliable, measurable, and deployable enterprise knowledge assist
 
 Under active development.
 
-Current phase: Day 07 complete (parsing, normalization, staged pipeline). Next: technical review checkpoint, then the RAG vertical slice.
+Current phase: Milestone 02 complete (realistic bilingual corpus, 128-question eval set, PDF/Arabic document understanding). Next: the RAG vertical slice (chunking, embeddings, Qdrant, retrieval evaluation, cited answers).
 
 ## Disclaimer
 

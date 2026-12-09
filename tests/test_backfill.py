@@ -126,3 +126,47 @@ def test_database_rejects_second_active_job(db_session):
 
     with pytest.raises(IntegrityError, match="uq_ingestion_jobs_one_active"):
         db_session.flush()
+
+
+def _mark_parsed(version, parser_version="1.0", normalization=None):
+    from app.ingestion.normalization import NORMALIZATION_VERSION
+
+    version.processing_status = "parsed"
+    version.parsed_artifact_uri = "artifact://sha256/" + "d" * 64
+    version.parser_name = "markdown-it"
+    version.parser_version = parser_version
+    version.normalization_version = normalization or NORMALIZATION_VERSION
+
+
+def test_stale_backfill_requeues_outdated_parser_version(db_session):
+    from app.ingestion.backfill import enqueue_stale_parses
+    from app.ingestion.processing import create_parser_registry
+
+    current = create_parser_registry().get_parser("text/markdown").version
+    fresh = create_version(db_session)
+    _mark_parsed(fresh, parser_version=current)
+    stale = create_version(db_session)
+    _mark_parsed(stale, parser_version="0.9")
+    db_session.flush()
+
+    enqueue_stale_parses(db_session, create_parser_registry())
+
+    assert jobs_for(db_session, fresh) == []
+    assert [job.target_stage for job in jobs_for(db_session, stale)] == ["parsed"]
+
+
+def test_stale_backfill_requeues_outdated_normalization(db_session):
+    from app.ingestion.backfill import enqueue_stale_parses
+    from app.ingestion.processing import create_parser_registry
+
+    current = create_parser_registry().get_parser("text/markdown").version
+    version = create_version(db_session)
+    _mark_parsed(version, parser_version=current, normalization="0.1")
+    db_session.flush()
+
+    enqueue_stale_parses(db_session, create_parser_registry())
+    second = enqueue_stale_parses(db_session, create_parser_registry())
+
+    assert len(jobs_for(db_session, version)) == 1
+    assert second["enqueued"] == 0
+    assert second["already_active"] == 1

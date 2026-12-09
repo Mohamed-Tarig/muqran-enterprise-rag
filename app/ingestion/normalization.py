@@ -3,7 +3,7 @@ import unicodedata
 
 from app.ingestion.parsers.models import ParsedDocument
 
-NORMALIZATION_VERSION = "1.0"
+NORMALIZATION_VERSION = "1.2"
 
 INVISIBLE_CHARACTERS = str.maketrans(
     "",
@@ -12,7 +12,31 @@ INVISIBLE_CHARACTERS = str.maketrans(
 )
 
 
+def fold_arabic_presentation_forms(text: str) -> str:
+    """Map Arabic presentation forms (U+FB50-U+FDFF, U+FE70-U+FEFF) to letters.
+
+    PDF text layers often contain contextual glyph forms such as U+FEB3
+    instead of U+0633 (SEEN). They look identical but do not match in search
+    or embeddings. Only these blocks are NFKC-folded: applying NFKC to the
+    whole text would also rewrite superscripts, fractions and full-width forms.
+    """
+    return "".join(
+        _fold_presentation_char(char)
+        if 0xFB50 <= ord(char) <= 0xFDFF or 0xFE70 <= ord(char) <= 0xFEFE
+        else char
+        for char in text
+    )
+
+
+def _fold_presentation_char(char: str) -> str:
+    folded = unicodedata.normalize("NFKC", char)
+    # Isolated diacritic forms (U+FE70-U+FE7F) decompose to SPACE + mark;
+    # the space would split the word, so keep only the combining mark.
+    return folded.lstrip(" ") if 0xFE70 <= ord(char) <= 0xFE7F else folded
+
+
 def normalize_text(text: str) -> str:
+    text = fold_arabic_presentation_forms(text)
     text = unicodedata.normalize("NFC", text)
 
     text = text.replace("\r\n", "\n")

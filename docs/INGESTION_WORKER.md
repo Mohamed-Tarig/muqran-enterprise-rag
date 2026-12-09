@@ -87,6 +87,10 @@ uv run python -m scripts.run_worker             # continuous
 
 # Enqueue versions below a stage (new stage rollout, reprocessing)
 uv run python -m scripts.enqueue_backfill --target parsed [--include-failed]
+
+# Re-enqueue parsed versions whose checkpoint came from an older parser or
+# normalization version (after a parser upgrade)
+uv run python -m scripts.enqueue_backfill --stale
 ```
 
 ## Real-Data Processing Run (Day 07)
@@ -104,6 +108,37 @@ The first real run processed the development queue on 2026-12-09:
 **Finding:** the synthetic corpus is very small (about 4 blocks per document).
 It is enough to validate the pipeline, but not to evaluate chunking or
 retrieval meaningfully. A larger corpus is a prerequisite for Days 10–20.
+
+## Document Understanding (Milestone 02)
+
+The toy corpus was replaced by a realistic simulated enterprise corpus
+(32 documents, Arabic/English, Markdown/DOCX/PDF/scanned PDF, revisions,
+restricted documents). See [corpus/README.md](../corpus/README.md).
+
+| Component | Version | Main changes |
+|---|---|---|
+| Markdown parser | markdown-it 1.0 | unchanged |
+| DOCX parser | python-docx 1.0 | unchanged |
+| PDF parser | pymupdf 2.1 | headings from font size, tables (clipped cell text), lists, soft-hyphen repair, line joining, Arabic visual-order repair, detached `%` rejoin |
+| Normalization | 1.2 | folds Arabic presentation forms (U+FB50–FDFF, U+FE70–FEFE) per character with NFKC; full NFKC is not applied |
+
+Arabic PDFs were the hardest part. Text produced by some PDF generators is
+stored as presentation forms in visual (left-to-right) order. The parser detects
+reversed words from joining-form violations (for example, a final form followed
+by an initial form inside one word) and restores logical order per line.
+
+### Timeline run (2026-12-09)
+
+| Step | Result |
+|---|---|
+| Sync June snapshot (30 docs) | 29 parsed, 1 scanned PDF failed permanently on attempt 1 (no text layer, no OCR) |
+| Sync December snapshot | 2 created, 4 updated (new versions), 26 unchanged |
+| Second December sync | all unchanged (idempotent) |
+| `--stale` backfill after parser 2.1 / normalization 1.2 | 35 re-queued, 35 completed; second run found 0 stale |
+| Final state | 35 parsed versions, 1 failed |
+
+The extraction test renders and parses the whole December snapshot and
+checks that every evaluation evidence span survives extraction.
 
 ## Validation Results
 
@@ -124,6 +159,9 @@ Warnings: 0.
 ## Current Limitations
 
 - Chunking, embeddings and indexing are pending.
+- Scanned PDFs fail permanently; OCR is not implemented.
+- `effective_from` is not modelled yet: a snapshot can contain a policy that
+  is published but not yet effective.
 - Retry backoff and worker heartbeats (lease renewal) are not implemented;
   a job running longer than the timeout is recovered while still running
   (fencing keeps this safe, but the work is wasted).

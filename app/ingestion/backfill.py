@@ -10,8 +10,11 @@ from sqlalchemy import select, text
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.orm import Session
 
+from app.ingestion.normalization import NORMALIZATION_VERSION
+from app.ingestion.parsers.registry import ParserRegistry, UnsupportedDocumentTypeError
 from app.ingestion.pipeline import (
     STAGE_ORDER,
+    STAGE_PARSED,
     SUPPORTED_TARGET_STAGES,
     VERSION_FAILED,
     stage_rank,
@@ -59,6 +62,71 @@ def enqueue_backfill(
         .order_by(DocumentVersion.created_at, DocumentVersion.id)
     ).all()
 
+    enqueued = _enqueue(session, version_ids, target_stage)
+
+    session.flush()
+
+    return {
+        "candidates": len(version_ids),
+        "enqueued": enqueued,
+        "already_active": len(version_ids) - enqueued,
+    }
+
+
+def enqueue_stale_parses(
+    session: Session,
+    registry: ParserRegistry,
+) -> dict[str, int]:
+    """Re-queue parsed versions whose parse checkpoint is out of date.
+
+    A checkpoint is stale when its parser name or version differs from the
+    parser now registered for its MIME type, or its normalization version
+    differs from the current one. Status alone cannot detect this: the
+    version is already "parsed", just with older code.
+    """
+    rows = session.execute(
+        select(
+            DocumentVersion.id,
+            DocumentVersion.mime_type,
+            DocumentVersion.parser_name,
+            DocumentVersion.parser_version,
+            DocumentVersion.normalization_version,
+        )
+        .join(Document, Document.id == DocumentVersion.document_id)
+        .where(
+            DocumentVersion.processing_status != VERSION_FAILED,
+            DocumentVersion.parsed_artifact_uri.is_not(None),
+            Document.is_deleted.is_(False),
+        )
+        .order_by(DocumentVersion.created_at, DocumentVersion.id)
+    ).all()
+
+    stale = []
+    for version_id, mime_type, name, version, normalization in rows:
+        try:
+            parser = registry.get_parser(mime_type)
+        except UnsupportedDocumentTypeError:
+            continue
+        if (name, version, normalization) != (
+            parser.name,
+            parser.version,
+            NORMALIZATION_VERSION,
+        ):
+            stale.append(version_id)
+
+    enqueued = _enqueue(session, stale, STAGE_PARSED)
+    session.flush()
+
+    return {
+        "checked": len(rows),
+        "stale": len(stale),
+        "enqueued": enqueued,
+        "already_active": len(stale) - enqueued,
+    }
+
+
+def _enqueue(session: Session, version_ids, target_stage: str) -> int:
+    """Insert one pending job per version unless one is already active."""
     enqueued = 0
     for version_id in version_ids:
         # RETURNING tells us whether a row was inserted; rowcount is not
@@ -82,11 +150,4 @@ def enqueue_backfill(
 
         if inserted_id is not None:
             enqueued += 1
-
-    session.flush()
-
-    return {
-        "candidates": len(version_ids),
-        "enqueued": enqueued,
-        "already_active": len(version_ids) - enqueued,
-    }
+    return enqueued
