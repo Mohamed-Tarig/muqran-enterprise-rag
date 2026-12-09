@@ -1,6 +1,7 @@
 import asyncio
 import contextvars
 import logging
+import math
 import time
 from typing import Annotated
 
@@ -110,7 +111,7 @@ async def ask(body: AskRequest, principal: RateLimited, svc: Services) -> AskRes
     request_id = request_id_var.get()
     started = time.perf_counter()
     try:
-        with svc.gate.admission():
+        with svc.gate.admission(str(principal.user_id)):
             answer = await asyncio.get_running_loop().run_in_executor(
                 svc.gate.executor,
                 contextvars.copy_context().run,
@@ -118,11 +119,14 @@ async def ask(body: AskRequest, principal: RateLimited, svc: Services) -> AskRes
                 svc,
                 body.question,
                 list(principal.groups),
+                time.perf_counter(),
             )
     except CapacityError as exc:
-        REJECTIONS.labels("capacity").inc()
+        REJECTIONS.labels("capacity_retry_too_early" if exc.early else "capacity").inc()
         raise HTTPException(
-            503, "The assistant is busy, please retry", {"Retry-After": "5"}
+            503,
+            "The assistant is busy, please retry",
+            {"Retry-After": str(max(1, math.ceil(exc.retry_after)))},
         ) from exc
 
     # Membership may have changed while the request waited or generated:
@@ -200,8 +204,13 @@ async def ask(body: AskRequest, principal: RateLimited, svc: Services) -> AskRes
     )
 
 
-def _generate(svc: ApiServices, question: str, groups: list[str]) -> Answer:
+def _generate(
+    svc: ApiServices, question: str, groups: list[str], admitted_at: float
+) -> Answer:
     with svc.gate:
+        # Time spent in line for a generation slot: under load this, not
+        # retrieval or the model call, is where most of the latency goes.
+        STAGE_SECONDS.labels("queue").observe(time.perf_counter() - admitted_at)
         return svc.answers.answer(question, groups)
 
 

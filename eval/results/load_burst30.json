@@ -1,0 +1,42 @@
+{
+  "burst": {
+    "burst": 30,
+    "requests": 30,
+    "http_200_per_minute": 36.7,
+    "answered_per_minute": 29.4,
+    "latency_ms_p50": 10633.3,
+    "latency_ms_p95": 16298.7,
+    "latency_ms_p99": 16298.7,
+    "status_codes": {
+      "200": 10,
+      "503": 20
+    },
+    "statuses": {
+      "answered": 8,
+      "insufficient_evidence": 2
+    },
+    "rejection_reasons": {
+      "capacity": 20
+    },
+    "rejections_with_retry_after": 20,
+    "rejected_rate": 0.667,
+    "latencies_ms": [
+      3854,
+      5031,
+      7206,
+      8499,
+      10633,
+      11452,
+      13238,
+      14245,
+      15428,
+      16299
+    ],
+    "rejection_ms_max": 130.0,
+    "wall_seconds": 16.3
+  },
+  "label": "burst30",
+  "server_note": "gate=2 (MAX_CONCURRENT_GENERATIONS=2, GENERATION_MAX_WAITING=8), OLLAMA_NUM_PARALLEL=2, RATE_LIMIT_PER_MINUTE=1000, RETRIEVAL_MODE=auto, warm qwen3:8b",
+  "command": "--base-url http://127.0.0.1:8077 --levels [1, 2, 4, 8] --duration 90.0 --burst 30 --users 20 --label burst30 --server-note gate=2 (MAX_CONCURRENT_GENERATIONS=2, GENERATION_MAX_WAITING=8), OLLAMA_NUM_PARALLEL=2, RATE_LIMIT_PER_MINUTE=1000, RETRIEVAL_MODE=auto, warm qwen3:8b --seed 7",
+  "run_at": "2026-12-09T15:36:15+00:00"
+}

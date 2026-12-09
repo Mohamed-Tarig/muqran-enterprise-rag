@@ -569,6 +569,36 @@ def test_full_waiting_line_is_rejected_immediately(engine, users):
     assert services.answers.calls == []
 
 
+def test_retry_before_retry_after_is_refused_without_a_place_in_line(engine, users):
+    now = [0.0]
+    gate = GenerationGate(
+        1, 30.0, max_waiting=0, retry_after_seconds=5, clock=lambda: now[0]
+    )
+    client, services = make_client(engine, gate=gate)
+    employee = auth(subject(users, "employee"))
+
+    with gate.admission():  # full
+        first = client.post("/v1/ask", json={"question": "q"}, headers=employee)
+    assert first.status_code == 503 and first.headers["Retry-After"] == "5"
+
+    # The line is free again, but this caller was told to wait 5 seconds.
+    now[0] = 2.0
+    early = client.post("/v1/ask", json={"question": "q"}, headers=employee)
+    assert early.status_code == 503
+    assert early.headers["Retry-After"] == "3"
+    assert services.answers.calls == []
+
+    # Someone else is not affected by that caller's back-off.
+    other = client.post(
+        "/v1/ask", json={"question": "q"}, headers=auth(subject(users, "hr"))
+    )
+    assert other.status_code == 200
+
+    now[0] = 5.0
+    on_time = client.post("/v1/ask", json={"question": "q"}, headers=employee)
+    assert on_time.status_code == 200
+
+
 def test_audit_failure_log_has_no_question_text(engine, users, monkeypatch, caplog):
     client, _ = make_client(engine)
 
