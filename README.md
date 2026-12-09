@@ -25,6 +25,18 @@ Build a secure, reliable, measurable, and deployable enterprise knowledge assist
 - Measurable engineering trade-offs
 - Modular and maintainable architecture
 
+## Try It Locally
+
+Prerequisites: Docker, [uv](https://docs.astral.sh/uv/), and Ollama with `qwen3:8b` and `qwen3-embedding:0.6b`. The corpus must have been synchronized and indexed (see [DEPLOYMENT.md](docs/DEPLOYMENT.md)).
+
+```bash
+docker compose up -d postgres qdrant
+uv run uvicorn app.main:app --port 8000        # the API
+uv run python -m scripts.dev_ui                 # browser UI: http://127.0.0.1:8501
+```
+
+The browser UI is for development only. It stands in for the identity provider: you pick a directory user, and it signs a token for that user with the development key. Try the same question as Sara (Sales) and as Noura (HR) to see permission-aware answers.
+
 ## Documentation
 
 - [Project Scope and Requirements](docs/PROJECT_SCOPE.md)
