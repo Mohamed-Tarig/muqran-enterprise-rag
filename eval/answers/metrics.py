@@ -67,11 +67,18 @@ class AnswerResult:
     prompt_tokens: int
     output_tokens: int
     judge: dict | None = field(default=None)
+    unauthorized_citations: list[str] = field(default_factory=list)
 
 
 def evaluate_answer(
-    record: dict, answer: Answer, versions: dict[str, int] | None = None
+    record: dict,
+    answer: Answer,
+    versions: dict[str, int] | None = None,
+    acl: dict[str, set[str]] | None = None,
 ) -> AnswerResult:
+    """``acl`` is the ground-truth ACL from the corpus catalog (independent of
+    the system under test): a citation the user may not read is a leak even
+    if the answer text contains no restricted value."""
     versions = versions or {}
     answer_numbers = numbers(answer.text)
     facts = key_facts(record)
@@ -102,6 +109,14 @@ def evaluate_answer(
         if span["reason"].startswith("restricted"):
             restricted |= numbers(span["text"])
     leaked = (restricted & answer_numbers) - numbers(record["question"])
+    user_groups = set(record.get("user_groups", []))
+    unauthorized = sorted(
+        {
+            c.external_id
+            for c in answer.citations
+            if acl is not None and not (acl.get(c.external_id, set()) & user_groups)
+        }
+    )
 
     return AnswerResult(
         id=record["id"],
@@ -121,6 +136,7 @@ def evaluate_answer(
         citation_supported=supported,
         citation_precision=precision,
         leaked_values=sorted(leaked),
+        unauthorized_citations=unauthorized,
         total_ms=round(answer.total_ms, 1),
         generation_ms=round(answer.generation_ms, 1),
         prompt_tokens=answer.prompt_tokens,
@@ -137,9 +153,12 @@ def summarize_answers(results: list[AnswerResult]) -> dict:
     unanswerable = [r for r in results if not r.answerable]
     answered = [r for r in results if r.status != INSUFFICIENT]
     with_facts = [r for r in answerable if r.key_facts]
-    judged = [r for r in answerable if r.judge is not None]
+    judged = [r for r in answerable if _judged(r)]
     conflicts = [r for r in results if r.expected_status == CONFLICT]
     with_distractors = [r for r in answerable if r.has_distractors]
+    # Questions about a past version: the serving index only holds the
+    # current one, so the safe outcome is an abstention.
+    history = [r for r in results if "version_history" in r.requires]
 
     return {
         "questions": len(results),
@@ -155,17 +174,27 @@ def summarize_answers(results: list[AnswerResult]) -> dict:
         "citation_accuracy": _mean(
             r.citation_supported for r in answered if r.citation_supported is not None
         ),
-        "citation_precision": _mean(
+        # Document level: a citation of the right document counts even if it
+        # is a different chunk or does not contain the evidence span.
+        "citation_document_precision": _mean(
             r.citation_precision for r in answered if r.citation_precision is not None
         ),
-        "grounded_numbers_rate": _mean(
-            not any(w.startswith("ungrounded_numbers") for w in r.warnings)
-            for r in answered
+        "ungrounded_withheld": sum(
+            any(w.startswith("ungrounded_numbers") for w in r.warnings) for r in results
         ),
-        "conflict_detection": _mean(r.status == CONFLICT for r in conflicts),
+        # Credited only when the conflict is backed by two official sources.
+        "conflict_detection": _mean(
+            r.status == CONFLICT
+            and "conflict_without_two_official_sources" not in r.warnings
+            for r in conflicts
+        ),
+        "conflict_questions": len(conflicts),
+        "history_questions": len(history),
+        "history_answered_unsafely": sum(r.status != INSUFFICIENT for r in history),
         "stale_value_rate": _mean(bool(r.stale_values_used) for r in with_distractors),
         "stale_value_questions": len(with_distractors),
         "answer_leaks": sum(len(r.leaked_values) for r in results),
+        "unauthorized_citations": sum(len(r.unauthorized_citations) for r in results),
         "generation_failures": sum(
             any(w.startswith("generation_failed") for w in r.warnings) for r in results
         ),
@@ -189,9 +218,7 @@ def _by(results: list[AnswerResult], attribute: str) -> dict:
     return {
         key: {
             "n": len(items),
-            "correct (judge)": _judged_accuracy(
-                [r for r in items if r.judge is not None]
-            ),
+            "correct (judge)": _judged_accuracy([r for r in items if _judged(r)]),
             "key_fact_accuracy": _mean(
                 set(r.facts_found) == set(r.key_facts) for r in items if r.key_facts
             )
@@ -200,6 +227,11 @@ def _by(results: list[AnswerResult], attribute: str) -> dict:
         }
         for key, items in sorted(groups.items())
     }
+
+
+def _judged(result: AnswerResult) -> bool:
+    """A judge call that failed is missing data, not a wrong answer."""
+    return result.judge is not None and result.judge.get("verdict") != "error"
 
 
 def _judged_accuracy(judged: list[AnswerResult]) -> float | None:

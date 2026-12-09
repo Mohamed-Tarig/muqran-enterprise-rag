@@ -39,7 +39,10 @@ In an early test, the same 4B model answered the leave question with the outdate
 | No evidence, no LLM call | Empty retrieval (including everything filtered out by permissions) returns a fixed "not found" message |
 | Citations refer to shown passages | Citation numbers are validated, and unknown ones are dropped and flagged |
 | No uncited answers | An `answered` or `conflict` result without a valid citation is replaced by "not found" (`uncited_answer_suppressed`) |
-| Numbers are grounded | Every number in the answer must appear in a cited passage (header included) or in the question. Otherwise the answer is flagged `ungrounded_numbers` |
+| Numbers are grounded | Every number in the answer must appear in a cited passage (body, title, ID, section or effective date, not the version label) or in the question. Otherwise the answer is withheld (`ungrounded_numbers`) |
+| Fixed abstention | `insufficient_evidence` always returns the fixed message; model wording is never passed through |
+| Verified conflicts | `conflict` must cite two different official documents, otherwise it is downgraded to `answered` |
+| Access at release | Cited passages are re-authorized against PostgreSQL after generation |
 | Bounded generation | `num_predict` caps the output, and a timeout or backend error degrades to "not found" instead of an error |
 | Language | The question's language is detected, and the prompt asks for an answer in that language |
 
@@ -52,7 +55,7 @@ Passages are presented as data. The prompt tells the model to ignore instruction
 | Alternative | Why not |
 |---|---|
 | Free-text answers with `[1]` markers | Small models drop or invent markers, and parsing becomes heuristic |
-| Rerank sources by type before the LLM (drop FAQs when a policy is retrieved) | Simple and strong, but hides information. The FAQ may cover cases the policy does not. Kept as an option if the labels prove insufficient |
+| Rerank sources by type before the LLM (drop FAQs when a policy is retrieved) | Hides information: the FAQ may cover cases the policy does not. Adopted in a milder form: official passages are placed first, nothing is dropped |
 | Second LLM call to verify faithfulness | Doubles latency on a single GPU. Deterministic number grounding covers the most damaging error (a wrong amount or deadline) at no cost |
 | Hosted frontier model | Better instruction following, but company documents would leave the network. The provider interface (`ChatModel`) allows it later, behind a data-classification decision |
 
@@ -64,9 +67,10 @@ Passages are presented as data. The prompt tells the model to ignore instruction
 
 ## Outcome (2026-12-09)
 
-Measured on 110 answerable and 18 unanswerable questions (details in [GENERATION.md](../GENERATION.md)):
+Measured on 110 answerable, 16 unanswerable and 2 history questions (details in [GENERATION.md](../GENERATION.md)):
 
-- `qwen3:8b` is the default generator: judge correctness 0.80 vs 0.69 for `qwen3:4b` (McNemar p = 0.012), no false abstentions, no stale values, 1.4 s p50.
-- All unanswerable and restricted questions abstained for both models, with zero answer leaks.
-- Authority labels were enough for the 8B model on stale sources; reranking by document type stays unused.
-- The one missed conflict is a retrieval gap (the second document is not retrieved), not a generation failure.
+- `qwen3:8b` is the default generator: judge correctness 0.83 vs 0.59 for `qwen3:4b` (McNemar p < 0.001), 0.9% false abstentions, 1.9 s p50.
+- All unanswerable and restricted questions abstained for both models, with zero answer leaks and zero unauthorized citations.
+- After the review, passages are sent as JSON (no forged boundaries) and ordered official-first. Labels alone were not enough once the format changed: the 8B model preferred an FAQ again until the ordering was added.
+- Hardening from the review: abstentions always use the fixed message, answers with ungrounded numbers are withheld, a conflict needs two official sources, access is re-checked after generation, and malformed or overflowing model calls degrade to abstention.
+- The missed conflict (Q107) is a retrieval gap: the second document is not retrieved.

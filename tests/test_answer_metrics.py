@@ -6,6 +6,7 @@ from eval.answers.metrics import (
     expected_status,
     key_facts,
     stale_values,
+    summarize_answers,
 )
 
 RECORD = {
@@ -131,3 +132,53 @@ def test_stale_value_named_in_reference_still_counts_as_stale():
         "distractors": [{"external_id": "HR-FAQ-001", "text": "up to 5 days"}],
     }
     assert stale_values(record) == {"5"}
+
+
+def test_citation_the_user_may_not_read_is_counted():
+    record = {**RECORD, "user_groups": ["all_employees"]}
+    acl = {"HR-POL-001": {"hr_confidential"}}
+
+    result = evaluate_answer(record, answer("25 working days."), acl=acl)
+
+    assert result.unauthorized_citations == ["HR-POL-001"]
+    assert summarize_answers([result])["unauthorized_citations"] == 1
+
+
+def test_conflict_needs_two_official_sources_for_credit():
+    record = {
+        **RECORD,
+        "category": "conflict",
+        "evidence": [
+            {"external_id": "OPS-POL-002", "text": "a"},
+            {"external_id": "OPS-MTX-001", "text": "b"},
+        ],
+    }
+    verified = evaluate_answer(record, answer("Two rules.", status="conflict"))
+    weak = answer("Two rules.", status="conflict")
+    weak.warnings.append("conflict_without_two_official_sources")
+    unverified = evaluate_answer(record, weak)
+
+    assert summarize_answers([verified])["conflict_detection"] == 1.0
+    assert summarize_answers([unverified])["conflict_detection"] == 0.0
+
+
+def test_history_answered_from_current_version_is_unsafe():
+    record = {**RECORD, "requires": ["version_history"]}
+
+    result = evaluate_answer(record, answer("25 working days."))
+
+    summary = summarize_answers([result])
+    assert summary["history_answered_unsafely"] == 1
+    assert summary["answerable_scored"] == 0
+
+
+def test_judge_error_is_missing_data_not_a_wrong_answer():
+    ok = evaluate_answer(RECORD, answer("25 working days."))
+    ok.judge = {"verdict": "correct", "reason": ""}
+    failed = evaluate_answer(RECORD, answer("25 working days."))
+    failed.judge = {"verdict": "error", "reason": "timeout"}
+
+    summary = summarize_answers([ok, failed])
+
+    assert summary["correct (judge)"] == 1.0
+    assert summary["judged_questions"] == 1
