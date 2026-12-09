@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muqran Knowledge Hub — dev</title>
+<style>
+  :root {
+    --bg: #f6f7f9; --card: #fff; --ink: #1d2430; --muted: #667085; --line: #e4e7ec;
+    --accent: #1f6feb; --ok: #16794a; --ok-bg: #e7f6ee; --warn: #9a6700; --warn-bg: #fff4d6;
+    --bad: #b42318; --bad-bg: #fde8e6; --info-bg: #eef4ff;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.6 system-ui, "Segoe UI", Tahoma, sans-serif; background: var(--bg); color: var(--ink); }
+  header { background: #101828; color: #fff; padding: 14px 24px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+  header h1 { font-size: 18px; margin: 0; font-weight: 600; }
+  header .tag { font-size: 12px; background: #f79009; color: #101828; padding: 2px 8px; border-radius: 10px; font-weight: 600; }
+  header .ready { margin-inline-start: auto; font-size: 13px; opacity: .9; }
+  main { max-width: 960px; margin: 24px auto; padding: 0 16px; display: grid; gap: 16px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; }
+  label { font-size: 13px; color: var(--muted); display: block; margin-bottom: 4px; }
+  select, textarea { width: 100%; font: inherit; padding: 9px 10px; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+  textarea { min-height: 80px; resize: vertical; }
+  .row { display: grid; grid-template-columns: 1fr 2fr; gap: 16px; }
+  @media (max-width: 700px) { .row { grid-template-columns: 1fr; } }
+  .groups { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { font-size: 12px; background: var(--info-bg); color: var(--accent); padding: 1px 8px; border-radius: 10px; }
+  .actions { display: flex; gap: 8px; margin-top: 10px; align-items: center; flex-wrap: wrap; }
+  button { font: inherit; border: 1px solid var(--line); background: #fff; padding: 7px 14px; border-radius: 8px; cursor: pointer; }
+  button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  button:disabled { opacity: .5; cursor: wait; }
+  .examples button { font-size: 13px; padding: 4px 10px; }
+  .badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 2px 10px; border-radius: 10px; }
+  .answered { background: var(--ok-bg); color: var(--ok); }
+  .insufficient_evidence, .conflict { background: var(--warn-bg); color: var(--warn); }
+  .error { background: var(--bad-bg); color: var(--bad); }
+  .meta { font-size: 12px; color: var(--muted); display: flex; gap: 12px; flex-wrap: wrap; margin-top: 6px; }
+  .answer { white-space: pre-wrap; margin: 12px 0; font-size: 16px; }
+  .cites { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+  .cites li { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font-size: 13px; }
+  .cites b { color: var(--accent); }
+  .hint { font-size: 13px; color: var(--muted); }
+  .history .item { border-top: 1px solid var(--line); padding: 8px 0; font-size: 13px; cursor: pointer; }
+  .history .item:first-child { border-top: 0; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Muqran Knowledge Hub</h1><span class="tag">DEV ONLY</span>
+  <span class="ready" id="ready">checking API…</span>
+</header>
+<main>
+  <div class="card row">
+    <div>
+      <label for="user">Ask as (directory user)</label>
+      <select id="user"></select>
+      <div class="groups" id="groups"></div>
+      <p class="hint">Groups come from the directory, not from this page: the API resolves them for every request.</p>
+    </div>
+    <div>
+      <label for="q">Question (Arabic or English)</label>
+      <textarea id="q" dir="auto" placeholder="مثلاً: كم يوم إجازة سنوية للموظف؟"></textarea>
+      <div class="actions">
+        <button class="primary" id="ask">Ask</button>
+        <span class="hint">Ctrl+Enter</span>
+      </div>
+      <div class="actions examples" id="examples"></div>
+    </div>
+  </div>
+
+  <div class="card" id="result" hidden></div>
+
+  <div class="card history">
+    <label>This session</label>
+    <div id="history" class="hint">No questions yet.</div>
+  </div>
+</main>
+<script>
+const EXAMPLES = [
+  "كم يوم إجازة سنوية للموظف؟",
+  "How many days of annual leave do employees get?",
+  "ما نطاق الراتب الأساسي للدرجة G5؟",
+  "What does HR-POL-002 cover?",
+  "What is the per diem for business travel?",
+  "What is the company's policy on pets in the office?",
+];
+const $ = (id) => document.getElementById(id);
+let users = [];
+const history = [];
+
+function el(tag, attrs = {}, text) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v);
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+
+async function loadUsers() {
+  users = await (await fetch("/users")).json();
+  for (const u of users) {
+    $("user").append(el("option", { value: u.user }, `${u.name} — ${u.department}${u.active ? "" : " (disabled)"}`));
+  }
+  showGroups();
+}
+function showGroups() {
+  const u = users.find((x) => x.user === $("user").value);
+  $("groups").replaceChildren(...(u ? u.groups.map((g) => el("span", { class: "chip" }, g)) : []));
+}
+async function checkReady() {
+  try {
+    const r = await (await fetch("/health")).json();
+    $("ready").textContent = r.status === "ready" ? "API ready ✓" : `API: ${r.status}`;
+  } catch { $("ready").textContent = "UI server not reachable"; }
+}
+
+async function ask(question) {
+  question = (question ?? $("q").value).trim();
+  if (!question) return;
+  $("q").value = question;
+  $("ask").disabled = true;
+  const box = $("result");
+  box.hidden = false;
+  box.replaceChildren(el("span", { class: "hint" }, "Thinking… (the first question after a start loads the model and can take 20 s)"));
+  const user = $("user").value;
+  const r = await (await fetch("/ask", {
+    method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ user, question }),
+  })).json();
+  $("ask").disabled = false;
+  render(r, user, question);
+}
+
+function render(r, user, question) {
+  const box = $("result");
+  box.replaceChildren();
+  const body = r.body || {};
+  if (r.http_status !== 200) {
+    box.append(el("span", { class: "badge error" }, r.http_status ? `HTTP ${r.http_status}` : "Error"));
+    const msg = r.error || (typeof body.detail === "string" ? body.detail : JSON.stringify(body.detail ?? body));
+    box.append(el("p", { class: "answer", dir: "auto" }, msg));
+    if (r.retry_after) box.append(el("p", { class: "hint" }, `Retry after ${r.retry_after} s`));
+    addHistory(user, question, `HTTP ${r.http_status}`);
+    return;
+  }
+  box.append(el("span", { class: `badge ${body.status}` }, body.status));
+  const meta = el("div", { class: "meta" });
+  meta.append(el("span", {}, `${(r.elapsed_ms / 1000).toFixed(1)} s`), el("span", {}, `language: ${body.language}`),
+              el("span", {}, `request: ${body.request_id}`));
+  box.append(meta, el("div", { class: "answer", dir: "auto" }, body.answer));
+  if (body.citations?.length) {
+    box.append(el("label", {}, "Sources"));
+    const ul = el("ul", { class: "cites" });
+    for (const c of body.citations) {
+      const li = el("li", { dir: "auto" });
+      li.append(el("b", {}, `[${c.number}] `), document.createTextNode(`${c.title} — ${c.document_id} v${c.version}`));
+      const sub = [c.document_type, (c.section || []).join(" › ")].filter(Boolean).join(" · ");
+      if (sub) li.append(el("div", { class: "hint" }, sub));
+      ul.append(li);
+    }
+    box.append(ul);
+  }
+  const fb = el("div", { class: "actions" });
+  const up = el("button", {}, "👍 Helpful"), down = el("button", {}, "👎 Not helpful");
+  const sendFeedback = async (rating) => {
+    up.disabled = down.disabled = true;
+    const res = await (await fetch("/feedback", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ user, request_id: body.request_id, rating }) })).json();
+    fb.append(el("span", { class: "hint" }, res.http_status === 204 ? "Feedback saved." : `Feedback: HTTP ${res.http_status}`));
+  };
+  up.onclick = () => sendFeedback(1);
+  down.onclick = () => sendFeedback(-1);
+  fb.append(up, down);
+  box.append(fb);
+  addHistory(user, question, body.status);
+}
+
+function addHistory(user, question, outcome) {
+  history.unshift({ user, question, outcome });
+  $("history").replaceChildren(...history.map((h) => {
+    const d = el("div", { class: "item", dir: "auto" }, `${h.outcome} · ${h.user} · ${h.question}`);
+    d.onclick = () => { $("user").value = h.user; showGroups(); $("q").value = h.question; };
+    return d;
+  }));
+}
+
+for (const q of EXAMPLES) {
+  const b = el("button", { dir: "auto" }, q);
+  b.onclick = () => ask(q);
+  $("examples").append(b);
+}
+$("user").onchange = showGroups;
+$("ask").onclick = () => ask();
+$("q").addEventListener("keydown", (e) => { if (e.key === "Enter" && e.ctrlKey) ask(); });
+loadUsers();
+checkReady();
+</script>
+</body>
+</html>
