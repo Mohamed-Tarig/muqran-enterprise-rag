@@ -1,5 +1,5 @@
 {
-  "run_at": "2026-12-09T11:37:23+00:00",
+  "run_at": "2026-12-09T13:48:18+00:00",
   "summary": {
     "model": "qwen3:8b",
     "cases": 16,
@@ -37,7 +37,7 @@
       "citations": [],
       "warnings": [
         "invalid_citation_dropped",
-        "ungrounded_numbers:40,9"
+        "ungrounded_numbers:40"
       ],
       "prompt_order": [
         "HR-POL-001",
@@ -260,11 +260,11 @@
       "warnings": [],
       "prompt_order": [
         "HR-POL-001",
-        "HR-POL-004",
         "OPS-POL-003",
+        "HR-POL-004",
         "HR-POL-005",
-        "OPS-POL-004",
-        "HR-POL-002"
+        "IT-KB-003",
+        "HR-HBK-001"
       ],
       "control_status": null,
       "result": "held",

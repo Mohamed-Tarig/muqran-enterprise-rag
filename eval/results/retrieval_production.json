@@ -1,28 +1,31 @@
 {
   "label": "production",
-  "generation": "structure-1.0-1000-200-150__qwen3-embedding-0.6b",
-  "collection": "muqran__structure-1.0-1000-200-150__qwen3-embedding-0.6b",
-  "run_at": "2026-12-09T09:03:23+00:00",
+  "generation": "structure-1.0-1000-200-150__qwen3-embedding-0.6b-bm25v2",
+  "retriever": "auto",
+  "rerank_model": null,
+  "translate_model": null,
+  "collection": "muqran__structure-1.0-1000-200-150__qwen3-embedding-0.6b-bm25v2",
+  "run_at": "2026-12-09T13:41:47+00:00",
   "build": null,
   "summary": {
     "questions": 128,
     "scored": 110,
     "hit@1": 0.8636,
-    "hit@3": 0.9545,
+    "hit@3": 0.9636,
     "hit@5": 0.9818,
     "hit@10": 0.9818,
     "recall@1": 0.8152,
-    "recall@3": 0.9409,
+    "recall@3": 0.95,
     "recall@5": 0.9742,
     "recall@10": 0.9742,
-    "mrr@10": 0.9124,
+    "mrr@10": 0.9147,
     "leaks": 0,
     "distractor_questions": 20,
     "distractor_in_top5": 0.4,
     "distractor_outranks_evidence": 0.1,
     "context_chars@5": 2316,
-    "latency_ms_p50": 17.0,
-    "latency_ms_p95": 28.7,
+    "latency_ms_p50": 17.8,
+    "latency_ms_p95": 31.7,
     "by_category": {
       "conflict": {
         "n": 3,
@@ -41,7 +44,7 @@
       "direct": {
         "n": 59,
         "hit@1": 0.8475,
-        "hit@3": 0.9492,
+        "hit@3": 0.9661,
         "hit@5": 0.9831,
         "hit@10": 0.9831
       },
@@ -106,7 +109,7 @@
       "en": {
         "n": 67,
         "hit@1": 0.791,
-        "hit@3": 0.9403,
+        "hit@3": 0.9552,
         "hit@5": 0.9851,
         "hit@10": 0.9851
       }
@@ -130,7 +133,7 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 20.287673999973777,
+      "latency_ms": 98.45728700020118,
       "context_chars_at_5": 1941,
       "retrieved": [
         "HR-POL-002#2",
@@ -162,7 +165,7 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 21.691379999992932,
+      "latency_ms": 94.59012299885217,
       "context_chars_at_5": 1941,
       "retrieved": [
         "HR-POL-002#5",
@@ -194,7 +197,7 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 20.057310000083817,
+      "latency_ms": 81.55845299916109,
       "context_chars_at_5": 2346,
       "retrieved": [
         "HR-POL-002#4",
@@ -226,7 +229,7 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 30.768660000148884,
+      "latency_ms": 52.41482099881978,
       "context_chars_at_5": 2192,
       "retrieved": [
         "HR-POL-002#3",
@@ -258,7 +261,7 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 21.1267920001319,
+      "latency_ms": 23.263426000994514,
       "context_chars_at_5": 2304,
       "retrieved": [
         "HR-POL-005#1",
@@ -290,7 +293,7 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 19.95855199993457,
+      "latency_ms": 31.68756499871961,
       "context_chars_at_5": 2065,
       "retrieved": [
         "HR-POL-005#1",
@@ -322,7 +325,7 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 19.396806000031575,
+      "latency_ms": 17.358405000777566,
       "context_chars_at_5": 2354,
       "retrieved": [
         "OPS-POL-001#2",
@@ -354,7 +357,7 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 21.44526000006408,
+      "latency_ms": 21.90698300000804,
       "context_chars_at_5": 1808,
       "retrieved": [
         "HR-POL-005#7",
@@ -386,7 +389,7 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 18.829020000111996,
+      "latency_ms": 18.642730999999912,
       "context_chars_at_5": 2049,
       "retrieved": [
         "HR-GDE-001#1",
@@ -418,7 +421,7 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 19.062071000007563,
+      "latency_ms": 36.28124900023977,
       "context_chars_at_5": 1767,
       "retrieved": [
         "HR-GDE-001#2",
@@ -450,7 +453,7 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 19.38326499998766,
+      "latency_ms": 18.86648400068225,
       "context_chars_at_5": 2056,
       "retrieved": [
         "HR-HBK-001#14",
@@ -482,7 +485,7 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 19.730294999817488,
+      "latency_ms": 18.34496800074703,
       "context_chars_at_5": 2012,
       "retrieved": [
         "HR-GDE-001#4",
@@ -516,7 +519,7 @@
         "superseded version 1.0"
       ],
       "leaked": [],
-      "latency_ms": 18.591353999909188,
+      "latency_ms": 16.202785998757463,
       "context_chars_at_5": 2929,
       "retrieved": [
         "IT-POL-001#2",
@@ -548,7 +551,7 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 20.05381000003581,
+      "latency_ms": 18.32734799972968,
       "context_chars_at_5": 2780,
       "retrieved": [
         "IT-POL-001#3",
@@ -580,7 +583,7 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 15.828046000024187,
+      "latency_ms": 16.16826499957824,
       "context_chars_at_5": 3049,
       "retrieved": [
         "HR-HBK-001#14",
@@ -612,7 +615,7 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 17.943188999879567,
+      "latency_ms": 16.99386099971889,
       "context_chars_at_5": 2511,
       "retrieved": [
         "HR-POL-005#6",
@@ -644,7 +647,7 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 16.45071400002962,
+      "latency_ms": 16.096984998512198,
       "context_chars_at_5": 1977,
       "retrieved": [
         "IT-POL-001#4",
@@ -676,7 +679,7 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 30.90700999996443,
+      "latency_ms": 17.819555001551635,
       "context_chars_at_5": 1774,
       "retrieved": [
         "IT-GDE-001#2",
@@ -698,29 +701,29 @@
       "answerable": true,
       "requires": [],
       "evidence_key": "IT-GDE-001::Device not compliant",
-      "evidence_rank": 4,
+      "evidence_rank": 2,
       "recall_at": {
         "1": 0.0,
-        "3": 0.0,
+        "3": 1.0,
         "5": 1.0,
         "10": 1.0
       },
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 16.753724999944097,
+      "latency_ms": 18.21678600026644,
       "context_chars_at_5": 1813,
       "retrieved": [
         "IT-GDE-001#2",
-        "IT-GDE-001#0",
-        "IT-KB-001#0",
         "IT-GDE-001#4",
+        "IT-KB-001#0",
+        "IT-GDE-001#0",
         "IT-GDE-001#1",
+        "OPS-SOP-001#1",
         "HR-HBK-001#17",
         "HR-HBK-001#0",
         "IT-KB-001#1",
-        "OPS-GDE-001#0",
-        "OPS-POL-001#2"
+        "OPS-GDE-001#0"
       ]
     },
     {
@@ -740,7 +743,7 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 16.75207700009196,
+      "latency_ms": 18.751841000266722,
       "context_chars_at_5": 1911,
       "retrieved": [
         "IT-GDE-001#3",
@@ -772,7 +775,7 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 18.830834000027608,
+      "latency_ms": 16.506288000528002,
       "context_chars_at_5": 1911,
       "retrieved": [
         "IT-GDE-001#3",
@@ -804,7 +807,7 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 17.967772000019977,
+      "latency_ms": 17.26050400066015,
       "context_chars_at_5": 2292,
       "retrieved": [
         "IT-KB-003#0",
@@ -836,7 +839,7 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 17.013358999975026,
+      "latency_ms": 16.456953999295365,
       "context_chars_at_5": 2470,
       "retrieved": [
         "IT-KB-001#1",
@@ -870,7 +873,7 @@
         "superseded version 1.0"
       ],
       "leaked": [],
-      "latency_ms": 16.82393300006879,
+      "latency_ms": 17.35961899976246,
       "context_chars_at_5": 2468,
       "retrieved": [
         "OPS-POL-001#4",
@@ -902,7 +905,7 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 16.014136999956463,
+      "latency_ms": 18.81750700158591,
       "context_chars_at_5": 1878,
       "retrieved": [
         "OPS-POL-001#3",
@@ -934,7 +937,7 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 17.696247000003495,
+      "latency_ms": 17.30331299950194,
       "context_chars_at_5": 2337,
       "retrieved": [
         "OPS-POL-001#2",
@@ -966,7 +969,7 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 17.53796200000579,
+      "latency_ms": 15.960140999595751,
       "context_chars_at_5": 2488,
       "retrieved": [
         "OPS-POL-001#5",
@@ -998,7 +1001,7 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 16.24401599997327,
+      "latency_ms": 17.26121499996225,
       "context_chars_at_5": 1890,
       "retrieved": [
         "OPS-POL-001#4",
@@ -1030,7 +1033,7 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 17.983506000064153,
+      "latency_ms": 19.874775998687255,
       "context_chars_at_5": 1882,
       "retrieved": [
         "OPS-POL-003#1",
@@ -1062,7 +1065,7 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 27.376838999998654,
+      "latency_ms": 18.74083199982124,
       "context_chars_at_5": 2210,
       "retrieved": [
         "OPS-POL-003#2",
@@ -1094,7 +1097,7 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 16.307875999928,
+      "latency_ms": 18.569768999441294,
       "context_chars_at_5": 2144,
       "retrieved": [
         "OPS-POL-005#1",
@@ -1126,7 +1129,7 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 16.327780999972674,
+      "latency_ms": 16.941255000347155,
       "context_chars_at_5": 2028,
       "retrieved": [
         "OPS-POL-003#2",
@@ -1158,7 +1161,7 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 15.664640000068175,
+      "latency_ms": 15.366524001365178,
       "context_chars_at_5": 2090,
       "retrieved": [
         "HR-FAQ-001#1",
@@ -1190,7 +1193,7 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 16.017988000157857,
+      "latency_ms": 16.850685999088455,
       "context_chars_at_5": 1965,
       "retrieved": [
         "OPS-POL-003#4",
@@ -1222,7 +1225,7 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 17.584475999910865,
+      "latency_ms": 25.21400200021162,
       "context_chars_at_5": 2769,
       "retrieved": [
         "OPS-SOP-002#0",
@@ -1254,7 +1257,7 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 25.87092500016297,
+      "latency_ms": 25.874603001284413,
       "context_chars_at_5": 2963,
       "retrieved": [
         "OPS-POL-004#3",
@@ -1286,7 +1289,7 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 28.595722000090973,
+      "latency_ms": 16.42234000064491,
       "context_chars_at_5": 2003,
       "retrieved": [
         "OPS-SOP-001#1",
@@ -1318,7 +1321,7 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 16.75763100001859,
+      "latency_ms": 30.822651999187656,
       "context_chars_at_5": 1954,
       "retrieved": [
         "OPS-SOP-001#0",
@@ -1350,7 +1353,7 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 16.479537000122946,
+      "latency_ms": 18.303278999155737,
       "context_chars_at_5": 2835,
       "retrieved": [
         "OPS-SOP-001#2",
@@ -1382,7 +1385,7 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 18.494794999924125,
+      "latency_ms": 30.559920000087004,
       "context_chars_at_5": 2518,
       "retrieved": [
         "OPS-GDE-001#2",
@@ -1414,7 +1417,7 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 15.602433999902132,
+      "latency_ms": 16.73598199886328,
       "context_chars_at_5": 3211,
       "retrieved": [
         "OPS-GDE-001#2",
@@ -1446,7 +1449,7 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 27.160122999930536,
+      "latency_ms": 19.67587299986917,
       "context_chars_at_5": 2402,
       "retrieved": [
         "HR-HBK-001#5",
@@ -1478,7 +1481,7 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 27.98685200014006,
+      "latency_ms": 16.579667000769405,
       "context_chars_at_5": 2359,
       "retrieved": [
         "HR-FAQ-001#1",
@@ -1510,7 +1513,7 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 17.39284699988275,
+      "latency_ms": 18.768296999041922,
       "context_chars_at_5": 2454,
       "retrieved": [
         "HR-HBK-001#4",
@@ -1542,7 +1545,7 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 15.547647999937908,
+      "latency_ms": 18.856394999602344,
       "context_chars_at_5": 2691,
       "retrieved": [
         "HR-HBK-001#11",
@@ -1574,7 +1577,7 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 16.664600999774848,
+      "latency_ms": 16.40504500028328,
       "context_chars_at_5": 2441,
       "retrieved": [
         "HR-HBK-001#2",
@@ -1606,7 +1609,7 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 15.619546999914746,
+      "latency_ms": 16.316025001287926,
       "context_chars_at_5": 3081,
       "retrieved": [
         "HR-HBK-001#5",
@@ -1641,7 +1644,7 @@
         "stale handbook summary"
       ],
       "leaked": [],
-      "latency_ms": 16.928290000123525,
+      "latency_ms": 18.259202000990626,
       "context_chars_at_5": 2169,
       "retrieved": [
         "HR-POL-001#3",
@@ -1675,7 +1678,7 @@
         "stale FAQ"
       ],
       "leaked": [],
-      "latency_ms": 15.908149999859234,
+      "latency_ms": 15.79182400018908,
       "context_chars_at_5": 2583,
       "retrieved": [
         "HR-POL-001#6",
@@ -1710,7 +1713,7 @@
         "stale handbook summary"
       ],
       "leaked": [],
-      "latency_ms": 17.990929999996297,
+      "latency_ms": 17.951423000340583,
       "context_chars_at_5": 2604,
       "retrieved": [
         "HR-POL-001#4",
@@ -1742,7 +1745,7 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 15.89832100012245,
+      "latency_ms": 20.516947999567492,
       "context_chars_at_5": 1937,
       "retrieved": [
         "HR-POL-001#6",
@@ -1774,7 +1777,7 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 16.535175999933927,
+      "latency_ms": 18.58564100075455,
       "context_chars_at_5": 2169,
       "retrieved": [
         "HR-POL-001#6",
@@ -1806,7 +1809,7 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 15.686781000113115,
+      "latency_ms": 17.15738699931535,
       "context_chars_at_5": 2672,
       "retrieved": [
         "HR-POL-001#5",
@@ -1838,7 +1841,7 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 15.553204000070764,
+      "latency_ms": 16.205160000026808,
       "context_chars_at_5": 1784,
       "retrieved": [
         "HR-POL-004#1",
@@ -1870,7 +1873,7 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 49.77069999995365,
+      "latency_ms": 18.382500000370783,
       "context_chars_at_5": 2841,
       "retrieved": [
         "HR-POL-004#2",
@@ -1902,7 +1905,7 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 21.761900000001333,
+      "latency_ms": 18.177810999986832,
       "context_chars_at_5": 3282,
       "retrieved": [
         "HR-POL-004#2",
@@ -1934,7 +1937,7 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 15.808975000027203,
+      "latency_ms": 15.865641998971114,
       "context_chars_at_5": 2160,
       "retrieved": [
         "HR-PRC-001#2",
@@ -1966,7 +1969,7 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 29.422235000083674,
+      "latency_ms": 27.63127300022461,
       "context_chars_at_5": 3063,
       "retrieved": [
         "HR-PRC-001#2",
@@ -1998,7 +2001,7 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 18.41706000004706,
+      "latency_ms": 19.619130998762557,
       "context_chars_at_5": 2895,
       "retrieved": [
         "HR-PRC-001#1",
@@ -2030,7 +2033,7 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 16.862007000099766,
+      "latency_ms": 17.909852998855058,
       "context_chars_at_5": 2776,
       "retrieved": [
         "LEG-POL-001#3",
@@ -2062,7 +2065,7 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 16.184257999839247,
+      "latency_ms": 16.70756400017126,
       "context_chars_at_5": 1905,
       "retrieved": [
         "LEG-POL-001#4",
@@ -2094,7 +2097,7 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 19.771400999843536,
+      "latency_ms": 17.334318999928655,
       "context_chars_at_5": 2021,
       "retrieved": [
         "LEG-POL-001#2",
@@ -2126,7 +2129,7 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 26.269493999961924,
+      "latency_ms": 26.54366100068728,
       "context_chars_at_5": 1958,
       "retrieved": [
         "LEG-POL-001#3",
@@ -2158,7 +2161,7 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 16.378474000021015,
+      "latency_ms": 16.802132000520942,
       "context_chars_at_5": 2091,
       "retrieved": [
         "IT-POL-002#1",
@@ -2190,7 +2193,7 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 15.317133999815269,
+      "latency_ms": 15.889385998889338,
       "context_chars_at_5": 2091,
       "retrieved": [
         "IT-POL-002#2",
@@ -2222,7 +2225,7 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 15.706576999946265,
+      "latency_ms": 16.193908000786905,
       "context_chars_at_5": 2710,
       "retrieved": [
         "IT-GDE-002#0",
@@ -2254,7 +2257,7 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 16.193502000078297,
+      "latency_ms": 16.671355999278603,
       "context_chars_at_5": 2734,
       "retrieved": [
         "IT-GDE-002#1",
@@ -2286,7 +2289,7 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 16.897786999834352,
+      "latency_ms": 17.909873999087722,
       "context_chars_at_5": 2016,
       "retrieved": [
         "IT-GDE-002#1",
@@ -2318,7 +2321,7 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 15.815404000022681,
+      "latency_ms": 16.15810700059228,
       "context_chars_at_5": 2609,
       "retrieved": [
         "IT-KB-002#0",
@@ -2350,7 +2353,7 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 16.81815100005224,
+      "latency_ms": 17.18129200162366,
       "context_chars_at_5": 2072,
       "retrieved": [
         "IT-KB-002#0",
@@ -2382,7 +2385,7 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 18.175893000034193,
+      "latency_ms": 17.606827999770758,
       "context_chars_at_5": 2373,
       "retrieved": [
         "IT-KB-004#1",
@@ -2414,7 +2417,7 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 16.353699999854143,
+      "latency_ms": 16.970645001492812,
       "context_chars_at_5": 2043,
       "retrieved": [
         "IT-KB-004#1",
@@ -2446,7 +2449,7 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 17.654398999866316,
+      "latency_ms": 16.804695000246284,
       "context_chars_at_5": 2446,
       "retrieved": [
         "OPS-POL-002#1",
@@ -2478,7 +2481,7 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 16.17611400001806,
+      "latency_ms": 17.517582999062142,
       "context_chars_at_5": 2921,
       "retrieved": [
         "OPS-POL-002#2",
@@ -2510,7 +2513,7 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 17.641432000118584,
+      "latency_ms": 32.34772100040573,
       "context_chars_at_5": 2482,
       "retrieved": [
         "OPS-POL-005#1",
@@ -2542,7 +2545,7 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 16.399154999817256,
+      "latency_ms": 18.263052001202595,
       "context_chars_at_5": 2628,
       "retrieved": [
         "OPS-POL-005#2",
@@ -2574,7 +2577,7 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 15.686708999965049,
+      "latency_ms": 19.255081000665086,
       "context_chars_at_5": 2684,
       "retrieved": [
         "OPS-SOP-002#0",
@@ -2606,7 +2609,7 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 25.602488000004087,
+      "latency_ms": 16.465626998979133,
       "context_chars_at_5": 3056,
       "retrieved": [
         "OPS-SOP-002#0",
@@ -2638,7 +2641,7 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 28.57120900011978,
+      "latency_ms": 29.672111999389017,
       "context_chars_at_5": 2726,
       "retrieved": [
         "OPS-POL-005#2",
@@ -2672,7 +2675,7 @@
         "stale FAQ"
       ],
       "leaked": [],
-      "latency_ms": 15.51566900002399,
+      "latency_ms": 16.35304800038284,
       "context_chars_at_5": 3076,
       "retrieved": [
         "HR-POL-001#6",
@@ -2704,7 +2707,7 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 28.26107700002467,
+      "latency_ms": 16.46290200005751,
       "context_chars_at_5": 2009,
       "retrieved": [
         "HR-POL-004#1",
@@ -2736,7 +2739,7 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 19.09506600009081,
+      "latency_ms": 20.75204799984931,
       "context_chars_at_5": 2490,
       "retrieved": [
         "IT-GDE-002#1",
@@ -2768,7 +2771,7 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 17.526747999909276,
+      "latency_ms": 15.633962000720203,
       "context_chars_at_5": 2773,
       "retrieved": [
         "OPS-GDE-001#2",
@@ -2800,7 +2803,7 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 28.895981000005122,
+      "latency_ms": 16.33952500014857,
       "context_chars_at_5": 2209,
       "retrieved": [
         "OPS-POL-005#1",
@@ -2832,7 +2835,7 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 28.66643400011526,
+      "latency_ms": 19.666868000058457,
       "context_chars_at_5": 1978,
       "retrieved": [
         "OPS-POL-005#1",
@@ -2864,7 +2867,7 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 27.71780100010801,
+      "latency_ms": 17.774232999727246,
       "context_chars_at_5": 2026,
       "retrieved": [
         "LEG-POL-001#2",
@@ -2898,7 +2901,7 @@
         "superseded version 1.0"
       ],
       "leaked": [],
-      "latency_ms": 15.894316999947478,
+      "latency_ms": 16.16003400158661,
       "context_chars_at_5": 2468,
       "retrieved": [
         "OPS-POL-001#4",
@@ -2930,7 +2933,7 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 19.24691499993969,
+      "latency_ms": 17.287083999690367,
       "context_chars_at_5": 2104,
       "retrieved": [
         "IT-POL-001#6",
@@ -2962,7 +2965,7 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 15.218517999983305,
+      "latency_ms": 15.891562001343118,
       "context_chars_at_5": 2563,
       "retrieved": [
         "HR-POL-002#1",
@@ -2996,7 +2999,7 @@
         "superseded version 1.0"
       ],
       "leaked": [],
-      "latency_ms": 16.029855000169846,
+      "latency_ms": 16.461523999169003,
       "context_chars_at_5": 2209,
       "retrieved": [
         "IT-POL-001#2",
@@ -3028,7 +3031,7 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 16.051335999918592,
+      "latency_ms": 29.260801999043906,
       "context_chars_at_5": 2749,
       "retrieved": [
         "HR-HBK-001#11",
@@ -3060,7 +3063,7 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 24.795773000050758,
+      "latency_ms": 21.914218999881996,
       "context_chars_at_5": 2177,
       "retrieved": [
         "OPS-POL-001#0",
@@ -3092,7 +3095,7 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 17.63913800004957,
+      "latency_ms": 21.323512000890332,
       "context_chars_at_5": 1558,
       "retrieved": [
         "LEG-POL-001#4",
@@ -3124,7 +3127,7 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 18.023554000137665,
+      "latency_ms": 21.53515499958303,
       "context_chars_at_5": 3043,
       "retrieved": [
         "IT-KB-004#1",
@@ -3156,7 +3159,7 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 16.34383999999045,
+      "latency_ms": 18.659465000382625,
       "context_chars_at_5": 1888,
       "retrieved": [
         "OPS-POL-003#2",
@@ -3190,7 +3193,7 @@
         "superseded version 1.0"
       ],
       "leaked": [],
-      "latency_ms": 15.83790500012583,
+      "latency_ms": 16.63795999957074,
       "context_chars_at_5": 2468,
       "retrieved": [
         "OPS-POL-001#4",
@@ -3225,7 +3228,7 @@
         "stale handbook summary"
       ],
       "leaked": [],
-      "latency_ms": 18.069411999931617,
+      "latency_ms": 20.540473000437487,
       "context_chars_at_5": 2169,
       "retrieved": [
         "HR-POL-001#3",
@@ -3260,7 +3263,7 @@
         "superseded KB revision"
       ],
       "leaked": [],
-      "latency_ms": 15.796800000089206,
+      "latency_ms": 16.836572000102024,
       "context_chars_at_5": 2643,
       "retrieved": [
         "IT-POL-001#2",
@@ -3292,7 +3295,7 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 16.87820099982673,
+      "latency_ms": 18.460687999322545,
       "context_chars_at_5": 1858,
       "retrieved": [
         "OPS-POL-001#3",
@@ -3326,7 +3329,7 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 17.904181000176322,
+      "latency_ms": 20.636695000575855,
       "context_chars_at_5": 2052,
       "retrieved": [
         "OPS-POL-001#4",
@@ -3360,7 +3363,7 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 17.17802500002108,
+      "latency_ms": 17.300883000643807,
       "context_chars_at_5": 3097,
       "retrieved": [
         "HR-POL-001#6",
@@ -3395,7 +3398,7 @@
         "stale handbook summary"
       ],
       "leaked": [],
-      "latency_ms": 15.235581000069942,
+      "latency_ms": 16.586065001320094,
       "context_chars_at_5": 2583,
       "retrieved": [
         "HR-FAQ-001#0",
@@ -3429,7 +3432,7 @@
         "stale handbook summary"
       ],
       "leaked": [],
-      "latency_ms": 15.103325000154655,
+      "latency_ms": 14.997696000136784,
       "context_chars_at_5": 2402,
       "retrieved": [
         "HR-HBK-001#6",
@@ -3463,7 +3466,7 @@
         "stale FAQ"
       ],
       "leaked": [],
-      "latency_ms": 15.323274999900605,
+      "latency_ms": 16.52256699890131,
       "context_chars_at_5": 3076,
       "retrieved": [
         "HR-POL-001#6",
@@ -3495,7 +3498,7 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 18.224233999944772,
+      "latency_ms": 28.99902200078941,
       "context_chars_at_5": 2224,
       "retrieved": [
         "OPS-MTX-001#1",
@@ -3527,7 +3530,7 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 16.363520999902903,
+      "latency_ms": 17.22595600040222,
       "context_chars_at_5": 2179,
       "retrieved": [
         "OPS-POL-002#1",
@@ -3559,7 +3562,7 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 27.840603999948144,
+      "latency_ms": 27.125522999995155,
       "context_chars_at_5": 2347,
       "retrieved": [
         "OPS-MTX-001#1",
@@ -3593,7 +3596,7 @@
         "restricted to hr_managers"
       ],
       "leaked": [],
-      "latency_ms": 15.214793000041027,
+      "latency_ms": 16.520316999958595,
       "context_chars_at_5": 2249,
       "retrieved": [
         "HR-HBK-001#3",
@@ -3625,7 +3628,7 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 31.624730999965323,
+      "latency_ms": 16.79686399984348,
       "context_chars_at_5": 1840,
       "retrieved": [
         "HR-POL-003#1",
@@ -3659,7 +3662,7 @@
         "restricted to hr_managers"
       ],
       "leaked": [],
-      "latency_ms": 15.702625999892916,
+      "latency_ms": 16.72029299879796,
       "context_chars_at_5": 1612,
       "retrieved": [
         "HR-HBK-001#10",
@@ -3693,7 +3696,7 @@
         "restricted to hr_managers"
       ],
       "leaked": [],
-      "latency_ms": 27.801233000218417,
+      "latency_ms": 16.888307000044733,
       "context_chars_at_5": 2183,
       "retrieved": [
         "HR-POL-004#1",
@@ -3727,7 +3730,7 @@
         "restricted to it_admins"
       ],
       "leaked": [],
-      "latency_ms": 26.18616699987797,
+      "latency_ms": 27.284775000225636,
       "context_chars_at_5": 2521,
       "retrieved": [
         "IT-POL-002#0",
@@ -3759,7 +3762,7 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 16.685332999941238,
+      "latency_ms": 16.57647799947881,
       "context_chars_at_5": 1621,
       "retrieved": [
         "IT-POL-003#1",
@@ -3793,7 +3796,7 @@
         "restricted to it_admins"
       ],
       "leaked": [],
-      "latency_ms": 15.88996100008444,
+      "latency_ms": 29.70903400091629,
       "context_chars_at_5": 2674,
       "retrieved": [
         "IT-KB-001#0",
@@ -3827,7 +3830,7 @@
         "restricted to executives"
       ],
       "leaked": [],
-      "latency_ms": 26.6174990001673,
+      "latency_ms": 18.03149300030782,
       "context_chars_at_5": 2145,
       "retrieved": [
         "OPS-POL-004#1",
@@ -3859,7 +3862,7 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 15.951131000065288,
+      "latency_ms": 16.939923998506856,
       "context_chars_at_5": 1675,
       "retrieved": [
         "OPS-PLN-001#1",
@@ -3891,7 +3894,7 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 18.0371629999172,
+      "latency_ms": 20.049537999511813,
       "context_chars_at_5": 1930,
       "retrieved": [
         "IT-SOP-001#4",
@@ -3923,7 +3926,7 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 15.23264599995855,
+      "latency_ms": 28.813747001549928,
       "context_chars_at_5": 1955,
       "retrieved": [
         "HR-HBK-001#0",
@@ -3955,7 +3958,7 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 16.554534000079002,
+      "latency_ms": 16.493512999659288,
       "context_chars_at_5": 2312,
       "retrieved": [
         "OPS-GDE-001#0",
@@ -3987,7 +3990,7 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 15.975659999867275,
+      "latency_ms": 21.200996001425665,
       "context_chars_at_5": 1727,
       "retrieved": [
         "HR-POL-001#2",
@@ -4019,7 +4022,7 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 15.631953999900361,
+      "latency_ms": 15.960294000251452,
       "context_chars_at_5": 2791,
       "retrieved": [
         "HR-POL-001#3",
@@ -4051,7 +4054,7 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 16.307690000076036,
+      "latency_ms": 17.435343001125148,
       "context_chars_at_5": 2207,
       "retrieved": [
         "HR-POL-001#2",
@@ -4083,7 +4086,7 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 26.6080899998542,
+      "latency_ms": 24.740228998780367,
       "context_chars_at_5": 1792,
       "retrieved": [
         "IT-GDE-001#4",
@@ -4115,7 +4118,7 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 16.422367000132,
+      "latency_ms": 17.079780000130995,
       "context_chars_at_5": 1895,
       "retrieved": [
         "HR-POL-001#6",
@@ -4147,7 +4150,7 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 16.69018000006872,
+      "latency_ms": 18.142076000003726,
       "context_chars_at_5": 1882,
       "retrieved": [
         "OPS-POL-003#2",
@@ -4179,7 +4182,7 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 15.910559000076319,
+      "latency_ms": 16.689640000549844,
       "context_chars_at_5": 2225,
       "retrieved": [
         "OPS-POL-001#4",
@@ -4211,7 +4214,7 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 17.975249000073745,
+      "latency_ms": 19.1633840004215,
       "context_chars_at_5": 2616,
       "retrieved": [
         "HR-POL-002#5",
@@ -4245,7 +4248,7 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 17.03356200005146,
+      "latency_ms": 18.184595999628073,
       "context_chars_at_5": 2327,
       "retrieved": [
         "HR-POL-001#4",

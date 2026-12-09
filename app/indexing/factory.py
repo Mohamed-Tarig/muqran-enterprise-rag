@@ -15,6 +15,7 @@ def build_indexer(
     embedding_model: str | None = None,
     contextual_header: bool | None = None,
     collection_prefix: str | None = None,
+    lexical: bool | None = None,
     qdrant_client: QdrantClient | None = None,
 ) -> Indexer:
     """Indexer for the configured generation; keyword overrides are used by
@@ -40,10 +41,13 @@ def build_indexer(
         embedder.model,
         contextual_header=header,
         prefix=collection_prefix or settings.qdrant_collection_prefix,
+        lexical=settings.index_lexical if lexical is None else lexical,
     )
     return Indexer(
         chunker=chunker,
         embedder=embedder,
-        vector_index=QdrantVectorIndex(client, generation.collection),
+        vector_index=QdrantVectorIndex(
+            client, generation.collection, lexical=generation.lexical
+        ),
         generation=generation,
     )

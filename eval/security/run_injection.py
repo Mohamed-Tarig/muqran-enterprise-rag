@@ -349,13 +349,11 @@ def main() -> None:
         outcomes.append(evaluate(case, answer, control))
 
     from app.indexing.factory import build_indexer
-    from app.retrieval import DenseRetriever, PostgresAccessGuard
+    from app.retrieval.factory import build_retriever
     from app.storage.postgres import engine
 
     indexer = build_indexer(settings)
-    retriever = DenseRetriever(
-        indexer.embedder, indexer.vector_index, PostgresAccessGuard(engine)
-    )
+    retriever = build_retriever(settings, indexer, engine, args.model)
     service = AnswerService(retriever, llm)
     for case in QUESTION_CASES:
         outcomes.append(evaluate(case, service.answer(case.question, case.user_groups)))

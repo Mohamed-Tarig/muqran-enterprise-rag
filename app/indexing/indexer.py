@@ -7,8 +7,9 @@ from qdrant_client import models
 from app.chunking import Chunk, Chunker
 from app.embeddings import Embedder
 from app.indexing.generation import IndexGeneration, chunk_id
-from app.indexing.vector_index import QdrantVectorIndex
+from app.indexing.vector_index import LEXICAL, QdrantVectorIndex
 from app.ingestion.parsers.models import ParsedDocument
+from app.retrieval.lexical import encode_document
 
 
 @dataclass(frozen=True)
@@ -113,7 +114,7 @@ class Indexer:
         points = [
             models.PointStruct(
                 id=str(item.id),
-                vector=vector,
+                vector=self._vectors(metadata, item.chunk, vector),
                 payload=_payload(metadata, item.chunk),
             )
             for item, vector in zip(indexed, vectors, strict=True)
@@ -121,6 +122,23 @@ class Indexer:
         self.vector_index.replace_version(metadata.version_id, points)
 
         return indexed
+
+    def _vectors(self, metadata: VersionMetadata, chunk: Chunk, dense: list[float]):
+        if not self.generation.lexical:
+            return dense
+        sparse = encode_document(lexical_text(metadata, chunk))
+        return {
+            "": dense,
+            LEXICAL: models.SparseVector(indices=sparse.indices, values=sparse.values),
+        }
+
+
+def lexical_text(metadata: VersionMetadata, chunk: Chunk) -> str:
+    """What BM25 sees: the document ID (so "OPS-POL-002" matches exactly),
+    the title and section trail, and the chunk text."""
+    return "\n".join(
+        [metadata.external_id, compose_embedding_text(metadata.title, chunk, True)]
+    )
 
 
 def _payload(metadata: VersionMetadata, chunk: Chunk) -> dict:

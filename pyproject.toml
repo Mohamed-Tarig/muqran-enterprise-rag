@@ -21,6 +21,11 @@ dependencies = [
     "uvicorn>=0.55.0",
 ]
 
+[project.optional-dependencies]
+rerank = [
+    "sentence-transformers>=5",
+]
+
 [dependency-groups]
 dev = [
     "httpx2>=2.18.0",

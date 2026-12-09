@@ -23,7 +23,7 @@ from app.generation.llm import GenerationError
 from app.generation.service import INSUFFICIENT
 from app.generation.validation import numbers
 from app.indexing.factory import build_indexer
-from app.retrieval import DenseRetriever, PostgresAccessGuard
+from app.retrieval.factory import build_retriever
 from app.storage.postgres import engine
 from eval.answers.judge import judge
 from eval.answers.metrics import (
@@ -64,10 +64,8 @@ def main() -> None:
         return
 
     indexer = build_indexer(settings)
-    retriever = DenseRetriever(
-        indexer.embedder, indexer.vector_index, PostgresAccessGuard(engine)
-    )
     llm = OllamaChat(args.model, base_url=settings.ollama_url, think=args.think)
+    retriever = build_retriever(settings, indexer, engine, args.model)
     service = AnswerService(retriever, llm, top_k=args.top_k)
 
     dataset = load_dataset()[: args.limit]

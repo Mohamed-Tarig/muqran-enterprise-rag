@@ -3,6 +3,7 @@ import uuid
 from dataclasses import dataclass
 
 from app.embeddings.base import model_slug
+from app.retrieval.lexical import LEXICAL_VERSION
 
 CHUNK_NAMESPACE = uuid.UUID("6f1d6c2e-8f3b-4c55-9a51-0d6c2a7e4b10")
 
@@ -24,6 +25,9 @@ class IndexGeneration:
     chunk_params: tuple[int, ...] = ()
     contextual_header: bool = True
     prefix: str = "muqran"
+    # A BM25 sparse vector next to the dense one (hybrid search). Adding it
+    # changes the collection's schema, so it is part of the identity.
+    lexical: bool = False
 
     @classmethod
     def of(
@@ -32,6 +36,7 @@ class IndexGeneration:
         embedding_model: str,
         contextual_header: bool = True,
         prefix: str = "muqran",
+        lexical: bool = False,
     ) -> "IndexGeneration":
         config = chunker.config
         return cls(
@@ -41,15 +46,17 @@ class IndexGeneration:
             chunk_params=(config.max_chars, config.min_chars, config.overlap_chars),
             contextual_header=contextual_header,
             prefix=prefix,
+            lexical=lexical,
         )
 
     @property
     def name(self) -> str:
         header = "" if self.contextual_header else "-noctx"
         params = "".join(f"-{p}" for p in self.chunk_params)
+        lexical = f"-bm25v{LEXICAL_VERSION}" if self.lexical else ""
         return (
             f"{self.chunker_name}-{self.chunker_version}{params}{header}"
-            f"__{model_slug(self.embedding_model)}"
+            f"__{model_slug(self.embedding_model)}{lexical}"
         )
 
     @property

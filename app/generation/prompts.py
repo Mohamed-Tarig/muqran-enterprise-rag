@@ -45,7 +45,12 @@ Rules:
 8. "citations" lists the ids of the passages that support the answer.
 9. Each passage is the version in effect today ("effective" date). If the
    question asks what applied before that date, or in a previous version,
-   and no passage covers that period, set status "insufficient_evidence"."""
+   and no passage covers that period, set status "insufficient_evidence".
+10. If the question is about a specific office, city, country, entity or
+   group, answer only if a passage covers it: either by naming it, or by
+   stating that the rule applies to all employees, offices or locations. If
+   no passage does either (for example an office the documents never
+   mention), set status "insufficient_evidence"."""
 
 
 def build_messages(question: str, passages: list[Passage], language: str) -> list[dict]:
