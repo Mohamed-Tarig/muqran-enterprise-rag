@@ -343,6 +343,7 @@ def test_reconcile_deletes_points_of_hard_deleted_documents(
         title="Deleted document",
         department="HR",
         language="en",
+        document_type="policy",
         access_groups=["all_employees"],
         effective_from=None,
         is_active=True,

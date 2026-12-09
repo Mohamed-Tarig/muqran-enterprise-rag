@@ -92,6 +92,7 @@ def build_from_active_versions(indexer: Indexer) -> dict:
                 title=document.title,
                 department=document.department,
                 language=version.language,
+                document_type=document.document_type,
                 access_groups=list(document.access_groups),
                 effective_from=version.effective_from,
                 is_active=True,

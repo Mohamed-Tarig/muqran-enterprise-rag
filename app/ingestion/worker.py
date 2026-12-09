@@ -271,6 +271,7 @@ class IngestionWorker:
                     title=document.title,
                     department=document.department,
                     language=version.language,
+                    document_type=document.document_type,
                     access_groups=list(document.access_groups),
                     effective_from=version.effective_from,
                     is_active=document.active_version_id == version.id,

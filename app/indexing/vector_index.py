@@ -86,24 +86,27 @@ class QdrantVectorIndex:
         document_id: uuid.UUID,
         active_version_id: uuid.UUID | None,
         access_groups: list[str],
+        document_fields: dict | None = None,
     ) -> None:
-        """Make Qdrant payload match PostgreSQL for one document."""
+        """Make Qdrant payload match PostgreSQL for one document.
+
+        ``document_fields`` are document-level metadata (title, type) copied
+        to every point, so metadata edits propagate without re-embedding.
+        """
         document = _match("document_id", str(document_id))
+        shared = {"access_groups": access_groups, **(document_fields or {})}
 
         if active_version_id is None:
-            self._set(
-                {"is_active": False, "access_groups": access_groups},
-                models.Filter(must=[document]),
-            )
+            self._set({**shared, "is_active": False}, models.Filter(must=[document]))
             return
 
         active = _match("version_id", str(active_version_id))
         self._set(
-            {"is_active": False, "access_groups": access_groups},
+            {**shared, "is_active": False},
             models.Filter(must=[document], must_not=[active]),
         )
         self._set(
-            {"is_active": True, "access_groups": access_groups},
+            {**shared, "is_active": True},
             models.Filter(must=[document, active]),
         )
 

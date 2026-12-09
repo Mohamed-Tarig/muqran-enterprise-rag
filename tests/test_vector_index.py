@@ -36,6 +36,7 @@ def metadata(document_id, version_number=1, groups=("all_employees",), active=Fa
         title="Policy",
         department="HR",
         language="en",
+        document_type="policy",
         access_groups=list(groups),
         effective_from=datetime(2026, 1, 1, tzinfo=UTC),
         is_active=active,

@@ -11,6 +11,8 @@ class SourceDocument(BaseModel):
     department: str
     language: str
     access_group: str
+    # Content type (policy, faq, handbook...); drives source authority.
+    document_type: str | None = None
     mime_type: str
     source_updated_at: datetime
     effective_from: datetime | None = None

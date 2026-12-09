@@ -70,6 +70,7 @@ class CatalogDocument:
     department: str
     language: str
     access_group: str
+    document_type: str
     format: str
     revisions: tuple[Revision, ...]
 
@@ -116,6 +117,7 @@ def load_catalog(path: Path = CATALOG_PATH) -> list[CatalogDocument]:
                 department=item["department"],
                 language=item["language"],
                 access_group=item["access_group"],
+                document_type=item["document_type"],
                 format=item["format"],
                 revisions=revisions,
             )
@@ -354,6 +356,7 @@ def build(as_of: datetime, out_dir: Path) -> dict[str, int]:
                 "department": item.department,
                 "language": item.language,
                 "access_group": item.access_group,
+                "document_type": item.document_type,
                 "source_updated_at": revision.source_updated_at.isoformat(),
                 "effective_from": (
                     revision.effective_from.isoformat()

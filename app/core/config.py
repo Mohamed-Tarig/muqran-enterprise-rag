@@ -26,6 +26,10 @@ class Settings(BaseSettings):
     chunk_overlap_chars: int = 150
     contextual_header: bool = True
 
+    # Answer generation (Ollama). The judge is only used by evaluation.
+    generation_model: str = "qwen3:8b"
+    judge_model: str = "qwen3:8b"
+
     model_config = SettingsConfigDict(
         env_file=".env",
         env_file_encoding="utf-8",

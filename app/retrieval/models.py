@@ -11,6 +11,8 @@ class RetrievedChunk:
     text: str
     section_path: tuple[str, ...] = ()
     language: str | None = None
+    document_type: str | None = None
+    effective_from: str | None = None
     page_start: int | None = None
     payload: dict = field(default_factory=dict, compare=False, repr=False)
 
@@ -25,6 +27,8 @@ class RetrievedChunk:
             text=payload.get("text", ""),
             section_path=tuple(payload.get("section_path") or ()),
             language=payload.get("language"),
+            document_type=payload.get("document_type"),
+            effective_from=payload.get("effective_from"),
             page_start=payload.get("page_start"),
             payload=payload,
         )
