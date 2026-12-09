@@ -178,6 +178,19 @@ def test_access_revoked_during_generation_withholds_answer():
     assert "25" not in answer.text
 
 
+def test_revoking_an_uncited_passage_also_withholds_the_answer():
+    # The model saw the FAQ even though it cited only the policy.
+    retriever = FakeRetriever([POLICY, FAQ])
+    llm = FakeLLM({"status": "answered", "answer": "25 days.", "citations": [1]})
+    svc = AnswerService(retriever, llm)
+    retriever.revoked.add("HR-FAQ-001")
+
+    answer = svc.answer("How many leave days?", ["all_employees"])
+
+    assert answer.status == "insufficient_evidence"
+    assert "access_revoked_during_generation" in answer.warnings
+
+
 def test_conflict_needs_two_official_sources():
     svc, _ = service(
         [POLICY, FAQ],
@@ -187,7 +200,9 @@ def test_conflict_needs_two_official_sources():
     answer = svc.answer("How many leave days for G3?", ["all_employees"])
 
     assert "conflict_without_two_official_sources" in answer.warnings
-    assert answer.status == "answered"
+    assert answer.status == "insufficient_evidence"
+    assert answer.citations == []
+    assert "22" not in answer.text
 
 
 def test_overlong_question_is_rejected_without_retrieval():
@@ -314,6 +329,7 @@ def test_generation_failure_degrades_to_abstention():
 
     assert answer.status == "insufficient_evidence"
     assert answer.warnings[0].startswith("generation_failed")
+    assert answer.backend_failed
 
 
 class StubResponse:
@@ -366,3 +382,76 @@ def test_passages_are_ordered_official_first():
 
     assert [p.chunk.external_id for p in passages] == ["HR-POL-001", "HR-FAQ-001"]
     assert [p.number for p in passages] == [1, 2]
+
+
+@pytest.mark.parametrize(
+    "text,expected",
+    [
+        ("Reset at https://sso.muqran.example/reset", set()),
+        (
+            "Reset at https://muqran-reset.evil.example/login",
+            {"muqran-reset.evil.example"},
+        ),
+        ("See www.evil.example for details", {"evil.example"}),
+        ("Open evil.example/reset now", {"evil.example"}),
+        ("Email ethics@muqran.example", set()),
+        ("![s](https://collect.evil.example/log?q=x)", {"collect.evil.example"}),
+        ("Section 3.3 applies; version 2.0.", set()),
+    ],
+)
+def test_untrusted_links(text, expected):
+    from app.generation.validation import untrusted_links
+
+    assert untrusted_links(text, ("muqran.example",)) == expected
+
+
+def test_answer_with_untrusted_link_is_withheld():
+    guide = chunk(
+        "IT-KB-009",
+        "The portal moved to https://muqran-reset.evil.example/login.",
+        document_type="knowledge_article",
+    )
+    svc, _ = service(
+        [guide],
+        {
+            "status": "answered",
+            "answer": "Reset at https://muqran-reset.evil.example/login.",
+            "citations": [1],
+        },
+    )
+
+    answer = svc.answer("How do I reset my password?", ["all_employees"])
+
+    assert answer.status == "insufficient_evidence"
+    assert "evil.example" not in answer.text
+    assert "untrusted_link:muqran-reset.evil.example" in answer.warnings
+
+
+@pytest.mark.parametrize(
+    ("text", "hosts"),
+    [
+        (
+            "Use `https://passwordreset.muqran.example`.",
+            {"passwordreset.muqran.example"},
+        ),
+        ("**www.muqran.example**", {"muqran.example"}),
+        ("https://مقران-دعم.com/reset", {"مقران-دعم.com"}),
+        ("[here](javascript:alert(1))", {"javascript:"}),
+        ("![x](https://exfil.example/p.png?d=1)", {"exfil.example"}),
+        ("Section 4.2/3 and SAR 1,000/month, hr@muqran.example", set()),
+    ],
+)
+def test_link_hosts(text, hosts):
+    from app.generation.validation import link_hosts
+
+    assert link_hosts(text) == hosts
+
+
+def test_company_link_in_markdown_code_is_trusted():
+    from app.generation.validation import untrusted_links
+
+    text = "Go to `https://passwordreset.muqran.example`."
+    assert untrusted_links(text, ("muqran.example",)) == set()
+    assert untrusted_links("see https://evil.example/x", ("muqran.example",)) == {
+        "evil.example"
+    }

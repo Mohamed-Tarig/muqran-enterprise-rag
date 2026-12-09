@@ -30,6 +30,24 @@ class Settings(BaseSettings):
     generation_model: str = "qwen3:8b"
     judge_model: str = "qwen3:8b"
 
+    # Authentication. Tokens are RS256 JWTs from the identity provider; in
+    # production the issuer is Microsoft Entra ID and the key comes from its
+    # JWKS endpoint. Locally, scripts/issue_token.py plays the provider.
+    auth_issuer: str = "https://login.muqran.example/dev"
+    auth_audience: str = "api://muqran-knowledge-hub"
+    auth_public_key_path: str = "secrets/jwt_public.pem"
+    auth_private_key_path: str = "secrets/jwt_private.pem"  # dev issuer only
+    auth_clock_skew_seconds: int = 60
+    # Delegated permission the caller must hold (Entra "scp" claim).
+    auth_required_scope: str = "Knowledge.Ask"
+
+    # Abuse and capacity protection for the query API.
+    rate_limit_per_minute: int = 10
+    max_concurrent_generations: int = 2
+    generation_queue_timeout_seconds: float = 20.0
+    generation_max_waiting: int = 8
+    max_request_bytes: int = 16_384
+
     model_config = SettingsConfigDict(
         env_file=".env",
         env_file_encoding="utf-8",

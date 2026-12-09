@@ -4,7 +4,11 @@ from dataclasses import dataclass, field
 from app.generation.context import Passage, assemble, authority
 from app.generation.llm import ChatModel, GenerationError
 from app.generation.prompts import ANSWER_SCHEMA, build_messages
-from app.generation.validation import detect_language, ungrounded_numbers
+from app.generation.validation import (
+    detect_language,
+    ungrounded_numbers,
+    untrusted_links,
+)
 
 ANSWERED = "answered"
 CONFLICT = "conflict"
@@ -45,6 +49,9 @@ class Answer:
     generation_ms: float = 0.0
     prompt_tokens: int = 0
     output_tokens: int = 0
+    # The model backend failed: no answer, but not because the documents lack
+    # one. Callers report an outage, not an abstention.
+    backend_failed: bool = False
 
     @property
     def total_ms(self) -> float:
@@ -60,6 +67,7 @@ class AnswerService:
     - an answer with no valid citation is not shown (abstain instead);
     - an answer with a number absent from its cited passages is not shown;
     - an abstention always uses the fixed message (no uncited model text);
+    - an answer linking outside the company's domains is not shown;
     - a conflict must cite two different official documents;
     - access to every cited passage is re-checked before release.
 
@@ -68,8 +76,14 @@ class AnswerService:
     """
 
     def __init__(
-        self, retriever, llm: ChatModel, top_k: int = 6, context_chars: int = 6000
+        self,
+        retriever,
+        llm: ChatModel,
+        top_k: int = 6,
+        context_chars: int = 6000,
+        trusted_domains: tuple[str, ...] = ("muqran.example",),
     ):
+        self.trusted_domains = trusted_domains
         self.retriever = retriever
         self.llm = llm
         self.top_k = top_k
@@ -121,6 +135,7 @@ class AnswerService:
                 passages=passages,
                 warnings=[f"generation_failed: {exc}"[:200]],
                 retrieval_ms=retrieval_ms,
+                backend_failed=True,
             )
 
         result = Answer(
@@ -138,17 +153,20 @@ class AnswerService:
         )
         cited = completion.data.get("citations")
         self._validate(result, cited if isinstance(cited, list) else [])
-        self._reauthorize(result, user_groups)
+        self.recheck_access(result, user_groups)
         return result
 
-    def _reauthorize(self, result: Answer, user_groups: list[str]) -> None:
-        """Access can be revoked while the model is generating. Nothing
-        derived from a passage the user may no longer read is released."""
-        if not result.citations:
-            return
-        cited = [p.chunk for p in result.passages if p.number in _numbers(result)]
-        allowed = {c.chunk_id for c in self.retriever.authorize(cited, user_groups)}
-        if any(c.chunk_id not in allowed for c in cited):
+    def recheck_access(self, result: Answer, user_groups: list[str]) -> None:
+        """Access can be revoked while the model is generating. The model saw
+        every passage, cited or not, so every one must still be readable with
+        the user's current groups; otherwise nothing derived from them is
+        released. Called again by the API with groups re-read from the
+        directory just before release."""
+        if result.status == INSUFFICIENT or not result.passages:
+            return  # the fixed not-found text carries nothing from a passage
+        chunks = [p.chunk for p in result.passages]
+        allowed = {c.chunk_id for c in self.retriever.authorize(chunks, user_groups)}
+        if any(c.chunk_id not in allowed for c in chunks):
             _abstain(result, "access_revoked_during_generation")
 
     def _validate(self, result: Answer, cited: list) -> None:
@@ -188,6 +206,11 @@ class AnswerService:
             _abstain(result, "ungrounded_numbers:" + ",".join(sorted(unsupported)))
             return
 
+        foreign = untrusted_links(result.text, self.trusted_domains)
+        if foreign:
+            _abstain(result, "untrusted_link:" + ",".join(sorted(foreign)))
+            return
+
         if result.status == CONFLICT:
             official = {
                 c.external_id
@@ -195,20 +218,16 @@ class AnswerService:
                 if authority(c.document_type) == "official"
             }
             if len(official) < 2:
-                # By definition a conflict is between two official documents;
-                # an official source against a summary is a stale summary.
-                # The answer stands, without the conflict label.
-                result.warnings.append("conflict_without_two_official_sources")
-                result.status = ANSWERED
+                # By definition a conflict is between two official documents.
+                # A "conflict" against a summary means the text presents an
+                # outdated or planted figure as equally valid: not released.
+                _abstain(result, "conflict_without_two_official_sources")
+                return
 
         if any(c.document_type is None for c in result.citations):
             # Authority labels drive source preference; a missing type
             # usually means metadata was not synced after an upgrade.
             result.warnings.append("unlabelled_source")
-
-
-def _numbers(result: Answer) -> set[int]:
-    return {c.number for c in result.citations}
 
 
 def _abstain(result: Answer, warning: str | None = None) -> None:

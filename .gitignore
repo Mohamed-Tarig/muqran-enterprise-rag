@@ -28,3 +28,5 @@ Thumbs.db
 
 # Local artifact storage
 data/artifacts/
+# Local signing keys (dev identity provider)
+secrets/

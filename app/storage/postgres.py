@@ -15,6 +15,9 @@ database_url = URL.create(
 engine = create_engine(
     database_url,
     pool_pre_ping=True,
+    # Statement errors must not carry bound values (questions, groups) into
+    # logs.
+    hide_parameters=True,
     pool_size=5,
     max_overflow=2,
     pool_timeout=5,

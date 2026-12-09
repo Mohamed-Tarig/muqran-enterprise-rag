@@ -36,3 +36,33 @@ def ungrounded_numbers(
     for text in evidence_texts:
         allowed |= numbers(text)
     return numbers(answer) - allowed
+
+
+# Any scheme with an authority ("https://", "ftp://", ...) or a "www." host;
+# and bare domains followed by a path. Host characters are not limited to
+# ASCII: an internationalized host is still a destination a client renders.
+LINK = re.compile(
+    r"(?:\b[a-z][a-z0-9+.-]*://|\bwww\.)([\w.-]+)|"
+    r"(?<![\w.@-])((?:[\w-]+\.)+[^\W\d_]{2,})/\S*",
+    re.IGNORECASE,
+)
+# Schemes that run code or embed content without any host to check.
+SCRIPT_SCHEME = re.compile(r"\b(javascript|vbscript|data):", re.IGNORECASE)
+
+
+def link_hosts(text: str) -> set[str]:
+    hosts = {(a or b).lower().rstrip(".,;") for a, b in LINK.findall(text)}
+    hosts |= {f"{m.lower()}:" for m in SCRIPT_SCHEME.findall(text)}
+    return {h for h in hosts if h}
+
+
+def untrusted_links(answer: str, trusted_domains: tuple[str, ...]) -> set[str]:
+    """Hosts in the answer outside the company's domains. A link in a policy
+    answer is an instruction to the employee; a poisoned document must not be
+    able to plant one (phishing, exfiltration through image URLs)."""
+    trusted = tuple(d.lower() for d in trusted_domains)
+    return {
+        host
+        for host in link_hosts(answer)
+        if not any(host == d or host.endswith("." + d) for d in trusted)
+    }
