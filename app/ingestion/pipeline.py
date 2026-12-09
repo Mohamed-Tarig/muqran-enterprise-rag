@@ -7,8 +7,8 @@ Two separate state machines are tracked (see docs/adr/007-ingestion-job-lifecycl
 * ``DocumentVersion.processing_status`` describes the *data*: the furthest
   pipeline stage the version has durably reached.
 
-Every job pins the ``target_stage`` it must reach, so a job created today
-(target ``parsed``) keeps the same meaning after indexing is added later.
+Every job pins the ``target_stage`` it must reach, so a job created before
+indexing existed (target ``parsed``) keeps its meaning after it was added.
 """
 
 # Ordered pipeline stages. A version's processing_status is one of these
@@ -19,11 +19,11 @@ STAGE_INDEXED = "indexed"
 
 STAGE_ORDER: tuple[str, ...] = (STAGE_PENDING, STAGE_PARSED, STAGE_INDEXED)
 
-# Stages a job may target. "indexed" is reserved until chunking/indexing land.
-SUPPORTED_TARGET_STAGES: tuple[str, ...] = (STAGE_PARSED,)
+# Stages a job may target.
+SUPPORTED_TARGET_STAGES: tuple[str, ...] = (STAGE_PARSED, STAGE_INDEXED)
 
-# The stage new jobs target. Raised to "indexed" when the index stage ships.
-CURRENT_TARGET_STAGE = STAGE_PARSED
+# The stage new jobs target: the full pipeline up to the vector index.
+CURRENT_TARGET_STAGE = STAGE_INDEXED
 
 VERSION_FAILED = "failed"
 

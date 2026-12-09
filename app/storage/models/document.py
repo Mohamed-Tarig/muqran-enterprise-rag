@@ -12,6 +12,7 @@ from sqlalchemy import (
     Uuid,
     func,
 )
+from sqlalchemy.dialects.postgresql import ARRAY
 from sqlalchemy.orm import Mapped, mapped_column
 
 from app.storage.models.base import Base
@@ -49,6 +50,14 @@ class Document(Base):
 
     department: Mapped[str] = mapped_column(String(100), nullable=False)
 
+    # Groups allowed to read this document (any match grants access).
+    access_groups: Mapped[list[str]] = mapped_column(
+        ARRAY(String(100)),
+        nullable=False,
+        default=list,
+        server_default="{}",
+    )
+    # Version served to users: newest indexed version already in effect.
     active_version_id: Mapped[uuid.UUID | None] = mapped_column(Uuid, nullable=True)
 
     is_deleted: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)

@@ -244,3 +244,47 @@ def test_repeated_registration_deduplicates_artifacts(db_session, artifact_store
     files = [p for p in artifact_store.root_path.rglob("*") if p.is_file()]
 
     assert len(files) == 1
+
+
+def test_new_document_stores_access_group(db_session, artifact_store):
+    source = create_source(db_session)
+    metadata = create_metadata().model_copy(update={"access_group": "hr_managers"})
+
+    register_document(db_session, source, metadata, b"x", artifact_store=artifact_store)
+
+    assert db_session.scalar(select(Document)).access_groups == ["hr_managers"]
+
+
+def test_access_group_change_is_persisted_without_new_version(
+    db_session, artifact_store
+):
+    source = create_source(db_session)
+    metadata = create_metadata()
+    register_document(db_session, source, metadata, b"x", artifact_store=artifact_store)
+
+    revoked = metadata.model_copy(update={"access_group": "executives"})
+    result = register_document(
+        db_session, source, revoked, b"x", artifact_store=artifact_store
+    )
+
+    assert result == "unchanged"
+    assert db_session.scalar(select(Document)).access_groups == ["executives"]
+
+
+def test_effective_date_correction_updates_latest_version(db_session, artifact_store):
+    source = create_source(db_session)
+    metadata = create_metadata().model_copy(
+        update={"effective_from": datetime(2027, 1, 1, tzinfo=UTC)}
+    )
+    register_document(db_session, source, metadata, b"x", artifact_store=artifact_store)
+
+    corrected = metadata.model_copy(
+        update={"effective_from": datetime(2027, 2, 1, tzinfo=UTC)}
+    )
+    register_document(
+        db_session, source, corrected, b"x", artifact_store=artifact_store
+    )
+
+    version = db_session.scalar(select(DocumentVersion))
+    assert version.effective_from == datetime(2027, 2, 1, tzinfo=UTC)
+    assert count_records(db_session, DocumentVersion) == 1

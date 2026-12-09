@@ -87,6 +87,8 @@ class DocumentVersion(Base):
 
     chunk_count: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
 
+    # Index generation (chunker + embedding model) the chunk_count refers to.
+    index_generation: Mapped[str | None] = mapped_column(String(200), nullable=True)
     indexed_at: Mapped[datetime | None] = mapped_column(
         DateTime(timezone=True), nullable=True
     )

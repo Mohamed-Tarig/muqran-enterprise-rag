@@ -1,9 +1,15 @@
 import logging
+from collections.abc import Callable
 from dataclasses import dataclass
+from datetime import UTC, datetime
 from uuid import UUID
 
 from sqlalchemy.orm import Session
 
+from app.embeddings import EmbeddingError
+from app.indexing.activation import refresh_active_version, sync_document_from_truth
+from app.indexing.chunk_store import replace_chunks
+from app.indexing.indexer import IndexedChunk, Indexer, VersionMetadata
 from app.ingestion.hashing import compute_content_hash
 from app.ingestion.jobs import (
     claim_next_job,
@@ -20,8 +26,8 @@ from app.ingestion.parsed_artifacts import (
 from app.ingestion.parsers.models import ParsedDocument
 from app.ingestion.parsers.registry import UnsupportedDocumentTypeError
 from app.ingestion.pipeline import (
+    STAGE_INDEXED,
     STAGE_PARSED,
-    SUPPORTED_TARGET_STAGES,
     PermanentProcessingError,
     has_reached,
 )
@@ -30,7 +36,7 @@ from app.ingestion.processing import (
     create_parser_registry,
 )
 from app.storage.artifacts.base import ArtifactStore
-from app.storage.models import DocumentVersion
+from app.storage.models import Document, DocumentVersion
 
 logger = logging.getLogger(__name__)
 
@@ -48,6 +54,9 @@ class _VersionSnapshot:
     parser_name: str | None
     parser_version: str | None
     normalization_version: str | None
+    processing_status: str
+    index_generation: str | None
+    metadata: VersionMetadata
 
 
 class IngestionWorker:
@@ -67,6 +76,8 @@ class IngestionWorker:
         artifact_store: ArtifactStore,
         timeout_seconds: int = 300,
         processor: DocumentProcessor | None = None,
+        indexer: Indexer | None = None,
+        clock: Callable[[], datetime] | None = None,
     ):
         if timeout_seconds <= 0:
             raise ValueError("Timeout must be positive")
@@ -80,6 +91,15 @@ class IngestionWorker:
             if processor is not None
             else DocumentProcessor(create_parser_registry())
         )
+        self.indexer = indexer
+        self.clock = clock or (lambda: datetime.now(UTC))
+        self._index_ready = False
+
+    @property
+    def supported_stages(self) -> tuple[str, ...]:
+        if self.indexer is None:
+            return (STAGE_PARSED,)
+        return (STAGE_PARSED, STAGE_INDEXED)
 
     def recover_stale_jobs(self) -> dict[str, int]:
         with Session(self.engine) as session, session.begin():
@@ -107,7 +127,7 @@ class IngestionWorker:
             target_stage = job.target_stage
 
         try:
-            if target_stage not in SUPPORTED_TARGET_STAGES:
+            if target_stage not in self.supported_stages:
                 raise PermanentProcessingError(
                     f"Target stage '{target_stage}' is not supported by this worker"
                 )
@@ -121,39 +141,81 @@ class IngestionWorker:
                 content = self._load_raw_content(snapshot)
                 parsed = self._parse(content, snapshot)
 
+            # Phase 3b: index stage (chunk, embed, upsert to the vector index).
+            # Runs outside any transaction; points are idempotent (fixed IDs).
+            indexed: list[IndexedChunk] | None = None
+            if target_stage == STAGE_INDEXED and not self._index_is_current(
+                snapshot, reparsed=parsed is not None
+            ):
+                indexed = self._index(snapshot, parsed)
+
             # Phase 4: fenced finalization
+            ownership_lost = False
             with Session(self.engine) as session, session.begin():
                 job = get_owned_running_job(session, job_id, attempt_count)
 
                 if job is None:
-                    logger.warning("Job %s ownership lost", job_id)
-                    return "ownership_lost"
+                    ownership_lost = True
+                else:
+                    version = session.get(DocumentVersion, version_id)
 
-                version = session.get(DocumentVersion, version_id)
+                    if version is None:
+                        raise ValueError("Document version not found")
 
-                if version is None:
-                    raise ValueError("Document version not found")
+                    if parsed is not None:
+                        persist_parsed_document(
+                            session=session,
+                            version=version,
+                            document=parsed,
+                            artifact_store=self.artifact_store,
+                        )
 
-                if parsed is not None:
-                    persist_parsed_document(
-                        session=session,
-                        version=version,
-                        document=parsed,
-                        artifact_store=self.artifact_store,
-                    )
+                    if indexed is not None:
+                        generation = self.indexer.generation
+                        replace_chunks(
+                            session,
+                            version.id,
+                            generation.chunker_name,
+                            generation.chunker_version,
+                            generation.chunker_params,
+                            indexed,
+                        )
+                        version.processing_status = STAGE_INDEXED
+                        version.chunk_count = len(indexed)
+                        version.index_generation = generation.name
+                        version.indexed_at = self.clock()
 
-                # Advance, never regress: a version already further along
-                # (e.g. "indexed" in the future) keeps its status.
-                if not has_reached(version.processing_status, STAGE_PARSED):
-                    version.processing_status = STAGE_PARSED
+                    # Advance, never regress: a version already further along
+                    # keeps its status.
+                    if not has_reached(version.processing_status, STAGE_PARSED):
+                        version.processing_status = STAGE_PARSED
 
-                complete_job(session, job)
+                    if indexed is not None:
+                        document = session.get(Document, version.document_id)
+                        refresh_active_version(session, document, self.clock())
+
+                    complete_job(session, job)
+
+            if ownership_lost:
+                logger.warning("Job %s ownership lost", job_id)
+                # This attempt may have rewritten points with flags from an
+                # outdated snapshot; re-project the committed state.
+                if indexed is not None:
+                    self._sync_activation(snapshot.metadata.document_id)
+                return "ownership_lost"
+
+            # Phase 5: make Qdrant reflect the committed activation. A failure
+            # here leaves Qdrant stale (never over-permissive for new points);
+            # reconcile_index repairs it.
+            if indexed is not None:
+                self._sync_activation(snapshot.metadata.document_id)
 
             logger.info(
-                "Job %s completed (target=%s, parse=%s)",
+                "Job %s completed (target=%s, parse=%s, index=%s)",
                 job_id,
                 target_stage,
                 "ran" if parsed is not None else "checkpoint reused",
+                f"{len(indexed)} chunks" if indexed is not None else "skipped",
             )
 
             return "completed"
@@ -187,6 +249,8 @@ class IngestionWorker:
             if version is None:
                 raise PermanentProcessingError("Document version not found")
 
+            document = session.get(Document, version.document_id)
+
             return _VersionSnapshot(
                 id=version.id,
                 artifact_uri=version.artifact_uri,
@@ -197,6 +261,20 @@ class IngestionWorker:
                 parser_name=version.parser_name,
                 parser_version=version.parser_version,
                 normalization_version=version.normalization_version,
+                processing_status=version.processing_status,
+                index_generation=version.index_generation,
+                metadata=VersionMetadata(
+                    document_id=document.id,
+                    version_id=version.id,
+                    version_number=version.version_number,
+                    external_id=document.external_id,
+                    title=document.title,
+                    department=document.department,
+                    language=version.language,
+                    access_groups=list(document.access_groups),
+                    effective_from=version.effective_from,
+                    is_active=document.active_version_id == version.id,
+                ),
             )
 
     def _load_raw_content(self, snapshot: _VersionSnapshot) -> bytes:
@@ -236,6 +314,47 @@ class IngestionWorker:
             raise PermanentProcessingError(
                 f"Parsing failed: {type(exc).__name__}: {exc}"
             ) from exc
+
+    def _index_is_current(self, snapshot: _VersionSnapshot, reparsed: bool) -> bool:
+        """True if the version is already indexed by this generation from the
+        current parse output."""
+        return (
+            not reparsed
+            and snapshot.processing_status == STAGE_INDEXED
+            and snapshot.index_generation == self.indexer.generation.name
+        )
+
+    def _index(
+        self, snapshot: _VersionSnapshot, parsed: ParsedDocument | None
+    ) -> list[IndexedChunk]:
+        if parsed is None:
+            parsed = load_parsed_document(
+                snapshot.parsed_artifact_uri, self.artifact_store
+            )
+
+        if not self._index_ready:
+            self.indexer.ensure_ready()
+            self._index_ready = True
+
+        try:
+            return self.indexer.index_version(snapshot.metadata, parsed)
+        except EmbeddingError:
+            raise  # embedding server down or slow: retry
+        except ValueError as exc:
+            # Deterministic: the same parse output yields no usable chunks.
+            raise PermanentProcessingError(f"Indexing failed: {exc}") from exc
+
+    def _sync_activation(self, document_id: UUID) -> None:
+        try:
+            sync_document_from_truth(
+                self.engine, self.indexer.vector_index, document_id
+            )
+        except Exception:
+            logger.exception(
+                "Activation sync to vector index failed for document %s; "
+                "run reconcile_index to repair",
+                document_id,
+            )
 
     def _parse_checkpoint_is_valid(self, snapshot: _VersionSnapshot) -> bool:
         """True if a stored parse result can be reused instead of re-parsing.
