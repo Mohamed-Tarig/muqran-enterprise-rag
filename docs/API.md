@@ -11,7 +11,7 @@ Milestone 05 puts the answer service behind an authenticated HTTP API. Design de
 | `GET` | `/v1/me` | Bearer | Who the API thinks you are: directory identity and groups |
 | `GET` | `/health` | none | Liveness |
 | `GET` | `/ready` | none | Readiness (PostgreSQL, Qdrant) |
-| `GET` | `/metrics` | none, internal network | Prometheus metrics |
+| `GET` | `/metrics` | none in the app: must be blocked at the gateway and scraped on the internal network | Prometheus metrics |
 
 ### `POST /v1/ask`
 
@@ -36,10 +36,16 @@ Milestone 05 puts the answer service behind an authenticated HTTP API. Design de
 | Code | When |
 |---|---|
 | 401 | No token, a malformed token, or one that is expired, for another audience, from another issuer, or wrongly signed |
-| 403 | Valid token, but the user is unknown to the directory or disabled |
+| 403 | Valid token without the `Knowledge.Ask` scope; the user is unknown to the directory or disabled (also when disabled while the answer was being generated) |
+| 413 | Request body over 16 KiB, checked before the body is parsed or the caller authenticated |
 | 422 | Empty question, more than 1,000 characters, or any field other than `question` |
-| 429 | More than 10 questions per minute for this user (`Retry-After` header) |
-| 503 | No generation slot free within 20 s, or the audit record could not be written (`Retry-After`) |
+| 429 | More than 10 questions per minute for this user (`Retry-After`, rounded up) |
+| 503 | Generation line full (2 running + 8 waiting), no slot within 20 s, the model backend failed, or the audit record could not be written. Always with `Retry-After` |
+| 500 | Unexpected error: a generic body, with `X-Request-ID` for support |
+
+A model outage is a 503, never an `insufficient_evidence` answer: "the documents do not say" and "the model is down" must not look the same to a client or in the metrics.
+
+If the user's groups change while their answer is generated, the directory is read again before release and every passage the model saw is rechecked against the new groups. If any is no longer readable, the fixed "not found" text is returned.
 
 ## Running locally
 
@@ -75,10 +81,14 @@ Same question, two users (measured):
 
 The employee's answer does not reveal that a restricted document exists.
 
+## Client rendering
+
+Render `answer`, citation titles and sections as **plain text**: no Markdown links or images, no HTML. The API withholds answers that contain links outside `muqran.example` (including internationalized hosts and `javascript:`/`data:` URLs), but titles come from source documents, and a client that renders them as Markdown would reopen the phishing and image-exfiltration paths.
+
 ## Observability
 
-- **Request ID**: generated server-side for every request, returned in `X-Request-ID` and in the body, and used as the audit key.
-- **Logs**: JSON lines with the request ID, user ID, status, cited document IDs, warning types, retrieval, generation and total milliseconds, and token counts. They contain no question or answer text.
+- **Request ID**: generated server-side for every request, returned in `X-Request-ID` (also on 500s) and in the body, and used as the audit key.
+- **Logs**: JSON lines with the request ID, user ID, status, cited document IDs, warning types, retrieval, generation and total milliseconds, and token counts. They contain no question or answer text. Errors are logged by exception type only, and the database engine hides bound parameters, so a failed audit insert cannot leak a question into logs.
 - **Metrics**: `muqran_http_requests_total{route,status}`, `muqran_answers_total{status}`, `muqran_answer_warnings_total{warning}`, `muqran_rejections_total{reason}` and `muqran_stage_seconds{stage}` (retrieval, generation, total).
 - **Audit**: `query_audit` holds one row per answer: user, groups at the time, question, status, cited and retrieved documents, warnings, model, index generation and timings. It is the only place where question text is stored.
 

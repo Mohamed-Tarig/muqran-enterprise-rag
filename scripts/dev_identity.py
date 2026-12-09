@@ -124,6 +124,7 @@ def issue_token(email: str, minutes: int) -> str:
         "nbf": now,
         "exp": now + minutes * 60,
         "jti": uuid.uuid4().hex,
+        "scp": settings.auth_required_scope,
     }
     private_key = Path(settings.auth_private_key_path).read_text(encoding="utf-8")
     return jwt.encode(claims, private_key, algorithm="RS256")

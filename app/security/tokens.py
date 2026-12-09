@@ -17,6 +17,10 @@ class AuthenticationError(Exception):
     """Missing, malformed, expired or untrusted credentials."""
 
 
+class InsufficientScopeError(Exception):
+    """A valid token that was not issued for this operation (HTTP 403)."""
+
+
 @dataclass(frozen=True)
 class TokenClaims:
     subject: str
@@ -30,8 +34,10 @@ class TokenVerifier:
         issuer: str,
         audience: str,
         leeway_seconds: int = 60,
+        required_scope: str | None = None,
     ):
         self.public_key = public_key
+        self.required_scope = required_scope
         self.issuer = issuer
         self.audience = audience
         self.leeway = leeway_seconds
@@ -58,4 +64,10 @@ class TokenVerifier:
         subject = claims.get("sub")
         if not isinstance(subject, str) or not subject:
             raise AuthenticationError("InvalidSubject")
+        if self.required_scope:
+            # A correctly signed token for the same audience may have been
+            # issued for another operation; ID tokens carry no scope at all.
+            scopes = claims.get("scp")
+            if not isinstance(scopes, str) or self.required_scope not in scopes.split():
+                raise InsufficientScopeError(self.required_scope)
         return TokenClaims(subject=subject, token_id=claims.get("jti"))

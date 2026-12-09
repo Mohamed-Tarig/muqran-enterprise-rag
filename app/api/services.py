@@ -40,6 +40,7 @@ def build_services() -> ApiServices:
             issuer=settings.auth_issuer,
             audience=settings.auth_audience,
             leeway_seconds=settings.auth_clock_skew_seconds,
+            required_scope=settings.auth_required_scope,
         ),
         directory=DirectoryResolver(engine),
         answers=AnswerService(retriever, llm),
@@ -47,6 +48,7 @@ def build_services() -> ApiServices:
         gate=GenerationGate(
             settings.max_concurrent_generations,
             settings.generation_queue_timeout_seconds,
+            settings.generation_max_waiting,
         ),
         index_generation=indexer.generation.name,
     )

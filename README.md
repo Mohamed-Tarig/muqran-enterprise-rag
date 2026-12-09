@@ -45,7 +45,7 @@ Build a secure, reliable, measurable, and deployable enterprise knowledge assist
 
 Under active development.
 
-Current phase: Milestone 04 complete. Grounded answer generation on a local qwen3:8b with schema-constrained JSON, authority-labelled passages, validated citations, number grounding and safe abstention. End to end: 83% judged correct (95% correct or partially correct), 100% abstention on unanswerable and restricted questions, zero leaks, about 1.9 s p50. Next: API, authentication and security hardening, then hybrid search and reranking.
+Current phase: Milestone 05 complete. Authenticated API (RS256 bearer tokens with a required scope, groups resolved from the directory on every request and again before release), per-user rate limits, a bounded generation queue, audit-before-release, JSON logs without question text and Prometheus metrics. Answers: 81% judged correct, 100% abstention on unanswerable and restricted questions, zero leaks, about 1.5 s p50. Prompt injection: 0/16 attacks reached the employee, at the cost of withholding answers in 4 cases. See [API.md](docs/API.md) and [SECURITY.md](docs/SECURITY.md). Next: hybrid search and reranking.
 
 ## Disclaimer
 

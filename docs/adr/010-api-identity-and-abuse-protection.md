@@ -13,8 +13,15 @@ The API also fronts a single 12 GB GPU. A burst of questions, accidental or not,
 ### Identity: bearer tokens from the identity provider
 
 - The API accepts only `Authorization: Bearer <JWT>`, signed RS256 by the identity provider. It validates the signature, `iss`, `aud`, `exp`, `iat` and `sub`. Symmetric algorithms and `none` are rejected.
-- The only claim used is `sub`, the provider's stable user ID (the Entra object ID). Group, role or department claims in the token are ignored.
-- Locally, `scripts/dev_identity.py` plays the provider: it holds the private key and issues tokens. In production that script and key do not exist. The API is configured with the provider's issuer, audience and public key (Entra ID JWKS).
+- The token must carry the delegated scope `Knowledge.Ask` in `scp`. A correctly signed token for the same audience issued for another operation, or an ID token, gets 403 (`insufficient_scope`).
+- The only identity claim used is the subject. Group, role or department claims in the token are ignored.
+- Locally, `scripts/dev_identity.py` plays the provider: it holds the private key and issues tokens. In production that script and key do not exist.
+
+**Mapping to Entra ID (not implemented; what changes):**
+- Entra's `sub` is pairwise (different for each application), while Graph and directory sync use the object ID. The user key becomes the verified pair (`tid`, `oid`), with `tid` checked against the company tenant.
+- The single PEM file becomes a JWKS resolver on the tenant's discovery document, cached, with a bounded refresh when a token carries an unknown `kid`. Otherwise a routine signing-key rollover turns every request into a 401 until someone replaces the file and restarts.
+- The client (SPA or Teams) and the API are separate app registrations, so client ID tokens never carry the API audience.
+- Application (client-credential) tokens carry `roles`, not `scp`. They are refused until a separate policy for service callers exists.
 
 ### Authorization: groups from the user directory on every request
 
@@ -24,12 +31,13 @@ The API also fronts a single 12 GB GPU. A burst of questions, accidental or not,
 
 ### What leaves the API
 
-The response contains the answer, its status and citations (document ID, title, version, type, section). It contains no passages, scores or warnings. A citation names a document the user can already read: retrieval filters by ACL, and the service re-authorizes cited passages after generation.
+The response contains the answer, its status and citations (document ID, title, version, type, section). It contains no passages, scores or warnings. A citation names a document the user can already read: retrieval filters by ACL. After generation, the API reads the directory again and, if the groups changed, rechecks every passage the model saw (cited or not). A user disabled during generation gets 403. The answer is audited in both cases.
 
 ### Abuse and capacity
 
 - **Per-user rate limit**: a token bucket of 10 questions per minute, returning 429 with `Retry-After`.
-- **Generation gate**: at most 2 concurrent answers. A request that cannot get a slot within 20 s gets 503 with `Retry-After`, instead of joining a queue that only makes every request time out.
+- **Generation gate**: at most 2 concurrent answers and 8 waiting. A ninth waiter is rejected at once. A request that cannot get a slot within 20 s gets 503 with `Retry-After`, instead of joining a queue that only makes every request time out. Waiting and generation run on the gate's own thread pool, and the endpoint is async, so a burst cannot occupy the server's shared workers that authentication, feedback and health checks use.
+- **Body size**: 16 KiB at most, counted as bytes arrive, before the body is parsed or the caller authenticated (413).
 - **Question length**: 1,000 characters at most, validated before any retrieval.
 
 ### Audit before release
@@ -54,5 +62,6 @@ Logs are JSON lines with a server-generated request ID, user ID, status, cited d
 
 - Each request costs one directory lookup (two indexed queries). That is acceptable at 10 concurrent requests. A cache would trade freshness of revocation for latency.
 - The rate limiter and gate are per process. Running more API replicas multiplies both limits until they move to shared infrastructure.
-- Token revocation before expiry (for example a stolen token) depends on the directory check: disabling the user blocks the token on the next request.
+- A copied bearer token is usable by anyone until it expires, as long as the account is active (replay). The only revocation is per account: disabling the user blocks every token on the next request. `jti` is not tracked. Preventing replay needs sender-constrained tokens (proof of possession), which is out of scope.
+- A model outage returns 503 and is counted as `model_unavailable`, not as an abstention.
 - Prompt injection is measured separately (see [SECURITY.md](../SECURITY.md)). Identity checks do not stop a poisoned document.

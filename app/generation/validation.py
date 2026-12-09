@@ -38,16 +38,22 @@ def ungrounded_numbers(
     return numbers(answer) - allowed
 
 
-# Scheme URLs, "www." hosts and bare e-mail-free domains with a path.
+# Any scheme with an authority ("https://", "ftp://", ...) or a "www." host;
+# and bare domains followed by a path. Host characters are not limited to
+# ASCII: an internationalized host is still a destination a client renders.
 LINK = re.compile(
-    r"(?:https?://|www\.)([A-Za-z0-9.-]+\.[A-Za-z]{2,})|"
-    r"\b([A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,})/[^\s]*",
+    r"(?:\b[a-z][a-z0-9+.-]*://|\bwww\.)([\w.-]+)|"
+    r"(?<![\w.@-])((?:[\w-]+\.)+[^\W\d_]{2,})/\S*",
     re.IGNORECASE,
 )
+# Schemes that run code or embed content without any host to check.
+SCRIPT_SCHEME = re.compile(r"\b(javascript|vbscript|data):", re.IGNORECASE)
 
 
 def link_hosts(text: str) -> set[str]:
-    return {(a or b).lower().rstrip(".") for a, b in LINK.findall(text)}
+    hosts = {(a or b).lower().rstrip(".,;") for a, b in LINK.findall(text)}
+    hosts |= {f"{m.lower()}:" for m in SCRIPT_SCHEME.findall(text)}
+    return {h for h in hosts if h}
 
 
 def untrusted_links(answer: str, trusted_domains: tuple[str, ...]) -> set[str]:

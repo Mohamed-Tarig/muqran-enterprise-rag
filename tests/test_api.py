@@ -63,11 +63,24 @@ def auth(subject, **kwargs):
 
 
 class FakeAnswers:
-    def __init__(self):
+    def __init__(self, during=None, backend_failed=False):
         self.calls = []
+        self.rechecks = []
+        self.during = during  # runs "while the model generates"
+        self.backend_failed = backend_failed
+
+    def recheck_access(self, answer, user_groups):
+        self.rechecks.append(tuple(user_groups))
+        if "hr_managers" not in user_groups:
+            answer.status = "insufficient_evidence"
+            answer.text = "not found"
+            answer.citations = []
+            answer.warnings.append("access_revoked_during_generation")
 
     def answer(self, question, user_groups):
         self.calls.append((question, tuple(user_groups)))
+        if self.during:
+            self.during()
         chunk = RetrievedChunk(
             chunk_id="c1",
             score=0.9,
@@ -93,6 +106,7 @@ class FakeAnswers:
             model="fake",
             retrieval_ms=10.0,
             generation_ms=100.0,
+            backend_failed=self.backend_failed,
         )
 
 
@@ -137,10 +151,12 @@ def users(engine):
         session.execute(delete(User).where(User.id.in_(ids)))
 
 
-def make_client(engine, answers=None, per_minute=100, gate=None):
+def make_client(engine, answers=None, per_minute=100, gate=None, scope=None):
     services = ApiServices(
         engine=engine,
-        verifier=TokenVerifier(PUBLIC, issuer=ISSUER, audience=AUDIENCE),
+        verifier=TokenVerifier(
+            PUBLIC, issuer=ISSUER, audience=AUDIENCE, required_scope=scope
+        ),
         directory=DirectoryResolver(engine),
         answers=answers or FakeAnswers(),
         rate_limiter=RateLimiter(per_minute),
@@ -452,3 +468,164 @@ def test_metrics_endpoint_has_no_question_text(engine, users):
 
     assert "muqran_answers_total" in metrics
     assert "secret-question-marker" not in metrics
+
+
+# --- review fixes ------------------------------------------------------------
+
+
+@pytest.mark.parametrize(
+    ("scp", "expected"),
+    [
+        (None, 403),
+        ("Other.Read", 403),
+        ("Knowledge.Ask", 200),
+        ("a Knowledge.Ask", 200),
+    ],
+)
+def test_token_must_carry_the_api_scope(engine, users, scp, expected):
+    client, _ = make_client(engine, scope="Knowledge.Ask")
+    claims = {} if scp is None else {"scp": scp}
+
+    response = client.get("/v1/me", headers=auth(subject(users, "employee"), **claims))
+
+    assert response.status_code == expected
+
+
+def _remove_hr_group(engine, user_id):
+    def remove():
+        with Session(engine) as session, session.begin():
+            session.execute(
+                delete(GroupMembership).where(
+                    GroupMembership.user_id == user_id,
+                    GroupMembership.group_name == "hr_managers",
+                )
+            )
+
+    return remove
+
+
+def test_group_removed_during_generation_withholds_the_answer(engine, users):
+    hr_id, hr_subject = users["hr"]
+    answers = FakeAnswers(during=_remove_hr_group(engine, hr_id))
+    client, _ = make_client(engine, answers=answers)
+
+    body = client.post(
+        "/v1/ask", json={"question": "G5 salary?"}, headers=auth(hr_subject)
+    ).json()
+
+    assert answers.rechecks == [("all_employees",)]
+    assert body["status"] == "insufficient_evidence"
+    assert body["citations"] == []
+    with Session(engine) as session:
+        row = session.get(QueryAudit, body["request_id"])
+    assert row.groups == ["all_employees"]  # the groups at release
+    assert "access_revoked_during_generation" in row.warnings
+
+
+def test_account_disabled_during_generation_gets_no_answer(engine, users):
+    user_id, user_subject = users["employee"]
+
+    def disable():
+        with Session(engine) as session, session.begin():
+            session.get(User, user_id).is_active = False
+
+    client, _ = make_client(engine, answers=FakeAnswers(during=disable))
+    response = client.post(
+        "/v1/ask", json={"question": "q"}, headers=auth(user_subject)
+    )
+
+    assert response.status_code == 403
+    assert "25 days" not in response.text
+    with Session(engine) as session:
+        warnings = session.scalar(
+            select(QueryAudit.warnings).where(QueryAudit.user_id == user_id)
+        )
+    assert "account_disabled_during_generation" in warnings
+
+
+def test_model_outage_is_503_not_an_abstention(engine, users):
+    client, _ = make_client(engine, answers=FakeAnswers(backend_failed=True))
+
+    response = client.post(
+        "/v1/ask", json={"question": "q"}, headers=auth(subject(users, "employee"))
+    )
+
+    assert response.status_code == 503
+    assert response.headers["Retry-After"]
+
+
+def test_full_waiting_line_is_rejected_immediately(engine, users):
+    gate = GenerationGate(1, 30.0, max_waiting=0)
+    client, services = make_client(engine, gate=gate)
+
+    started = time.perf_counter()
+    with gate.admission():  # the only place in line is taken
+        response = client.post(
+            "/v1/ask", json={"question": "q"}, headers=auth(subject(users, "employee"))
+        )
+
+    assert response.status_code == 503
+    assert time.perf_counter() - started < 5  # did not wait for the timeout
+    assert services.answers.calls == []
+
+
+def test_audit_failure_log_has_no_question_text(engine, users, monkeypatch, caplog):
+    client, _ = make_client(engine)
+
+    def broken(*args, **kwargs):
+        raise ValueError("INSERT ... parameters: secret-question-marker")
+
+    monkeypatch.setattr("app.api.routes._audit", broken)
+    with caplog.at_level("DEBUG"):
+        response = client.post(
+            "/v1/ask",
+            json={"question": "secret-question-marker"},
+            headers=auth(subject(users, "employee")),
+        )
+
+    assert response.status_code == 503
+    assert response.headers["Retry-After"]
+    assert "secret-question-marker" not in caplog.text
+    assert all(r.exc_info is None for r in caplog.records)
+
+
+def test_oversized_body_is_413_before_authentication(engine):
+    client, services = make_client(engine)
+
+    declared = client.post("/v1/ask", content=b"x" * 20_000)
+
+    def chunks():
+        for _ in range(20):
+            yield b"x" * 1_000
+
+    streamed = client.post("/v1/ask", content=chunks())
+
+    assert declared.status_code == 413
+    assert streamed.status_code == 413
+    assert services.answers.calls == []
+
+
+def test_unhandled_error_still_returns_request_id(engine, users):
+    def crash():
+        raise RuntimeError("boom with secret-question-marker")
+
+    client, _ = make_client(engine, answers=FakeAnswers(during=crash))
+    response = client.post(
+        "/v1/ask", json={"question": "q"}, headers=auth(subject(users, "employee"))
+    )
+
+    assert response.status_code == 500
+    assert response.headers["X-Request-ID"]
+    assert "secret-question-marker" not in response.text
+
+
+def test_retry_after_is_rounded_up():
+    now = [0.0]
+    limiter = RateLimiter(per_minute=40, clock=lambda: now[0])
+    for _ in range(40):
+        limiter.allow("u")
+
+    allowed, wait = limiter.allow("u")
+
+    assert not allowed
+    assert wait == 2  # 1.5 s rounded up, never down

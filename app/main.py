@@ -7,6 +7,7 @@ from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse, Response
 from prometheus_client import CONTENT_TYPE_LATEST, generate_latest
 
+from app.api.body_limit import BodySizeLimit
 from app.api.routes import router
 from app.api.services import ApiServices
 from app.core.config import settings
@@ -48,7 +49,14 @@ def create_app(services: ApiServices | None = None) -> FastAPI:
         started = time.perf_counter()
         status = 500
         try:
-            response = await call_next(request)
+            try:
+                response = await call_next(request)
+            except Exception as exc:  # noqa: BLE001 - last resort, still traceable
+                # Type only: exception text can carry request data.
+                logger.error(
+                    "unhandled error", extra={"fields": {"error": type(exc).__name__}}
+                )
+                response = JSONResponse({"detail": "Internal error"}, status_code=500)
             status = response.status_code
             response.headers["X-Request-ID"] = request_id
             return response
@@ -66,6 +74,10 @@ def create_app(services: ApiServices | None = None) -> FastAPI:
                 },
             )
             request_id_var.reset(token)
+
+    # Added last, so it runs first: oversized bodies are refused before
+    # anything reads them.
+    app.add_middleware(BodySizeLimit, max_bytes=settings.max_request_bytes)
 
     @app.get("/health")
     def health_check():

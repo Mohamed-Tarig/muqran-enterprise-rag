@@ -1,10 +1,13 @@
+import asyncio
+import contextvars
 import logging
 import time
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, Header, HTTPException, Request, Response
-from sqlalchemy import select
-from sqlalchemy.exc import IntegrityError
+from fastapi.concurrency import run_in_threadpool
+from sqlalchemy import Text, literal, select
+from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.orm import Session
 
 from app.api.schemas import (
@@ -25,7 +28,7 @@ from app.observability import (
 )
 from app.security.identity import AuthorizationError, Principal
 from app.security.limits import CapacityError
-from app.security.tokens import AuthenticationError
+from app.security.tokens import AuthenticationError, InsufficientScopeError
 from app.storage.models import AnswerFeedback, QueryAudit
 
 logger = logging.getLogger("muqran.api")
@@ -57,6 +60,13 @@ def current_principal(
         raise HTTPException(
             401, "Invalid or expired token", {"WWW-Authenticate": "Bearer"}
         ) from exc
+    except InsufficientScopeError as exc:
+        REJECTIONS.labels("insufficient_scope").inc()
+        raise HTTPException(
+            403,
+            "Token not issued for this API",
+            {"WWW-Authenticate": 'Bearer error="insufficient_scope"'},
+        ) from exc
     try:
         return svc.directory.resolve(claims.subject)
     except AuthorizationError as exc:
@@ -74,7 +84,7 @@ def rate_limited_principal(principal: Authenticated, svc: Services) -> Principal
         raise HTTPException(
             429,
             "Too many questions, please wait",
-            {"Retry-After": str(max(1, round(retry_after)))},
+            {"Retry-After": str(retry_after)},
         )
     return principal
 
@@ -93,26 +103,66 @@ def me(principal: Authenticated) -> MeResponse:
 
 
 @router.post("/ask", response_model=AskResponse)
-def ask(body: AskRequest, principal: RateLimited, svc: Services) -> AskResponse:
+async def ask(body: AskRequest, principal: RateLimited, svc: Services) -> AskResponse:
+    """Async on purpose: waiting for a generation slot happens on the gate's
+    own threads, so a burst of questions never occupies the shared worker
+    pool that authentication, feedback and health checks run on."""
     request_id = request_id_var.get()
     started = time.perf_counter()
     try:
-        with svc.gate:
-            answer = svc.answers.answer(body.question, list(principal.groups))
+        with svc.gate.admission():
+            answer = await asyncio.get_running_loop().run_in_executor(
+                svc.gate.executor,
+                contextvars.copy_context().run,
+                _generate,
+                svc,
+                body.question,
+                list(principal.groups),
+            )
     except CapacityError as exc:
         REJECTIONS.labels("capacity").inc()
         raise HTTPException(
             503, "The assistant is busy, please retry", {"Retry-After": "5"}
         ) from exc
+
+    # Membership may have changed while the request waited or generated:
+    # re-read the directory and recheck every passage before release.
+    try:
+        current = await run_in_threadpool(svc.directory.resolve, principal.subject)
+    except AuthorizationError:
+        current = None
+    if current is None:
+        answer.warnings.append("account_disabled_during_generation")
+    elif set(current.groups) != set(principal.groups):
+        await run_in_threadpool(
+            svc.answers.recheck_access, answer, list(current.groups)
+        )
+        principal = current
     total_ms = (time.perf_counter() - started) * 1000
 
     # No audit record, no answer: an answer that cannot be traced later is
     # not released.
     try:
-        _audit(svc, request_id, principal, answer, total_ms)
-    except Exception as exc:
-        logger.exception("audit write failed")
-        raise HTTPException(503, "Temporarily unavailable") from exc
+        await run_in_threadpool(_audit, svc, request_id, principal, answer, total_ms)
+    except Exception as exc:  # noqa: BLE001 - any failure withholds the answer
+        # The exception text may contain bound values (question, groups):
+        # only its type is logged.
+        logger.error(
+            "audit write failed", extra={"fields": {"error": type(exc).__name__}}
+        )
+        raise HTTPException(
+            503, "Temporarily unavailable", {"Retry-After": "5"}
+        ) from None
+
+    if current is None:
+        REJECTIONS.labels("unknown_or_disabled_user").inc()
+        raise HTTPException(403, "Account not allowed")
+    if answer.backend_failed:
+        # An outage is not "the documents do not say": report it as one.
+        REJECTIONS.labels("model_unavailable").inc()
+        raise HTTPException(
+            503, "The assistant is temporarily unavailable", {"Retry-After": "5"}
+        )
 
     _record_metrics(answer, total_ms)
     logger.info(
@@ -150,30 +200,45 @@ def ask(body: AskRequest, principal: RateLimited, svc: Services) -> AskResponse:
     )
 
 
+def _generate(svc: ApiServices, question: str, groups: list[str]) -> Answer:
+    with svc.gate:
+        return svc.answers.answer(question, groups)
+
+
 @router.post("/feedback", status_code=204)
 def feedback(
     body: FeedbackRequest, principal: Authenticated, svc: Services
 ) -> Response:
+    # One statement: the insert happens only if the audit row exists and
+    # belongs to the caller, so there is no gap between check and insert.
+    inserted = insert(AnswerFeedback).from_select(
+        ["request_id", "user_id", "rating", "comment"],
+        select(
+            QueryAudit.request_id,
+            QueryAudit.user_id,
+            literal(body.rating),
+            literal(body.comment, Text),
+        ).where(
+            QueryAudit.request_id == body.request_id,
+            QueryAudit.user_id == principal.user_id,
+        ),
+    )
+    statement = inserted.on_conflict_do_nothing(
+        index_elements=["request_id", "user_id"]
+    ).returning(AnswerFeedback.id)
     with Session(svc.engine) as session, session.begin():
-        owner = session.scalar(
-            select(QueryAudit.user_id).where(QueryAudit.request_id == body.request_id)
-        )
-        # Someone else's request looks exactly like a missing one.
-        if owner != principal.user_id:
-            raise HTTPException(404, "Unknown request")
-        session.add(
-            AnswerFeedback(
-                request_id=body.request_id,
-                user_id=principal.user_id,
-                rating=body.rating,
-                comment=body.comment,
+        if session.scalar(statement) is not None:
+            return Response(status_code=204)
+        owned = session.scalar(
+            select(QueryAudit.request_id).where(
+                QueryAudit.request_id == body.request_id,
+                QueryAudit.user_id == principal.user_id,
             )
         )
-        try:
-            session.flush()
-        except IntegrityError as exc:
-            raise HTTPException(409, "Feedback already recorded") from exc
-    return Response(status_code=204)
+    # Someone else's request looks exactly like a missing one.
+    if owned is None:
+        raise HTTPException(404, "Unknown request")
+    raise HTTPException(409, "Feedback already recorded")
 
 
 def _audit(
