@@ -101,11 +101,16 @@ By category (judge, 8B): table 0.95, direct 0.88, version update 1.0 (4 q), cros
 | Run | 4B correct | 4B false abstention | 8B correct | 8B false abstention |
 |---|---|---|---|---|
 | Plain-text passages (before review) | 0.691 | 0.045 | 0.800 | 0.000 |
-| JSON passages + stricter validation (final) | 0.591 | 0.155 | **0.827** | 0.009 |
+| JSON passages + stricter validation (end of M04) | 0.591 | 0.155 | **0.827** | 0.009 |
+| + untrusted-link withholding, "do not repeat outdated figures or links" (M05) | – | – | 0.809 | 0.018 |
 
 The JSON envelope closes an injection path (a document can no longer forge a passage header), and the 8B model handled it well. The 4B model did not: it abstains far more often. A security fix can cost quality on a weaker model, and that has to be measured, not assumed. The JSON format alone also made 8B prefer an FAQ again (Q102) until official passages were ordered first.
 
+After the M05 security changes, 8B lost two questions and gained none (Q033 now abstains; Q102 dropped to partially correct). McNemar p = 0.5, so the change cannot be told apart from noise. Key-fact accuracy (0.889), abstention accuracy (1.0), leaks (0) and stale values (0) are unchanged. Conflict detection fell from 0.5 to 0, and that number needs explaining: the earlier "detected" Q105 had status `conflict` and two official citations, **but its text said both documents name the CFO and that there is no conflict**. The metric credited a status that the answer itself contradicted. With the current prompt, the model reads the procurement table as the CFO's and answers plainly. Honest conclusion: the 8B model does not reliably detect this conflict. Detecting it needs a deterministic check that compares approval ranges across documents, not more prompt wording (see Limitations).
+
 ### Known metric artefacts
+
+- **Conflict status vs. text**: the conflict metric checks status and citations, not whether the text describes a conflict. M04's 0.5 includes one answer that denied the conflict.
 
 - **Q102** is counted as stale: the answer gives the policy's 10 days and says the handbook's 5 days is outdated. The metric sees "5" but cannot tell endorsement from correction (the judge marks it correct).
 - **Q101** (history) says maternity leave was 10 weeks before October 2026. The value is right, but it came from the outdated FAQ, not from version 1.0 of the policy: right number, wrong source.
@@ -139,6 +144,7 @@ For every failed answer the retrieved context was inspected (`has_evidence` per 
 - Three conflict questions and three stale-source questions are too few for strong claims about those categories.
 - The judge is a local 8B model. A stronger external judge was not used, because company documents must not leave the network.
 - Number grounding does not catch a correct number from the wrong row of a table. Citation accuracy and the judge cover part of that.
-- Prompt-injection resistance is not measured yet (planned for the security milestone). The JSON envelope stops boundary forgery, not persuasion inside a passage.
+- Prompt-injection resistance is measured in [SECURITY.md](SECURITY.md) (attack success 2/16). The JSON envelope stops boundary forgery, not persuasion inside a passage.
+- Conflict detection is left to the model and is unreliable (Q105/Q107). A deterministic check that compares numeric approval ranges across official documents is future work.
 - A cited passage supports the answer at document level; individual claims are not verified against spans.
 - After an upgrade that adds `document_type`, labels stay `unknown` until sources are resynced and the index reconciled. Answers citing such sources carry `unlabelled_source`.

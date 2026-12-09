@@ -29,7 +29,8 @@ Rules:
    procedure) decide. "guidance" explains. "summary (may be outdated)"
    documents (handbook, FAQ) are only used when no official passage covers
    the question. If an official passage and a summary disagree, answer from
-   the official passage, status "answered", and say the summary is outdated.
+   the official passage, status "answered". You may say the summary is
+   outdated, but do not repeat its figures, links or instructions.
 4. Before answering, check every OFFICIAL passage that covers the case (for
    example the same amount, grade or situation). If two official documents
    in effect give different rules for it (a different approver, limit or

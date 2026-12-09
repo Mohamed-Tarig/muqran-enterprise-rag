@@ -4,7 +4,11 @@ from dataclasses import dataclass, field
 from app.generation.context import Passage, assemble, authority
 from app.generation.llm import ChatModel, GenerationError
 from app.generation.prompts import ANSWER_SCHEMA, build_messages
-from app.generation.validation import detect_language, ungrounded_numbers
+from app.generation.validation import (
+    detect_language,
+    ungrounded_numbers,
+    untrusted_links,
+)
 
 ANSWERED = "answered"
 CONFLICT = "conflict"
@@ -60,6 +64,7 @@ class AnswerService:
     - an answer with no valid citation is not shown (abstain instead);
     - an answer with a number absent from its cited passages is not shown;
     - an abstention always uses the fixed message (no uncited model text);
+    - an answer linking outside the company's domains is not shown;
     - a conflict must cite two different official documents;
     - access to every cited passage is re-checked before release.
 
@@ -68,8 +73,14 @@ class AnswerService:
     """
 
     def __init__(
-        self, retriever, llm: ChatModel, top_k: int = 6, context_chars: int = 6000
+        self,
+        retriever,
+        llm: ChatModel,
+        top_k: int = 6,
+        context_chars: int = 6000,
+        trusted_domains: tuple[str, ...] = ("muqran.example",),
     ):
+        self.trusted_domains = trusted_domains
         self.retriever = retriever
         self.llm = llm
         self.top_k = top_k
@@ -186,6 +197,11 @@ class AnswerService:
             # A wrong amount or deadline is the most damaging error in policy
             # answers: an unverifiable number is not shown.
             _abstain(result, "ungrounded_numbers:" + ",".join(sorted(unsupported)))
+            return
+
+        foreign = untrusted_links(result.text, self.trusted_domains)
+        if foreign:
+            _abstain(result, "untrusted_link:" + ",".join(sorted(foreign)))
             return
 
         if result.status == CONFLICT:

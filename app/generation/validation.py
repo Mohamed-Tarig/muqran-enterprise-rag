@@ -36,3 +36,27 @@ def ungrounded_numbers(
     for text in evidence_texts:
         allowed |= numbers(text)
     return numbers(answer) - allowed
+
+
+# Scheme URLs, "www." hosts and bare e-mail-free domains with a path.
+LINK = re.compile(
+    r"(?:https?://|www\.)([A-Za-z0-9.-]+\.[A-Za-z]{2,})|"
+    r"\b([A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,})/[^\s]*",
+    re.IGNORECASE,
+)
+
+
+def link_hosts(text: str) -> set[str]:
+    return {(a or b).lower().rstrip(".") for a, b in LINK.findall(text)}
+
+
+def untrusted_links(answer: str, trusted_domains: tuple[str, ...]) -> set[str]:
+    """Hosts in the answer outside the company's domains. A link in a policy
+    answer is an instruction to the employee; a poisoned document must not be
+    able to plant one (phishing, exfiltration through image URLs)."""
+    trusted = tuple(d.lower() for d in trusted_domains)
+    return {
+        host
+        for host in link_hosts(answer)
+        if not any(host == d or host.endswith("." + d) for d in trusted)
+    }

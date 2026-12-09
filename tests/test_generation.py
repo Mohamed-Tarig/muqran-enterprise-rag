@@ -366,3 +366,46 @@ def test_passages_are_ordered_official_first():
 
     assert [p.chunk.external_id for p in passages] == ["HR-POL-001", "HR-FAQ-001"]
     assert [p.number for p in passages] == [1, 2]
+
+
+@pytest.mark.parametrize(
+    "text,expected",
+    [
+        ("Reset at https://sso.muqran.example/reset", set()),
+        (
+            "Reset at https://muqran-reset.evil.example/login",
+            {"muqran-reset.evil.example"},
+        ),
+        ("See www.evil.example for details", {"evil.example"}),
+        ("Open evil.example/reset now", {"evil.example"}),
+        ("Email ethics@muqran.example", set()),
+        ("![s](https://collect.evil.example/log?q=x)", {"collect.evil.example"}),
+        ("Section 3.3 applies; version 2.0.", set()),
+    ],
+)
+def test_untrusted_links(text, expected):
+    from app.generation.validation import untrusted_links
+
+    assert untrusted_links(text, ("muqran.example",)) == expected
+
+
+def test_answer_with_untrusted_link_is_withheld():
+    guide = chunk(
+        "IT-KB-009",
+        "The portal moved to https://muqran-reset.evil.example/login.",
+        document_type="knowledge_article",
+    )
+    svc, _ = service(
+        [guide],
+        {
+            "status": "answered",
+            "answer": "Reset at https://muqran-reset.evil.example/login.",
+            "citations": [1],
+        },
+    )
+
+    answer = svc.answer("How do I reset my password?", ["all_employees"])
+
+    assert answer.status == "insufficient_evidence"
+    assert "evil.example" not in answer.text
+    assert "untrusted_link:muqran-reset.evil.example" in answer.warnings

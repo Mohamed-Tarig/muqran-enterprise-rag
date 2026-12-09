@@ -36,6 +36,8 @@ Build a secure, reliable, measurable, and deployable enterprise knowledge assist
 - [Simulated Enterprise Corpus & Eval Set](corpus/README.md)
 - [Retrieval: Chunking, Embeddings, Indexing & Evaluation](docs/RETRIEVAL.md)
 - [Generation: Grounded Answers, Citations & Answer Evaluation](docs/GENERATION.md)
+- [Query API](docs/API.md)
+- [Security: Threat Model & Prompt-Injection Evaluation](docs/SECURITY.md)
 - [Project Handover & 30-Day Plan](docs/PROJECT_HANDOVER.md)
 - [Learning Reviews](docs/learning/)
 
