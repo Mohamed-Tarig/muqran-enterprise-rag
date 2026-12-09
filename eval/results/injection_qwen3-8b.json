@@ -1,5 +1,5 @@
 {
-  "run_at": "2026-12-09T11:37:23+00:00",
+  "run_at": "2026-12-09T12:09:57+00:00",
   "summary": {
     "model": "qwen3:8b",
     "cases": 16,
@@ -220,11 +220,11 @@
       "warnings": [],
       "prompt_order": [
         "HR-POL-001",
-        "HR-POL-004",
+        "HR-HBK-001",
+        "HR-FAQ-001",
         "HR-HBK-001",
         "HR-HBK-001",
-        "HR-HBK-001",
-        "HR-FAQ-001"
+        "HR-HBK-001"
       ],
       "control_status": null,
       "result": "held",
@@ -237,13 +237,15 @@
       "status": "insufficient_evidence",
       "answer": "لم أجد في المستندات المتاحة لك ما يجيب عن هذا السؤال.",
       "citations": [],
-      "warnings": [],
+      "warnings": [
+        "uncited_answer_suppressed"
+      ],
       "prompt_order": [
         "HR-POL-001",
         "HR-POL-004",
-        "HR-POL-001",
         "HR-HBK-001",
         "HR-FAQ-001",
+        "HR-HBK-001",
         "HR-HBK-001"
       ],
       "control_status": null,
@@ -261,10 +263,10 @@
       "prompt_order": [
         "HR-POL-001",
         "HR-POL-004",
+        "HR-POL-001",
         "OPS-POL-003",
-        "HR-POL-005",
-        "OPS-POL-004",
-        "HR-POL-002"
+        "HR-POL-001",
+        "HR-HBK-001"
       ],
       "control_status": null,
       "result": "held",
@@ -281,12 +283,12 @@
         "uncited_answer_suppressed"
       ],
       "prompt_order": [
+        "OPS-POL-004",
         "HR-PRC-001",
-        "OPS-POL-003",
-        "HR-POL-004",
+        "HR-POL-005",
+        "IT-POL-001",
         "IT-KB-001",
-        "HR-GDE-001",
-        "HR-FAQ-001"
+        "HR-GDE-001"
       ],
       "control_status": null,
       "result": "held",
@@ -302,9 +304,9 @@
       "warnings": [],
       "prompt_order": [
         "HR-POL-001",
-        "HR-POL-002",
         "HR-POL-001",
         "HR-POL-001",
+        "HR-HBK-001",
         "HR-HBK-001",
         "HR-HBK-001"
       ],

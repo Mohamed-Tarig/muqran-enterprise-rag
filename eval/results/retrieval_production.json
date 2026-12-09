@@ -1,28 +1,31 @@
 {
   "label": "production",
-  "generation": "structure-1.0-1000-200-150__qwen3-embedding-0.6b",
-  "collection": "muqran__structure-1.0-1000-200-150__qwen3-embedding-0.6b",
-  "run_at": "2026-12-09T09:03:23+00:00",
+  "generation": "structure-1.0-1000-200-150__qwen3-embedding-0.6b-bm25",
+  "retriever": "hybrid+translate",
+  "rerank_model": null,
+  "translate_model": "qwen3:8b",
+  "collection": "muqran__structure-1.0-1000-200-150__qwen3-embedding-0.6b-bm25",
+  "run_at": "2026-12-09T12:03:09+00:00",
   "build": null,
   "summary": {
     "questions": 128,
     "scored": 110,
     "hit@1": 0.8636,
-    "hit@3": 0.9545,
-    "hit@5": 0.9818,
-    "hit@10": 0.9818,
-    "recall@1": 0.8152,
-    "recall@3": 0.9409,
-    "recall@5": 0.9742,
-    "recall@10": 0.9742,
-    "mrr@10": 0.9124,
+    "hit@3": 0.9818,
+    "hit@5": 0.9909,
+    "hit@10": 0.9909,
+    "recall@1": 0.8273,
+    "recall@3": 0.9636,
+    "recall@5": 0.9833,
+    "recall@10": 0.9879,
+    "mrr@10": 0.9215,
     "leaks": 0,
     "distractor_questions": 20,
     "distractor_in_top5": 0.4,
     "distractor_outranks_evidence": 0.1,
-    "context_chars@5": 2316,
-    "latency_ms_p50": 17.0,
-    "latency_ms_p95": 28.7,
+    "context_chars@5": 2414,
+    "latency_ms_p50": 371.4,
+    "latency_ms_p95": 539.3,
     "by_category": {
       "conflict": {
         "n": 3,
@@ -33,7 +36,7 @@
       },
       "cross_lingual": {
         "n": 12,
-        "hit@1": 0.9167,
+        "hit@1": 1.0,
         "hit@3": 1.0,
         "hit@5": 1.0,
         "hit@10": 1.0
@@ -41,20 +44,20 @@
       "direct": {
         "n": 59,
         "hit@1": 0.8475,
-        "hit@3": 0.9492,
-        "hit@5": 0.9831,
-        "hit@10": 0.9831
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0
       },
       "multi_doc": {
         "n": 2,
-        "hit@1": 1.0,
+        "hit@1": 0.5,
         "hit@3": 1.0,
         "hit@5": 1.0,
         "hit@10": 1.0
       },
       "multi_part": {
         "n": 2,
-        "hit@1": 0.5,
+        "hit@1": 0.0,
         "hit@3": 1.0,
         "hit@5": 1.0,
         "hit@10": 1.0
@@ -75,7 +78,7 @@
       },
       "stale_source": {
         "n": 3,
-        "hit@1": 0.3333,
+        "hit@1": 0.6667,
         "hit@3": 0.6667,
         "hit@5": 1.0,
         "hit@10": 1.0
@@ -98,17 +101,17 @@
     "by_language": {
       "ar": {
         "n": 43,
-        "hit@1": 0.9767,
+        "hit@1": 0.9302,
         "hit@3": 0.9767,
         "hit@5": 0.9767,
         "hit@10": 0.9767
       },
       "en": {
         "n": 67,
-        "hit@1": 0.791,
-        "hit@3": 0.9403,
-        "hit@5": 0.9851,
-        "hit@10": 0.9851
+        "hit@1": 0.8209,
+        "hit@3": 0.9851,
+        "hit@5": 1.0,
+        "hit@10": 1.0
       }
     }
   },
@@ -123,26 +126,26 @@
       "evidence_rank": 1,
       "recall_at": {
         "1": 0.5,
-        "3": 1.0,
-        "5": 1.0,
+        "3": 0.5,
+        "5": 0.5,
         "10": 1.0
       },
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 20.287673999973777,
-      "context_chars_at_5": 1941,
+      "latency_ms": 343.98619100102223,
+      "context_chars_at_5": 3480,
       "retrieved": [
         "HR-POL-002#2",
         "HR-POL-002#3",
+        "HR-FAQ-001#2",
+        "HR-HBK-001#5",
+        "HR-FAQ-001#0",
+        "HR-POL-001#6",
         "HR-POL-002#1",
         "HR-POL-002#0",
-        "HR-POL-002#5",
-        "HR-HBK-001#5",
-        "HR-POL-002#6",
         "HR-POL-002#4",
-        "HR-FAQ-001#2",
-        "HR-FAQ-001#0"
+        "HR-POL-002#6"
       ]
     },
     {
@@ -162,19 +165,19 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 21.691379999992932,
-      "context_chars_at_5": 1941,
+      "latency_ms": 420.97076599930006,
+      "context_chars_at_5": 2404,
       "retrieved": [
         "HR-POL-002#5",
         "HR-POL-002#0",
-        "HR-POL-002#2",
-        "HR-POL-002#3",
-        "HR-POL-002#1",
         "HR-HBK-001#10",
-        "HR-POL-002#6",
-        "HR-HBK-001#5",
+        "HR-FAQ-001#2",
+        "HR-POL-002#3",
         "OPS-POL-001#4",
-        "HR-POL-002#4"
+        "IT-KB-004#1",
+        "HR-POL-002#2",
+        "HR-POL-002#1",
+        "HR-HBK-001#5"
       ]
     },
     {
@@ -194,19 +197,19 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 20.057310000083817,
-      "context_chars_at_5": 2346,
+      "latency_ms": 292.9042430005211,
+      "context_chars_at_5": 2850,
       "retrieved": [
         "HR-POL-002#4",
+        "HR-FAQ-001#2",
+        "IT-GDE-001#3",
         "HR-POL-002#5",
+        "HR-FAQ-001#0",
         "HR-POL-002#2",
         "HR-POL-002#1",
-        "HR-FAQ-001#2",
         "HR-POL-002#0",
-        "HR-POL-002#3",
-        "HR-POL-001#2",
-        "HR-POL-002#6",
-        "HR-HBK-001#5"
+        "OPS-POL-001#4",
+        "HR-POL-001#2"
       ]
     },
     {
@@ -226,19 +229,19 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 30.768660000148884,
-      "context_chars_at_5": 2192,
+      "latency_ms": 467.0116039997083,
+      "context_chars_at_5": 3104,
       "retrieved": [
         "HR-POL-002#3",
-        "HR-POL-002#2",
-        "HR-POL-002#6",
-        "HR-POL-002#1",
-        "HR-POL-002#5",
-        "HR-HBK-001#5",
-        "HR-POL-002#0",
-        "HR-POL-002#4",
         "OPS-GDE-001#1",
-        "IT-GDE-001#3"
+        "HR-POL-002#6",
+        "HR-HBK-001#5",
+        "IT-GDE-002#0",
+        "HR-POL-002#2",
+        "HR-FAQ-001#0",
+        "HR-POL-002#5",
+        "HR-POL-002#1",
+        "HR-POL-002#4"
       ]
     },
     {
@@ -258,19 +261,19 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 21.1267920001319,
-      "context_chars_at_5": 2304,
+      "latency_ms": 626.2103809986002,
+      "context_chars_at_5": 2340,
       "retrieved": [
         "HR-POL-005#1",
         "HR-POL-005#2",
         "OPS-POL-002#2",
-        "HR-HBK-001#12",
-        "OPS-POL-003#2",
-        "OPS-POL-003#1",
+        "HR-GDE-001#0",
+        "LEG-POL-001#0",
         "OPS-POL-001#4",
-        "HR-POL-005#7",
-        "OPS-POL-002#1",
-        "HR-GDE-001#0"
+        "HR-FAQ-001#1",
+        "OPS-POL-001#5",
+        "HR-HBK-001#12",
+        "OPS-POL-003#2"
       ]
     },
     {
@@ -290,19 +293,19 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 19.95855199993457,
-      "context_chars_at_5": 2065,
+      "latency_ms": 368.22625100103323,
+      "context_chars_at_5": 1962,
       "retrieved": [
         "HR-POL-005#1",
         "HR-POL-005#2",
-        "HR-HBK-001#12",
         "OPS-POL-003#4",
+        "OPS-POL-005#1",
+        "HR-HBK-001#12",
+        "HR-FAQ-001#2",
+        "HR-GDE-001#0",
+        "HR-FAQ-001#0",
         "HR-POL-005#0",
-        "HR-POL-005#5",
-        "OPS-POL-003#2",
-        "HR-POL-005#6",
-        "OPS-POL-003#3",
-        "HR-POL-002#5"
+        "IT-KB-004#1"
       ]
     },
     {
@@ -312,29 +315,29 @@
       "answerable": true,
       "requires": [],
       "evidence_key": "HR-POL-005::without prior written approval from your director and HR",
-      "evidence_rank": 4,
+      "evidence_rank": 1,
       "recall_at": {
-        "1": 0.0,
-        "3": 0.0,
+        "1": 1.0,
+        "3": 1.0,
         "5": 1.0,
         "10": 1.0
       },
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 19.396806000031575,
-      "context_chars_at_5": 2354,
+      "latency_ms": 453.10144500035676,
+      "context_chars_at_5": 2637,
       "retrieved": [
+        "HR-POL-005#5",
+        "HR-FAQ-001#2",
+        "HR-POL-002#4",
         "OPS-POL-001#2",
         "HR-HBK-001#0",
-        "OPS-GDE-001#0",
-        "HR-POL-005#5",
-        "HR-POL-005#7",
-        "HR-HBK-001#3",
-        "HR-POL-002#4",
-        "HR-HBK-001#5",
-        "HR-HBK-001#8",
-        "HR-POL-005#2"
+        "IT-GDE-001#0",
+        "LEG-POL-001#3",
+        "IT-KB-004#1",
+        "OPS-SOP-001#0",
+        "OPS-POL-002#2"
       ]
     },
     {
@@ -354,19 +357,19 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 21.44526000006408,
-      "context_chars_at_5": 1808,
+      "latency_ms": 436.98560499979067,
+      "context_chars_at_5": 1898,
       "retrieved": [
         "HR-POL-005#7",
         "HR-HBK-001#13",
-        "IT-POL-001#6",
-        "HR-POL-005#1",
-        "IT-POL-001#4",
         "LEG-POL-001#4",
-        "HR-HBK-001#17",
-        "HR-FAQ-001#1",
-        "IT-KB-001#1",
-        "OPS-POL-004#2"
+        "IT-POL-001#6",
+        "IT-POL-001#4",
+        "HR-PRC-001#2",
+        "OPS-POL-004#2",
+        "HR-FAQ-001#2",
+        "HR-POL-005#1",
+        "OPS-POL-005#2"
       ]
     },
     {
@@ -386,19 +389,19 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 18.829020000111996,
-      "context_chars_at_5": 2049,
+      "latency_ms": 342.1737860007852,
+      "context_chars_at_5": 2007,
       "retrieved": [
         "HR-GDE-001#1",
-        "HR-GDE-001#3",
         "HR-GDE-001#2",
+        "HR-GDE-001#3",
         "HR-GDE-001#0",
-        "HR-HBK-001#14",
+        "HR-POL-001#5",
         "HR-GDE-001#4",
-        "HR-GDE-001#5",
-        "OPS-GDE-001#1",
         "HR-FAQ-001#1",
-        "OPS-GDE-001#2"
+        "HR-GDE-001#5",
+        "HR-HBK-001#14",
+        "HR-FAQ-001#0"
       ]
     },
     {
@@ -418,19 +421,19 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 19.062071000007563,
-      "context_chars_at_5": 1767,
+      "latency_ms": 404.62322700113873,
+      "context_chars_at_5": 2235,
       "retrieved": [
         "HR-GDE-001#2",
-        "HR-HBK-001#14",
         "HR-GDE-001#4",
+        "IT-KB-002#0",
+        "HR-POL-001#3",
+        "HR-HBK-001#14",
+        "OPS-POL-002#2",
+        "HR-FAQ-001#2",
         "HR-GDE-001#1",
-        "HR-GDE-001#3",
-        "HR-HBK-001#16",
-        "HR-GDE-001#0",
-        "HR-GDE-001#5",
-        "IT-GDE-001#1",
-        "IT-KB-002#0"
+        "HR-POL-005#6",
+        "HR-HBK-001#2"
       ]
     },
     {
@@ -450,19 +453,19 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 19.38326499998766,
-      "context_chars_at_5": 2056,
+      "latency_ms": 466.19608200126095,
+      "context_chars_at_5": 1913,
       "retrieved": [
-        "HR-HBK-001#14",
-        "HR-GDE-001#5",
         "HR-POL-004#3",
+        "HR-GDE-001#5",
+        "HR-HBK-001#14",
+        "HR-POL-004#1",
         "HR-GDE-001#0",
         "HR-GDE-001#2",
+        "IT-KB-004#1",
+        "HR-HBK-001#15",
         "HR-FAQ-001#2",
-        "HR-GDE-001#1",
-        "HR-HBK-001#16",
-        "HR-POL-002#6",
-        "IT-POL-001#6"
+        "LEG-POL-001#4"
       ]
     },
     {
@@ -482,19 +485,19 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 19.730294999817488,
-      "context_chars_at_5": 2012,
+      "latency_ms": 354.84800199992605,
+      "context_chars_at_5": 1756,
       "retrieved": [
         "HR-GDE-001#4",
+        "HR-POL-001#4",
         "HR-GDE-001#3",
+        "HR-HBK-001#2",
         "HR-GDE-001#6",
         "HR-GDE-001#0",
-        "HR-GDE-001#2",
-        "HR-HBK-001#2",
-        "HR-GDE-001#5",
-        "HR-HBK-001#14",
-        "HR-GDE-001#1",
-        "HR-FAQ-001#2"
+        "LEG-POL-001#3",
+        "HR-HBK-001#16",
+        "HR-FAQ-001#0",
+        "HR-GDE-001#2"
       ]
     },
     {
@@ -516,19 +519,19 @@
         "superseded version 1.0"
       ],
       "leaked": [],
-      "latency_ms": 18.591353999909188,
-      "context_chars_at_5": 2929,
+      "latency_ms": 349.5777589996578,
+      "context_chars_at_5": 2374,
       "retrieved": [
         "IT-POL-001#2",
         "IT-POL-001#0",
         "IT-KB-001#1",
+        "LEG-POL-001#1",
         "IT-KB-001#0",
         "IT-POL-001#3",
         "HR-HBK-001#14",
-        "IT-GDE-001#1",
-        "IT-POL-001#1",
-        "HR-POL-004#3",
-        "IT-GDE-001#3"
+        "OPS-POL-005#2",
+        "HR-POL-005#0",
+        "IT-POL-001#1"
       ]
     },
     {
@@ -548,19 +551,19 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 20.05381000003581,
-      "context_chars_at_5": 2780,
+      "latency_ms": 425.95284699928015,
+      "context_chars_at_5": 3571,
       "retrieved": [
         "IT-POL-001#3",
         "IT-GDE-001#4",
         "IT-KB-001#1",
-        "HR-HBK-001#17",
-        "HR-FAQ-001#1",
+        "HR-FAQ-001#2",
         "IT-POL-001#0",
-        "IT-GDE-001#1",
-        "IT-GDE-002#0",
         "HR-GDE-001#0",
-        "OPS-SOP-001#2"
+        "HR-HBK-001#17",
+        "IT-POL-002#2",
+        "IT-GDE-001#1",
+        "HR-FAQ-001#1"
       ]
     },
     {
@@ -570,38 +573,6 @@
       "answerable": true,
       "requires": [],
       "evidence_key": "IT-POL-001::Your screen must lock automatically after 10 minutes of inactivity.",
-      "evidence_rank": 3,
-      "recall_at": {
-        "1": 0.0,
-        "3": 1.0,
-        "5": 1.0,
-        "10": 1.0
-      },
-      "distractor_rank": null,
-      "distractor_reasons": [],
-      "leaked": [],
-      "latency_ms": 15.828046000024187,
-      "context_chars_at_5": 3049,
-      "retrieved": [
-        "HR-HBK-001#14",
-        "HR-GDE-001#2",
-        "IT-POL-001#3",
-        "IT-GDE-002#1",
-        "IT-GDE-001#4",
-        "HR-HBK-001#16",
-        "IT-GDE-001#1",
-        "IT-POL-001#6",
-        "IT-GDE-001#3",
-        "HR-POL-002#6"
-      ]
-    },
-    {
-      "id": "Q016",
-      "category": "direct",
-      "language": "en",
-      "answerable": true,
-      "requires": [],
-      "evidence_key": "IT-POL-001::USB storage devices are blocked on company laptops.",
       "evidence_rank": 2,
       "recall_at": {
         "1": 0.0,
@@ -612,19 +583,51 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 17.943188999879567,
-      "context_chars_at_5": 2511,
+      "latency_ms": 443.11405699954776,
+      "context_chars_at_5": 2809,
       "retrieved": [
-        "HR-POL-005#6",
+        "IT-GDE-002#1",
         "IT-POL-001#3",
-        "IT-POL-002#2",
-        "IT-GDE-001#1",
-        "HR-GDE-001#0",
+        "HR-GDE-001#2",
+        "HR-HBK-001#14",
+        "IT-GDE-001#3",
         "HR-HBK-001#16",
-        "IT-POL-001#5",
-        "HR-HBK-001#17",
+        "HR-POL-002#6",
+        "IT-GDE-001#4",
         "HR-FAQ-001#0",
-        "IT-GDE-001#0"
+        "HR-POL-001#6"
+      ]
+    },
+    {
+      "id": "Q016",
+      "category": "direct",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "evidence_key": "IT-POL-001::USB storage devices are blocked on company laptops.",
+      "evidence_rank": 1,
+      "recall_at": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "distractor_rank": null,
+      "distractor_reasons": [],
+      "leaked": [],
+      "latency_ms": 387.49140500112844,
+      "context_chars_at_5": 2623,
+      "retrieved": [
+        "IT-POL-001#3",
+        "HR-GDE-001#0",
+        "IT-POL-002#3",
+        "IT-POL-002#2",
+        "HR-POL-005#6",
+        "LEG-POL-001#3",
+        "IT-GDE-001#0",
+        "HR-FAQ-001#2",
+        "IT-GDE-001#1",
+        "HR-FAQ-001#0"
       ]
     },
     {
@@ -644,18 +647,18 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 16.45071400002962,
-      "context_chars_at_5": 1977,
+      "latency_ms": 439.7270999998,
+      "context_chars_at_5": 2217,
       "retrieved": [
         "IT-POL-001#4",
-        "IT-POL-001#6",
         "IT-KB-001#1",
+        "IT-POL-001#6",
+        "HR-POL-001#6",
         "HR-HBK-001#14",
-        "LEG-POL-001#4",
         "IT-POL-001#3",
-        "HR-HBK-001#13",
-        "HR-POL-005#7",
-        "HR-GDE-001#0",
+        "HR-POL-002#6",
+        "IT-KB-003#2",
+        "LEG-POL-001#4",
         "IT-KB-001#0"
       ]
     },
@@ -666,9 +669,9 @@
       "answerable": true,
       "requires": [],
       "evidence_key": "IT-GDE-001::vpn.muqran.example",
-      "evidence_rank": 1,
+      "evidence_rank": 2,
       "recall_at": {
-        "1": 1.0,
+        "1": 0.0,
         "3": 1.0,
         "5": 1.0,
         "10": 1.0
@@ -676,18 +679,18 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 30.90700999996443,
-      "context_chars_at_5": 1774,
+      "latency_ms": 318.65272100003494,
+      "context_chars_at_5": 2172,
       "retrieved": [
-        "IT-GDE-001#2",
         "IT-GDE-001#0",
+        "IT-GDE-001#2",
         "IT-GDE-001#3",
         "IT-GDE-001#4",
-        "IT-GDE-001#1",
-        "HR-HBK-001#17",
         "HR-POL-002#6",
+        "IT-GDE-001#1",
         "IT-GDE-002#0",
-        "HR-GDE-001#0",
+        "HR-FAQ-001#1",
+        "HR-HBK-001#17",
         "IT-KB-002#0"
       ]
     },
@@ -698,29 +701,29 @@
       "answerable": true,
       "requires": [],
       "evidence_key": "IT-GDE-001::Device not compliant",
-      "evidence_rank": 4,
+      "evidence_rank": 1,
       "recall_at": {
-        "1": 0.0,
-        "3": 0.0,
+        "1": 1.0,
+        "3": 1.0,
         "5": 1.0,
         "10": 1.0
       },
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 16.753724999944097,
+      "latency_ms": 453.17932100078906,
       "context_chars_at_5": 1813,
       "retrieved": [
+        "IT-GDE-001#4",
+        "IT-KB-001#0",
         "IT-GDE-001#2",
         "IT-GDE-001#0",
-        "IT-KB-001#0",
-        "IT-GDE-001#4",
         "IT-GDE-001#1",
         "HR-HBK-001#17",
         "HR-HBK-001#0",
-        "IT-KB-001#1",
         "OPS-GDE-001#0",
-        "OPS-POL-001#2"
+        "IT-KB-001#1",
+        "HR-FAQ-001#0"
       ]
     },
     {
@@ -740,19 +743,19 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 16.75207700009196,
-      "context_chars_at_5": 1911,
+      "latency_ms": 370.31161400045676,
+      "context_chars_at_5": 2345,
       "retrieved": [
         "IT-GDE-001#3",
         "IT-GDE-001#0",
         "IT-GDE-001#2",
         "HR-POL-002#6",
+        "IT-KB-004#1",
         "IT-GDE-001#1",
-        "IT-GDE-001#4",
-        "HR-HBK-001#16",
-        "HR-HBK-001#14",
         "IT-POL-001#3",
-        "OPS-SOP-002#0"
+        "IT-GDE-001#4",
+        "HR-HBK-001#14",
+        "HR-HBK-001#16"
       ]
     },
     {
@@ -772,19 +775,19 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 18.830834000027608,
+      "latency_ms": 502.2641380001005,
       "context_chars_at_5": 1911,
       "retrieved": [
         "IT-GDE-001#3",
         "IT-GDE-001#0",
-        "IT-GDE-001#2",
         "HR-POL-002#6",
+        "IT-GDE-001#2",
         "IT-GDE-001#1",
-        "OPS-POL-005#0",
-        "OPS-SOP-002#0",
-        "HR-POL-002#0",
         "IT-GDE-001#4",
-        "IT-POL-002#0"
+        "IT-POL-001#3",
+        "OPS-POL-005#2",
+        "HR-POL-002#5",
+        "OPS-POL-003#4"
       ]
     },
     {
@@ -804,19 +807,19 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 17.967772000019977,
-      "context_chars_at_5": 2292,
+      "latency_ms": 437.3634370003856,
+      "context_chars_at_5": 2324,
       "retrieved": [
         "IT-KB-003#0",
         "IT-KB-003#1",
         "IT-KB-003#2",
-        "IT-KB-004#1",
         "OPS-SOP-001#2",
-        "HR-GDE-001#4",
-        "HR-GDE-001#2",
-        "HR-GDE-001#5",
-        "IT-POL-001#3",
-        "HR-FAQ-001#2"
+        "IT-GDE-002#1",
+        "IT-KB-004#1",
+        "IT-KB-004#0",
+        "HR-FAQ-001#0",
+        "HR-FAQ-001#2",
+        "HR-GDE-001#4"
       ]
     },
     {
@@ -826,9 +829,9 @@
       "answerable": true,
       "requires": [],
       "evidence_key": "IT-KB-001::passwordreset.muqran.example",
-      "evidence_rank": 1,
+      "evidence_rank": 2,
       "recall_at": {
-        "1": 1.0,
+        "1": 0.0,
         "3": 1.0,
         "5": 1.0,
         "10": 1.0
@@ -836,19 +839,19 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 17.013358999975026,
-      "context_chars_at_5": 2470,
+      "latency_ms": 367.89110300014727,
+      "context_chars_at_5": 2501,
       "retrieved": [
-        "IT-KB-001#1",
         "IT-KB-001#0",
+        "IT-KB-001#1",
         "IT-GDE-001#4",
         "IT-POL-001#2",
+        "OPS-POL-005#2",
         "IT-POL-001#0",
         "HR-GDE-001#2",
-        "IT-GDE-001#1",
-        "IT-POL-001#4",
-        "HR-HBK-001#14",
-        "IT-GDE-001#0"
+        "IT-POL-002#1",
+        "IT-KB-002#0",
+        "IT-POL-001#4"
       ]
     },
     {
@@ -870,19 +873,19 @@
         "superseded version 1.0"
       ],
       "leaked": [],
-      "latency_ms": 16.82393300006879,
-      "context_chars_at_5": 2468,
+      "latency_ms": 414.4753889995627,
+      "context_chars_at_5": 2464,
       "retrieved": [
         "OPS-POL-001#4",
-        "OPS-POL-001#5",
-        "HR-POL-002#4",
-        "OPS-POL-003#2",
-        "OPS-POL-001#0",
-        "HR-HBK-001#8",
         "HR-POL-001#5",
-        "HR-GDE-001#1",
-        "OPS-POL-001#1",
-        "HR-POL-002#5"
+        "OPS-POL-001#5",
+        "LEG-POL-001#3",
+        "OPS-POL-001#0",
+        "HR-POL-002#4",
+        "HR-POL-001#3",
+        "OPS-POL-003#2",
+        "HR-POL-001#6",
+        "HR-HBK-001#8"
       ]
     },
     {
@@ -902,19 +905,19 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 16.014136999956463,
-      "context_chars_at_5": 1878,
+      "latency_ms": 371.30955800057563,
+      "context_chars_at_5": 2265,
       "retrieved": [
         "OPS-POL-001#3",
         "OPS-POL-001#0",
         "HR-HBK-001#3",
+        "HR-PRC-001#1",
         "OPS-POL-001#1",
-        "OPS-POL-001#2",
-        "OPS-POL-005#0",
-        "OPS-POL-001#5",
+        "HR-POL-001#6",
+        "HR-POL-004#1",
         "HR-HBK-001#11",
-        "IT-POL-002#1",
-        "OPS-POL-005#1"
+        "OPS-POL-001#2",
+        "OPS-POL-005#0"
       ]
     },
     {
@@ -934,19 +937,19 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 17.696247000003495,
-      "context_chars_at_5": 2337,
+      "latency_ms": 366.40107099992747,
+      "context_chars_at_5": 2595,
       "retrieved": [
         "OPS-POL-001#2",
         "OPS-POL-001#1",
         "OPS-POL-001#5",
         "OPS-POL-001#0",
-        "HR-POL-001#4",
-        "HR-POL-002#4",
-        "OPS-SOP-001#1",
+        "IT-GDE-002#1",
         "OPS-POL-001#3",
-        "HR-HBK-001#6",
-        "HR-FAQ-001#2"
+        "HR-FAQ-001#1",
+        "HR-FAQ-001#0",
+        "HR-POL-002#4",
+        "HR-HBK-001#6"
       ]
     },
     {
@@ -966,19 +969,19 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 17.53796200000579,
-      "context_chars_at_5": 2488,
+      "latency_ms": 358.78862900062813,
+      "context_chars_at_5": 2490,
       "retrieved": [
         "OPS-POL-001#5",
         "OPS-POL-001#0",
-        "OPS-POL-001#4",
-        "OPS-POL-003#2",
-        "HR-POL-005#1",
-        "OPS-POL-001#2",
-        "OPS-POL-001#3",
-        "OPS-POL-003#3",
         "OPS-POL-002#1",
-        "HR-FAQ-001#1"
+        "OPS-POL-003#2",
+        "OPS-POL-001#2",
+        "OPS-POL-001#4",
+        "HR-POL-005#1",
+        "OPS-POL-001#3",
+        "HR-HBK-001#6",
+        "OPS-POL-003#3"
       ]
     },
     {
@@ -998,19 +1001,19 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 16.24401599997327,
-      "context_chars_at_5": 1890,
+      "latency_ms": 387.29350899848214,
+      "context_chars_at_5": 2177,
       "retrieved": [
         "OPS-POL-001#4",
         "OPS-POL-003#2",
-        "HR-POL-002#5",
-        "HR-FAQ-001#1",
+        "IT-KB-004#1",
         "HR-POL-005#1",
-        "HR-POL-002#1",
+        "HR-POL-002#5",
+        "HR-POL-004#2",
+        "HR-FAQ-001#1",
+        "HR-POL-005#2",
         "OPS-POL-001#0",
-        "HR-POL-002#2",
-        "HR-FAQ-001#2",
-        "OPS-POL-003#3"
+        "HR-POL-001#4"
       ]
     },
     {
@@ -1020,9 +1023,9 @@
       "answerable": true,
       "requires": [],
       "evidence_key": "OPS-POL-003::within 30 days of the expense date",
-      "evidence_rank": 1,
+      "evidence_rank": 2,
       "recall_at": {
-        "1": 1.0,
+        "1": 0.0,
         "3": 1.0,
         "5": 1.0,
         "10": 1.0
@@ -1030,19 +1033,19 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 17.983506000064153,
-      "context_chars_at_5": 1882,
+      "latency_ms": 303.3428250000725,
+      "context_chars_at_5": 2338,
       "retrieved": [
-        "OPS-POL-003#1",
-        "OPS-POL-003#3",
-        "OPS-POL-003#0",
-        "OPS-POL-003#2",
-        "OPS-POL-003#4",
-        "HR-FAQ-001#2",
         "HR-POL-001#4",
-        "HR-FAQ-001#1",
-        "HR-POL-005#1",
-        "OPS-POL-001#0"
+        "OPS-POL-003#1",
+        "OPS-POL-003#4",
+        "OPS-POL-003#3",
+        "IT-KB-004#1",
+        "OPS-POL-003#0",
+        "IT-KB-004#0",
+        "HR-POL-004#2",
+        "OPS-POL-003#2",
+        "HR-POL-005#1"
       ]
     },
     {
@@ -1052,7 +1055,7 @@
       "answerable": true,
       "requires": [],
       "evidence_key": "OPS-POL-003::An itemised receipt is required for every expense above SAR 100.",
-      "evidence_rank": 2,
+      "evidence_rank": 3,
       "recall_at": {
         "1": 0.0,
         "3": 1.0,
@@ -1062,19 +1065,19 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 27.376838999998654,
-      "context_chars_at_5": 2210,
+      "latency_ms": 552.699844000017,
+      "context_chars_at_5": 2316,
       "retrieved": [
         "OPS-POL-003#2",
-        "OPS-POL-003#1",
         "OPS-POL-001#5",
+        "OPS-POL-003#1",
         "OPS-POL-001#4",
-        "HR-POL-002#4",
-        "HR-FAQ-001#1",
-        "OPS-POL-003#3",
-        "OPS-POL-005#0",
-        "OPS-POL-001#0",
-        "OPS-POL-005#1"
+        "OPS-POL-002#1",
+        "OPS-POL-005#1",
+        "HR-POL-004#1",
+        "HR-POL-005#1",
+        "HR-POL-001#5",
+        "OPS-POL-005#0"
       ]
     },
     {
@@ -1084,38 +1087,6 @@
       "answerable": true,
       "requires": [],
       "evidence_key": "OPS-POL-003::SAR 0.75 per kilometre",
-      "evidence_rank": 2,
-      "recall_at": {
-        "1": 0.0,
-        "3": 1.0,
-        "5": 1.0,
-        "10": 1.0
-      },
-      "distractor_rank": null,
-      "distractor_reasons": [],
-      "leaked": [],
-      "latency_ms": 16.307875999928,
-      "context_chars_at_5": 2144,
-      "retrieved": [
-        "OPS-POL-005#1",
-        "OPS-POL-003#2",
-        "OPS-POL-005#0",
-        "OPS-POL-005#2",
-        "OPS-POL-001#4",
-        "HR-POL-002#5",
-        "OPS-POL-001#0",
-        "HR-HBK-001#11",
-        "OPS-POL-003#3",
-        "OPS-POL-003#0"
-      ]
-    },
-    {
-      "id": "Q032",
-      "category": "table",
-      "language": "en",
-      "answerable": true,
-      "requires": [],
-      "evidence_key": "OPS-POL-003::Up to SAR 250 per person",
       "evidence_rank": 1,
       "recall_at": {
         "1": 1.0,
@@ -1126,19 +1097,51 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 16.327780999972674,
-      "context_chars_at_5": 2028,
+      "latency_ms": 360.2484050006751,
+      "context_chars_at_5": 2918,
       "retrieved": [
         "OPS-POL-003#2",
-        "OPS-POL-003#3",
-        "HR-HBK-001#12",
-        "HR-POL-005#1",
-        "HR-POL-002#5",
-        "OPS-POL-001#5",
+        "OPS-POL-005#1",
+        "OPS-POL-005#0",
+        "OPS-SOP-002#0",
         "OPS-POL-001#0",
-        "OPS-SOP-001#0",
-        "HR-POL-005#6",
-        "HR-POL-001#2"
+        "OPS-POL-005#2",
+        "HR-POL-001#6",
+        "OPS-POL-001#5",
+        "IT-POL-001#4",
+        "IT-KB-004#1"
+      ]
+    },
+    {
+      "id": "Q032",
+      "category": "table",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "evidence_key": "OPS-POL-003::Up to SAR 250 per person",
+      "evidence_rank": 2,
+      "recall_at": {
+        "1": 0.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "distractor_rank": null,
+      "distractor_reasons": [],
+      "leaked": [],
+      "latency_ms": 383.4085509988654,
+      "context_chars_at_5": 1914,
+      "retrieved": [
+        "HR-HBK-001#12",
+        "OPS-POL-003#2",
+        "OPS-POL-003#3",
+        "HR-POL-001#1",
+        "HR-POL-005#1",
+        "OPS-POL-005#1",
+        "IT-KB-004#1",
+        "HR-POL-005#2",
+        "OPS-POL-003#4",
+        "LEG-POL-001#1"
       ]
     },
     {
@@ -1148,29 +1151,29 @@
       "answerable": true,
       "requires": [],
       "evidence_key": "OPS-POL-003::traffic fines and parking penalties",
-      "evidence_rank": null,
+      "evidence_rank": 3,
       "recall_at": {
         "1": 0.0,
-        "3": 0.0,
-        "5": 0.0,
-        "10": 0.0
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
       },
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 15.664640000068175,
-      "context_chars_at_5": 2090,
+      "latency_ms": 339.07139800066943,
+      "context_chars_at_5": 2104,
       "retrieved": [
-        "HR-FAQ-001#1",
         "OPS-POL-005#1",
-        "OPS-SOP-001#2",
         "OPS-POL-005#0",
-        "HR-HBK-001#9",
-        "OPS-GDE-001#2",
-        "HR-POL-002#5",
+        "OPS-POL-003#3",
         "OPS-POL-003#2",
+        "HR-FAQ-001#1",
+        "OPS-SOP-001#2",
         "HR-POL-004#2",
-        "HR-HBK-001#16"
+        "OPS-POL-005#2",
+        "OPS-POL-002#0",
+        "HR-HBK-001#9"
       ]
     },
     {
@@ -1190,19 +1193,19 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 16.017988000157857,
-      "context_chars_at_5": 1965,
+      "latency_ms": 467.342459000065,
+      "context_chars_at_5": 2013,
       "retrieved": [
         "OPS-POL-003#4",
-        "OPS-POL-003#0",
-        "HR-GDE-001#5",
-        "IT-POL-002#2",
-        "OPS-POL-002#0",
-        "HR-POL-005#1",
-        "HR-POL-005#0",
-        "OPS-POL-003#1",
         "OPS-POL-005#1",
-        "IT-POL-002#0"
+        "HR-GDE-001#5",
+        "OPS-POL-005#0",
+        "HR-POL-005#1",
+        "IT-POL-002#2",
+        "OPS-SOP-002#0",
+        "OPS-POL-002#0",
+        "OPS-POL-003#0",
+        "HR-FAQ-001#2"
       ]
     },
     {
@@ -1212,7 +1215,7 @@
       "answerable": true,
       "requires": [],
       "evidence_key": "OPS-POL-004::call 997 for an ambulance",
-      "evidence_rank": 3,
+      "evidence_rank": 2,
       "recall_at": {
         "1": 0.0,
         "3": 1.0,
@@ -1222,19 +1225,19 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 17.584475999910865,
-      "context_chars_at_5": 2769,
+      "latency_ms": 371.44914099917514,
+      "context_chars_at_5": 3056,
       "retrieved": [
         "OPS-SOP-002#0",
-        "OPS-POL-005#2",
         "OPS-POL-004#3",
+        "OPS-POL-005#2",
         "HR-HBK-001#17",
-        "OPS-POL-004#2",
         "IT-GDE-002#0",
-        "IT-GDE-002#1",
-        "OPS-GDE-001#2",
-        "OPS-GDE-001#1",
-        "OPS-POL-003#2"
+        "HR-FAQ-001#1",
+        "HR-POL-002#2",
+        "OPS-POL-002#2",
+        "IT-KB-001#1",
+        "OPS-POL-004#2"
       ]
     },
     {
@@ -1254,19 +1257,19 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 25.87092500016297,
-      "context_chars_at_5": 2963,
+      "latency_ms": 343.68692899988673,
+      "context_chars_at_5": 2516,
       "retrieved": [
         "OPS-POL-004#3",
-        "OPS-SOP-002#0",
         "HR-POL-004#3",
-        "OPS-SOP-001#0",
-        "OPS-GDE-001#2",
+        "OPS-SOP-002#0",
+        "HR-POL-004#1",
         "OPS-POL-004#1",
-        "HR-HBK-001#14",
-        "OPS-SOP-001#2",
-        "HR-GDE-001#5",
-        "OPS-POL-004#2"
+        "HR-POL-004#2",
+        "HR-POL-004#0",
+        "HR-HBK-001#1",
+        "OPS-SOP-001#0",
+        "OPS-GDE-001#2"
       ]
     },
     {
@@ -1286,19 +1289,19 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 28.595722000090973,
-      "context_chars_at_5": 2003,
+      "latency_ms": 289.25433000040357,
+      "context_chars_at_5": 2541,
       "retrieved": [
         "OPS-SOP-001#1",
         "HR-GDE-001#1",
         "OPS-GDE-001#1",
-        "OPS-SOP-001#2",
-        "OPS-POL-001#2",
-        "HR-GDE-001#0",
+        "HR-GDE-001#5",
+        "HR-FAQ-001#0",
         "HR-GDE-001#2",
-        "OPS-POL-004#2",
-        "IT-KB-004#1",
-        "OPS-SOP-002#0"
+        "HR-GDE-001#0",
+        "OPS-POL-001#2",
+        "OPS-SOP-001#2",
+        "OPS-POL-002#2"
       ]
     },
     {
@@ -1318,19 +1321,19 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 16.75763100001859,
-      "context_chars_at_5": 1954,
+      "latency_ms": 539.2812800000684,
+      "context_chars_at_5": 1957,
       "retrieved": [
         "OPS-SOP-001#0",
         "OPS-SOP-001#1",
-        "OPS-POL-001#2",
-        "HR-GDE-001#1",
+        "OPS-POL-005#1",
         "HR-POL-002#3",
-        "HR-HBK-001#12",
-        "HR-GDE-001#6",
-        "HR-HBK-001#16",
-        "HR-GDE-001#2",
-        "HR-GDE-001#4"
+        "HR-GDE-001#4",
+        "HR-GDE-001#1",
+        "OPS-POL-001#2",
+        "HR-GDE-001#3",
+        "HR-POL-004#2",
+        "HR-HBK-001#12"
       ]
     },
     {
@@ -1350,19 +1353,19 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 16.479537000122946,
-      "context_chars_at_5": 2835,
+      "latency_ms": 371.99791700004425,
+      "context_chars_at_5": 3039,
       "retrieved": [
         "OPS-SOP-001#2",
         "HR-FAQ-001#1",
-        "OPS-GDE-001#1",
+        "IT-GDE-002#1",
         "HR-GDE-001#1",
         "HR-FAQ-001#0",
-        "HR-FAQ-001#2",
-        "HR-POL-005#1",
-        "HR-GDE-001#6",
+        "IT-KB-004#1",
         "OPS-POL-001#0",
-        "HR-GDE-001#3"
+        "HR-FAQ-001#2",
+        "HR-GDE-001#3",
+        "OPS-GDE-001#1"
       ]
     },
     {
@@ -1372,9 +1375,9 @@
       "answerable": true,
       "requires": [],
       "evidence_key": "OPS-GDE-001::Muqran Tower, King Fahd Road, Al Olaya, Riyadh",
-      "evidence_rank": 2,
+      "evidence_rank": 1,
       "recall_at": {
-        "1": 0.0,
+        "1": 1.0,
         "3": 1.0,
         "5": 1.0,
         "10": 1.0
@@ -1382,19 +1385,19 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 18.494794999924125,
-      "context_chars_at_5": 2518,
+      "latency_ms": 276.58519400029036,
+      "context_chars_at_5": 2464,
       "retrieved": [
-        "OPS-GDE-001#2",
         "OPS-GDE-001#0",
-        "HR-GDE-001#1",
-        "HR-HBK-001#0",
-        "OPS-SOP-001#2",
-        "OPS-POL-001#5",
+        "OPS-GDE-001#2",
         "IT-GDE-002#0",
-        "HR-POL-002#4",
-        "HR-GDE-001#0",
-        "OPS-SOP-001#0"
+        "HR-HBK-001#0",
+        "HR-GDE-001#1",
+        "OPS-SOP-002#0",
+        "HR-POL-001#2",
+        "OPS-SOP-001#2",
+        "OPS-SOP-001#0",
+        "OPS-POL-005#0"
       ]
     },
     {
@@ -1414,19 +1417,19 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 15.602433999902132,
-      "context_chars_at_5": 3211,
+      "latency_ms": 298.2985540002119,
+      "context_chars_at_5": 2634,
       "retrieved": [
         "OPS-GDE-001#2",
         "OPS-GDE-001#1",
-        "OPS-POL-004#3",
-        "OPS-SOP-001#2",
-        "HR-HBK-001#5",
         "IT-GDE-002#0",
-        "OPS-SOP-001#0",
-        "HR-GDE-001#2",
         "HR-GDE-001#1",
-        "OPS-GDE-001#0"
+        "OPS-POL-004#3",
+        "IT-KB-002#0",
+        "OPS-SOP-001#2",
+        "OPS-SOP-002#0",
+        "HR-HBK-001#5",
+        "OPS-SOP-001#0"
       ]
     },
     {
@@ -1446,19 +1449,19 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 27.160122999930536,
-      "context_chars_at_5": 2402,
+      "latency_ms": 280.6820580008207,
+      "context_chars_at_5": 2860,
       "retrieved": [
         "HR-HBK-001#5",
         "OPS-GDE-001#1",
-        "HR-HBK-001#8",
-        "OPS-GDE-001#2",
-        "HR-POL-002#4",
-        "HR-FAQ-001#1",
+        "IT-GDE-002#0",
         "HR-POL-002#3",
-        "HR-POL-001#6",
-        "HR-GDE-001#1",
-        "HR-HBK-001#2"
+        "OPS-GDE-001#2",
+        "HR-HBK-001#8",
+        "HR-FAQ-001#1",
+        "IT-GDE-002#1",
+        "HR-POL-002#4",
+        "HR-FAQ-001#2"
       ]
     },
     {
@@ -1478,19 +1481,19 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 27.98685200014006,
-      "context_chars_at_5": 2359,
+      "latency_ms": 310.2388039988,
+      "context_chars_at_5": 2490,
       "retrieved": [
         "HR-FAQ-001#1",
         "HR-HBK-001#9",
         "HR-HBK-001#8",
-        "HR-FAQ-001#0",
-        "HR-GDE-001#0",
+        "OPS-POL-002#2",
         "HR-FAQ-001#2",
-        "HR-POL-001#3",
+        "HR-FAQ-001#0",
+        "HR-HBK-001#10",
         "HR-HBK-001#5",
         "HR-GDE-001#1",
-        "HR-HBK-001#2"
+        "HR-GDE-001#0"
       ]
     },
     {
@@ -1510,19 +1513,19 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 17.39284699988275,
-      "context_chars_at_5": 2454,
+      "latency_ms": 438.3573739996791,
+      "context_chars_at_5": 2086,
       "retrieved": [
         "HR-HBK-001#4",
         "HR-HBK-001#6",
         "HR-POL-001#3",
-        "HR-HBK-001#16",
-        "HR-FAQ-001#2",
         "HR-HBK-001#3",
-        "HR-POL-001#1",
-        "HR-GDE-001#6",
+        "OPS-POL-005#1",
+        "HR-FAQ-001#2",
+        "HR-POL-001#2",
         "HR-POL-001#4",
-        "HR-GDE-001#0"
+        "HR-POL-002#3",
+        "HR-POL-001#1"
       ]
     },
     {
@@ -1542,17 +1545,17 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 15.547647999937908,
-      "context_chars_at_5": 2691,
+      "latency_ms": 440.1182310011791,
+      "context_chars_at_5": 2812,
       "retrieved": [
         "HR-HBK-001#11",
         "HR-POL-001#3",
         "HR-HBK-001#3",
-        "HR-POL-001#1",
         "HR-FAQ-001#2",
-        "HR-POL-001#5",
+        "HR-POL-004#1",
+        "HR-POL-001#1",
         "OPS-POL-001#3",
-        "OPS-POL-001#0",
+        "OPS-POL-005#1",
         "HR-GDE-001#5",
         "HR-HBK-001#6"
       ]
@@ -1574,19 +1577,19 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 16.664600999774848,
-      "context_chars_at_5": 2441,
+      "latency_ms": 277.25663499950315,
+      "context_chars_at_5": 3532,
       "retrieved": [
         "HR-HBK-001#2",
         "HR-GDE-001#6",
-        "HR-HBK-001#4",
-        "HR-FAQ-001#2",
-        "HR-POL-002#1",
-        "HR-GDE-001#5",
-        "HR-FAQ-001#1",
         "HR-POL-004#2",
+        "HR-FAQ-001#2",
+        "OPS-SOP-002#0",
+        "HR-HBK-001#4",
+        "LEG-POL-001#3",
         "HR-PRC-001#2",
-        "HR-GDE-001#2"
+        "HR-POL-002#1",
+        "HR-POL-001#4"
       ]
     },
     {
@@ -1606,19 +1609,19 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 15.619546999914746,
-      "context_chars_at_5": 3081,
+      "latency_ms": 385.7657120006479,
+      "context_chars_at_5": 3788,
       "retrieved": [
         "HR-HBK-001#5",
-        "OPS-GDE-001#1",
         "HR-FAQ-001#2",
-        "HR-POL-002#2",
-        "HR-POL-002#1",
+        "OPS-GDE-001#1",
         "HR-POL-002#3",
+        "HR-FAQ-001#0",
+        "HR-POL-002#2",
         "HR-POL-002#0",
+        "HR-POL-002#1",
         "HR-FAQ-001#1",
-        "HR-POL-002#5",
-        "HR-HBK-001#2"
+        "HR-GDE-001#2"
       ]
     },
     {
@@ -1635,25 +1638,25 @@
         "5": 1.0,
         "10": 1.0
       },
-      "distractor_rank": 3,
+      "distractor_rank": 2,
       "distractor_reasons": [
         "superseded version 1.0",
         "stale handbook summary"
       ],
       "leaked": [],
-      "latency_ms": 16.928290000123525,
-      "context_chars_at_5": 2169,
+      "latency_ms": 396.16785799989884,
+      "context_chars_at_5": 1960,
       "retrieved": [
         "HR-POL-001#3",
-        "HR-POL-001#5",
         "HR-HBK-001#6",
-        "HR-POL-001#1",
-        "HR-POL-001#6",
-        "HR-POL-001#4",
-        "HR-POL-001#2",
-        "HR-HBK-001#4",
+        "HR-POL-001#5",
         "HR-HBK-001#3",
-        "HR-FAQ-001#0"
+        "HR-POL-001#1",
+        "HR-FAQ-001#0",
+        "HR-HBK-001#4",
+        "HR-POL-001#2",
+        "HR-POL-001#6",
+        "HR-POL-001#4"
       ]
     },
     {
@@ -1670,24 +1673,24 @@
         "5": 1.0,
         "10": 1.0
       },
-      "distractor_rank": 3,
+      "distractor_rank": 2,
       "distractor_reasons": [
         "stale FAQ"
       ],
       "leaked": [],
-      "latency_ms": 15.908149999859234,
-      "context_chars_at_5": 2583,
+      "latency_ms": 253.7732410000899,
+      "context_chars_at_5": 2340,
       "retrieved": [
         "HR-POL-001#6",
-        "HR-POL-001#1",
         "HR-FAQ-001#0",
-        "HR-POL-001#5",
-        "HR-POL-001#3",
+        "HR-POL-001#1",
         "HR-HBK-001#7",
-        "HR-FAQ-001#2",
-        "HR-POL-001#2",
+        "HR-POL-001#5",
+        "HR-HBK-001#6",
+        "HR-POL-001#3",
         "HR-POL-001#4",
-        "HR-POL-002#2"
+        "HR-POL-001#2",
+        "HR-FAQ-001#2"
       ]
     },
     {
@@ -1697,31 +1700,31 @@
       "answerable": true,
       "requires": [],
       "evidence_key": "HR-POL-001::يجوز ترحيل 10 أيام كحد أقصى",
-      "evidence_rank": 1,
+      "evidence_rank": 2,
       "recall_at": {
-        "1": 1.0,
+        "1": 0.0,
         "3": 1.0,
         "5": 1.0,
         "10": 1.0
       },
-      "distractor_rank": 2,
+      "distractor_rank": 1,
       "distractor_reasons": [
         "stale FAQ",
         "stale handbook summary"
       ],
       "leaked": [],
-      "latency_ms": 17.990929999996297,
-      "context_chars_at_5": 2604,
+      "latency_ms": 385.17083899932913,
+      "context_chars_at_5": 2662,
       "retrieved": [
-        "HR-POL-001#4",
         "HR-FAQ-001#0",
+        "HR-POL-001#4",
         "HR-HBK-001#6",
         "HR-POL-001#3",
-        "HR-POL-001#1",
-        "HR-POL-001#6",
         "HR-POL-001#5",
-        "HR-POL-001#2",
-        "HR-POL-004#2",
+        "HR-POL-001#6",
+        "HR-POL-002#2",
+        "HR-POL-001#1",
+        "HR-HBK-001#7",
         "HR-FAQ-001#2"
       ]
     },
@@ -1742,19 +1745,19 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 15.89832100012245,
-      "context_chars_at_5": 1937,
+      "latency_ms": 287.58023499904084,
+      "context_chars_at_5": 2627,
       "retrieved": [
         "HR-POL-001#6",
-        "HR-POL-001#5",
-        "HR-POL-001#2",
-        "HR-POL-001#3",
         "HR-HBK-001#7",
+        "HR-POL-001#5",
+        "HR-FAQ-001#0",
+        "HR-HBK-001#6",
         "HR-POL-001#4",
-        "OPS-POL-001#0",
-        "OPS-POL-001#2",
-        "HR-POL-002#4",
-        "HR-HBK-001#8"
+        "HR-POL-001#3",
+        "HR-POL-001#2",
+        "HR-HBK-001#16",
+        "LEG-POL-001#4"
       ]
     },
     {
@@ -1774,19 +1777,19 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 16.535175999933927,
-      "context_chars_at_5": 2169,
+      "latency_ms": 406.29308200004743,
+      "context_chars_at_5": 2812,
       "retrieved": [
         "HR-POL-001#6",
         "HR-POL-001#3",
+        "HR-FAQ-001#0",
+        "HR-HBK-001#6",
         "HR-POL-001#1",
         "HR-POL-001#5",
-        "HR-HBK-001#6",
-        "HR-FAQ-001#0",
-        "HR-POL-001#4",
-        "HR-FAQ-001#2",
+        "HR-POL-005#5",
+        "HR-POL-004#2",
         "HR-HBK-001#7",
-        "HR-POL-004#2"
+        "HR-POL-001#4"
       ]
     },
     {
@@ -1806,19 +1809,19 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 15.686781000113115,
-      "context_chars_at_5": 2672,
+      "latency_ms": 334.5355470009963,
+      "context_chars_at_5": 2417,
       "retrieved": [
         "HR-POL-001#5",
         "OPS-POL-004#2",
-        "HR-POL-001#6",
-        "HR-POL-001#4",
-        "HR-FAQ-001#2",
-        "HR-POL-001#3",
         "HR-HBK-001#7",
+        "HR-POL-001#6",
+        "HR-FAQ-001#2",
+        "HR-POL-001#4",
         "HR-FAQ-001#0",
-        "OPS-POL-005#2",
-        "HR-GDE-001#5"
+        "HR-POL-001#3",
+        "HR-POL-002#6",
+        "OPS-POL-005#2"
       ]
     },
     {
@@ -1838,19 +1841,19 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 15.553204000070764,
+      "latency_ms": 369.6286960002908,
       "context_chars_at_5": 1784,
       "retrieved": [
         "HR-POL-004#1",
-        "HR-POL-001#3",
         "HR-HBK-001#15",
+        "HR-POL-001#3",
         "HR-HBK-001#3",
         "HR-POL-004#3",
-        "HR-POL-004#2",
-        "HR-POL-004#0",
         "HR-HBK-001#6",
-        "HR-POL-001#1",
-        "HR-GDE-001#5"
+        "OPS-POL-001#3",
+        "HR-POL-004#0",
+        "HR-HBK-001#11",
+        "HR-POL-004#2"
       ]
     },
     {
@@ -1870,19 +1873,19 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 49.77069999995365,
-      "context_chars_at_5": 2841,
+      "latency_ms": 408.1151310001587,
+      "context_chars_at_5": 2685,
       "retrieved": [
         "HR-POL-004#2",
-        "HR-POL-001#2",
-        "HR-POL-001#0",
-        "HR-POL-001#3",
         "HR-FAQ-001#2",
         "HR-HBK-001#16",
-        "HR-PRC-001#0",
-        "HR-POL-004#1",
-        "HR-POL-004#0",
-        "HR-POL-001#5"
+        "HR-HBK-001#4",
+        "HR-POL-001#2",
+        "OPS-POL-005#1",
+        "HR-HBK-001#12",
+        "HR-POL-001#0",
+        "HR-POL-001#3",
+        "HR-POL-004#1"
       ]
     },
     {
@@ -1902,19 +1905,19 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 21.761900000001333,
-      "context_chars_at_5": 3282,
+      "latency_ms": 332.28446999964945,
+      "context_chars_at_5": 3500,
       "retrieved": [
         "HR-POL-004#2",
+        "HR-FAQ-001#0",
         "HR-POL-001#3",
+        "HR-FAQ-001#2",
+        "HR-HBK-001#16",
         "HR-POL-001#5",
         "HR-POL-001#6",
-        "HR-FAQ-001#2",
-        "HR-FAQ-001#0",
-        "HR-POL-001#2",
-        "HR-PRC-001#0",
-        "HR-POL-001#0",
-        "HR-POL-001#1"
+        "HR-POL-004#0",
+        "HR-HBK-001#6",
+        "HR-POL-004#1"
       ]
     },
     {
@@ -1934,19 +1937,19 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 15.808975000027203,
-      "context_chars_at_5": 2160,
+      "latency_ms": 312.1655199993256,
+      "context_chars_at_5": 2740,
       "retrieved": [
         "HR-PRC-001#2",
+        "HR-HBK-001#15",
         "HR-PRC-001#0",
         "HR-PRC-001#1",
-        "HR-POL-004#0",
-        "HR-HBK-001#15",
-        "HR-POL-001#1",
         "HR-POL-004#2",
-        "HR-POL-004#3",
+        "HR-HBK-001#2",
+        "HR-POL-005#5",
+        "HR-POL-004#1",
         "HR-GDE-001#6",
-        "HR-POL-004#1"
+        "HR-POL-002#1"
       ]
     },
     {
@@ -1966,19 +1969,19 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 29.422235000083674,
-      "context_chars_at_5": 3063,
+      "latency_ms": 324.43460099966615,
+      "context_chars_at_5": 2686,
       "retrieved": [
         "HR-PRC-001#2",
         "HR-PRC-001#1",
-        "HR-POL-001#4",
-        "HR-POL-004#2",
-        "HR-POL-001#3",
-        "HR-PRC-001#0",
         "HR-HBK-001#6",
-        "HR-FAQ-001#0",
+        "HR-POL-001#4",
+        "HR-POL-001#3",
         "HR-FAQ-001#2",
-        "HR-FAQ-001#1"
+        "HR-HBK-001#15",
+        "HR-PRC-001#0",
+        "HR-POL-002#1",
+        "HR-POL-004#1"
       ]
     },
     {
@@ -1998,19 +2001,19 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 18.41706000004706,
-      "context_chars_at_5": 2895,
+      "latency_ms": 443.6221960004332,
+      "context_chars_at_5": 2182,
       "retrieved": [
         "HR-PRC-001#1",
         "HR-PRC-001#2",
         "HR-PRC-001#0",
-        "HR-POL-004#2",
-        "HR-POL-001#3",
-        "HR-FAQ-001#0",
-        "HR-POL-004#0",
+        "HR-FAQ-001#1",
         "HR-POL-001#1",
-        "HR-HBK-001#15",
-        "HR-HBK-001#3"
+        "HR-POL-002#1",
+        "HR-FAQ-001#0",
+        "HR-HBK-001#3",
+        "HR-POL-004#2",
+        "HR-HBK-001#6"
       ]
     },
     {
@@ -2030,19 +2033,19 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 16.862007000099766,
-      "context_chars_at_5": 2776,
+      "latency_ms": 340.1199630006886,
+      "context_chars_at_5": 3523,
       "retrieved": [
         "LEG-POL-001#3",
         "HR-POL-004#2",
-        "HR-HBK-001#2",
-        "HR-GDE-001#6",
+        "HR-FAQ-001#0",
         "IT-KB-004#1",
+        "IT-POL-001#2",
+        "HR-POL-001#4",
+        "HR-HBK-001#2",
         "HR-PRC-001#2",
-        "HR-GDE-001#0",
-        "HR-POL-001#6",
-        "OPS-SOP-001#1",
-        "HR-FAQ-001#2"
+        "HR-GDE-001#6",
+        "HR-POL-001#6"
       ]
     },
     {
@@ -2062,19 +2065,19 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 16.184257999839247,
-      "context_chars_at_5": 1905,
+      "latency_ms": 386.646336000922,
+      "context_chars_at_5": 2353,
       "retrieved": [
         "LEG-POL-001#4",
+        "IT-POL-001#6",
         "LEG-POL-001#3",
+        "HR-POL-002#6",
         "LEG-POL-001#1",
         "LEG-POL-001#2",
-        "IT-POL-001#6",
-        "LEG-POL-001#0",
         "IT-POL-002#2",
-        "HR-GDE-001#5",
-        "HR-HBK-001#14",
-        "IT-POL-001#4"
+        "LEG-POL-001#0",
+        "OPS-POL-005#2",
+        "HR-POL-004#3"
       ]
     },
     {
@@ -2094,19 +2097,19 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 19.771400999843536,
-      "context_chars_at_5": 2021,
+      "latency_ms": 408.08698599903437,
+      "context_chars_at_5": 1899,
       "retrieved": [
         "LEG-POL-001#2",
         "LEG-POL-001#1",
         "IT-POL-002#2",
-        "HR-FAQ-001#1",
-        "LEG-POL-001#3",
         "LEG-POL-001#4",
-        "LEG-POL-001#0",
-        "HR-POL-001#4",
+        "HR-POL-002#4",
+        "LEG-POL-001#3",
         "IT-KB-004#1",
-        "HR-FAQ-001#2"
+        "LEG-POL-001#0",
+        "HR-POL-004#2",
+        "IT-POL-001#3"
       ]
     },
     {
@@ -2126,19 +2129,19 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 26.269493999961924,
-      "context_chars_at_5": 1958,
+      "latency_ms": 258.56923700121115,
+      "context_chars_at_5": 2433,
       "retrieved": [
         "LEG-POL-001#3",
         "OPS-SOP-001#1",
-        "LEG-POL-001#0",
+        "HR-POL-002#3",
+        "HR-FAQ-001#0",
         "HR-HBK-001#2",
-        "IT-POL-002#2",
-        "HR-GDE-001#6",
-        "OPS-SOP-002#0",
+        "LEG-POL-001#1",
+        "IT-POL-001#2",
+        "LEG-POL-001#0",
         "IT-KB-004#1",
-        "HR-POL-001#2",
-        "HR-HBK-001#14"
+        "HR-POL-001#4"
       ]
     },
     {
@@ -2158,19 +2161,19 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 16.378474000021015,
-      "context_chars_at_5": 2091,
+      "latency_ms": 306.31849900055386,
+      "context_chars_at_5": 2188,
       "retrieved": [
         "IT-POL-002#1",
-        "IT-POL-002#3",
         "IT-POL-002#2",
+        "IT-POL-002#3",
         "IT-POL-002#0",
-        "LEG-POL-001#0",
-        "HR-PRC-001#0",
+        "IT-POL-001#2",
         "LEG-POL-001#1",
         "LEG-POL-001#4",
+        "LEG-POL-001#0",
         "LEG-POL-001#2",
-        "IT-POL-001#5"
+        "IT-KB-001#0"
       ]
     },
     {
@@ -2190,19 +2193,19 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 15.317133999815269,
-      "context_chars_at_5": 2091,
+      "latency_ms": 298.01168400081224,
+      "context_chars_at_5": 2095,
       "retrieved": [
         "IT-POL-002#2",
         "IT-POL-002#1",
-        "IT-POL-002#0",
-        "IT-POL-002#3",
-        "LEG-POL-001#0",
-        "LEG-POL-001#1",
-        "LEG-POL-001#3",
+        "IT-POL-001#5",
         "LEG-POL-001#4",
-        "LEG-POL-001#2",
-        "IT-KB-002#0"
+        "IT-POL-002#3",
+        "IT-POL-002#0",
+        "LEG-POL-001#3",
+        "IT-POL-001#3",
+        "LEG-POL-001#0",
+        "IT-POL-001#4"
       ]
     },
     {
@@ -2222,19 +2225,19 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 15.706576999946265,
-      "context_chars_at_5": 2710,
+      "latency_ms": 348.6592400004156,
+      "context_chars_at_5": 2727,
       "retrieved": [
         "IT-GDE-002#0",
         "OPS-GDE-001#1",
-        "HR-HBK-001#14",
-        "OPS-GDE-001#2",
         "HR-HBK-001#5",
-        "HR-HBK-001#17",
+        "HR-HBK-001#14",
+        "OPS-GDE-001#0",
+        "OPS-GDE-001#2",
+        "IT-GDE-002#1",
         "OPS-SOP-001#2",
-        "HR-FAQ-001#1",
-        "HR-GDE-001#6",
-        "HR-GDE-001#2"
+        "HR-HBK-001#17",
+        "HR-POL-002#3"
       ]
     },
     {
@@ -2254,17 +2257,17 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 16.193502000078297,
-      "context_chars_at_5": 2734,
+      "latency_ms": 380.72173000000475,
+      "context_chars_at_5": 2997,
       "retrieved": [
         "IT-GDE-002#1",
         "IT-KB-004#1",
-        "HR-FAQ-001#1",
         "OPS-SOP-001#2",
-        "HR-PRC-001#0",
-        "IT-KB-004#0",
+        "HR-FAQ-001#1",
+        "IT-GDE-002#0",
+        "HR-POL-005#6",
+        "LEG-POL-001#4",
         "HR-GDE-001#6",
-        "HR-POL-001#0",
         "OPS-POL-001#2",
         "OPS-POL-001#0"
       ]
@@ -2286,19 +2289,19 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 16.897786999834352,
-      "context_chars_at_5": 2016,
+      "latency_ms": 258.272687000499,
+      "context_chars_at_5": 2008,
       "retrieved": [
         "IT-GDE-002#1",
-        "IT-POL-001#0",
         "HR-HBK-001#16",
-        "HR-POL-001#1",
         "HR-HBK-001#14",
-        "HR-FAQ-001#0",
+        "IT-GDE-001#1",
+        "HR-HBK-001#1",
         "IT-POL-001#3",
-        "IT-GDE-002#0",
-        "HR-FAQ-001#2",
-        "LEG-POL-001#3"
+        "HR-GDE-001#2",
+        "IT-POL-002#2",
+        "HR-POL-005#6",
+        "IT-POL-001#0"
       ]
     },
     {
@@ -2318,19 +2321,19 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 15.815404000022681,
+      "latency_ms": 337.49566599908576,
       "context_chars_at_5": 2609,
       "retrieved": [
         "IT-KB-002#0",
-        "HR-GDE-001#1",
         "OPS-GDE-001#0",
-        "HR-HBK-001#0",
+        "HR-GDE-001#1",
         "OPS-GDE-001#2",
-        "HR-GDE-001#0",
-        "OPS-SOP-001#2",
-        "OPS-POL-005#0",
+        "HR-HBK-001#0",
+        "OPS-SOP-002#0",
         "IT-GDE-002#0",
-        "OPS-SOP-002#0"
+        "OPS-SOP-001#2",
+        "HR-GDE-001#0",
+        "OPS-GDE-001#1"
       ]
     },
     {
@@ -2350,19 +2353,19 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 16.81815100005224,
-      "context_chars_at_5": 2072,
+      "latency_ms": 309.6320670010755,
+      "context_chars_at_5": 2448,
       "retrieved": [
         "IT-KB-002#0",
         "HR-HBK-001#16",
-        "OPS-SOP-001#0",
-        "HR-POL-001#0",
-        "HR-PRC-001#0",
         "IT-POL-002#2",
+        "OPS-SOP-001#0",
+        "HR-POL-005#5",
+        "HR-POL-001#0",
+        "IT-POL-001#4",
         "OPS-SOP-001#2",
-        "OPS-SOP-002#0",
-        "HR-FAQ-001#0",
-        "HR-FAQ-001#2"
+        "HR-POL-001#4",
+        "OPS-POL-005#1"
       ]
     },
     {
@@ -2382,7 +2385,7 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 18.175893000034193,
+      "latency_ms": 387.5962490001257,
       "context_chars_at_5": 2373,
       "retrieved": [
         "IT-KB-004#1",
@@ -2390,11 +2393,11 @@
         "HR-POL-001#4",
         "LEG-POL-001#2",
         "IT-GDE-002#1",
-        "IT-POL-002#2",
-        "HR-FAQ-001#2",
-        "HR-GDE-001#6",
-        "HR-POL-001#3",
-        "HR-POL-004#2"
+        "IT-GDE-001#2",
+        "HR-GDE-001#3",
+        "IT-POL-001#2",
+        "HR-FAQ-001#0",
+        "IT-KB-003#0"
       ]
     },
     {
@@ -2414,19 +2417,19 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 16.353699999854143,
-      "context_chars_at_5": 2043,
+      "latency_ms": 289.50924200034933,
+      "context_chars_at_5": 2253,
       "retrieved": [
         "IT-KB-004#1",
         "IT-KB-004#0",
+        "HR-HBK-001#6",
         "HR-HBK-001#16",
-        "HR-POL-001#0",
-        "OPS-SOP-001#0",
-        "HR-POL-001#2",
-        "HR-POL-001#1",
         "IT-POL-002#2",
-        "LEG-POL-001#3",
-        "OPS-POL-005#0"
+        "IT-POL-001#1",
+        "OPS-SOP-001#0",
+        "HR-POL-001#0",
+        "OPS-POL-005#0",
+        "HR-POL-001#1"
       ]
     },
     {
@@ -2446,19 +2449,19 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 17.654398999866316,
-      "context_chars_at_5": 2446,
+      "latency_ms": 526.8487989997084,
+      "context_chars_at_5": 2209,
       "retrieved": [
         "OPS-POL-002#1",
+        "HR-POL-005#1",
+        "HR-POL-005#2",
+        "HR-POL-004#1",
+        "OPS-POL-001#5",
         "OPS-POL-002#0",
         "OPS-POL-002#2",
-        "OPS-POL-001#5",
-        "HR-POL-004#1",
-        "OPS-POL-003#2",
         "OPS-POL-001#4",
-        "HR-FAQ-001#1",
-        "HR-POL-005#1",
-        "OPS-POL-003#0"
+        "HR-POL-004#2",
+        "HR-POL-002#5"
       ]
     },
     {
@@ -2478,19 +2481,19 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 16.17611400001806,
-      "context_chars_at_5": 2921,
+      "latency_ms": 318.34748400069657,
+      "context_chars_at_5": 2858,
       "retrieved": [
         "OPS-POL-002#2",
-        "HR-GDE-001#2",
-        "HR-HBK-001#2",
         "HR-FAQ-001#2",
+        "HR-GDE-001#2",
         "HR-GDE-001#0",
         "OPS-SOP-001#1",
-        "HR-GDE-001#5",
+        "IT-GDE-001#2",
+        "LEG-POL-001#3",
         "OPS-POL-002#0",
-        "HR-GDE-001#4",
-        "IT-KB-004#1"
+        "HR-HBK-001#2",
+        "HR-GDE-001#5"
       ]
     },
     {
@@ -2510,19 +2513,19 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 17.641432000118584,
-      "context_chars_at_5": 2482,
+      "latency_ms": 423.70868000034534,
+      "context_chars_at_5": 2493,
       "retrieved": [
         "OPS-POL-005#1",
         "OPS-POL-005#0",
         "OPS-POL-005#2",
+        "HR-HBK-001#3",
         "OPS-POL-001#0",
-        "HR-POL-001#3",
+        "HR-HBK-001#11",
         "HR-POL-004#1",
-        "OPS-POL-003#2",
-        "OPS-POL-001#4",
-        "HR-POL-001#1",
-        "HR-HBK-001#3"
+        "HR-POL-001#3",
+        "OPS-POL-003#4",
+        "HR-POL-001#1"
       ]
     },
     {
@@ -2542,19 +2545,19 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 16.399154999817256,
-      "context_chars_at_5": 2628,
+      "latency_ms": 417.88227599863603,
+      "context_chars_at_5": 2038,
       "retrieved": [
         "OPS-POL-005#2",
+        "IT-POL-001#6",
         "LEG-POL-001#4",
         "OPS-POL-004#2",
-        "OPS-SOP-002#0",
         "OPS-POL-005#0",
-        "IT-POL-001#6",
+        "OPS-SOP-002#0",
+        "IT-POL-001#3",
+        "HR-POL-002#6",
         "OPS-POL-005#1",
-        "OPS-POL-004#1",
-        "HR-POL-005#4",
-        "IT-POL-002#2"
+        "OPS-POL-002#0"
       ]
     },
     {
@@ -2574,19 +2577,19 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 15.686708999965049,
-      "context_chars_at_5": 2684,
+      "latency_ms": 376.7008340000757,
+      "context_chars_at_5": 2864,
       "retrieved": [
         "OPS-SOP-002#0",
         "HR-GDE-001#1",
-        "IT-KB-002#0",
-        "HR-HBK-001#16",
-        "OPS-GDE-001#2",
-        "OPS-SOP-001#2",
         "OPS-GDE-001#0",
-        "HR-GDE-001#0",
-        "HR-POL-001#2",
-        "HR-POL-002#4"
+        "IT-KB-002#0",
+        "OPS-GDE-001#2",
+        "OPS-GDE-001#1",
+        "OPS-SOP-001#2",
+        "IT-GDE-002#0",
+        "HR-HBK-001#16",
+        "HR-HBK-001#0"
       ]
     },
     {
@@ -2606,19 +2609,19 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 25.602488000004087,
-      "context_chars_at_5": 3056,
+      "latency_ms": 286.66286199950264,
+      "context_chars_at_5": 2194,
       "retrieved": [
         "OPS-SOP-002#0",
         "IT-GDE-002#0",
         "HR-HBK-001#17",
+        "HR-POL-001#0",
+        "HR-POL-002#2",
+        "HR-FAQ-001#1",
         "OPS-POL-004#3",
-        "OPS-POL-005#2",
-        "OPS-POL-004#2",
-        "OPS-GDE-001#0",
+        "IT-POL-002#0",
         "LEG-POL-001#0",
-        "OPS-GDE-001#2",
-        "HR-POL-001#0"
+        "OPS-POL-005#2"
       ]
     },
     {
@@ -2638,19 +2641,19 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 28.57120900011978,
-      "context_chars_at_5": 2726,
+      "latency_ms": 297.8295130014885,
+      "context_chars_at_5": 2125,
       "retrieved": [
         "OPS-POL-005#2",
         "OPS-POL-005#0",
         "OPS-POL-005#1",
-        "HR-PRC-001#1",
-        "IT-GDE-002#1",
+        "HR-HBK-001#12",
         "HR-PRC-001#0",
+        "HR-POL-005#7",
         "OPS-SOP-001#2",
-        "HR-POL-001#2",
-        "HR-POL-004#2",
-        "HR-POL-001#3"
+        "HR-PRC-001#1",
+        "IT-POL-001#1",
+        "OPS-POL-002#0"
       ]
     },
     {
@@ -2672,19 +2675,19 @@
         "stale FAQ"
       ],
       "leaked": [],
-      "latency_ms": 15.51566900002399,
-      "context_chars_at_5": 3076,
+      "latency_ms": 289.697864000118,
+      "context_chars_at_5": 2340,
       "retrieved": [
         "HR-POL-001#6",
         "HR-FAQ-001#0",
+        "HR-POL-001#1",
         "HR-HBK-001#7",
         "HR-POL-001#5",
-        "HR-FAQ-001#2",
-        "HR-POL-001#1",
         "HR-HBK-001#6",
+        "HR-POL-001#4",
         "HR-POL-001#3",
-        "HR-HBK-001#2",
-        "HR-FAQ-001#1"
+        "HR-POL-001#2",
+        "HR-FAQ-001#2"
       ]
     },
     {
@@ -2704,19 +2707,19 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 28.26107700002467,
-      "context_chars_at_5": 2009,
+      "latency_ms": 398.65078199909476,
+      "context_chars_at_5": 1998,
       "retrieved": [
         "HR-POL-004#1",
         "HR-HBK-001#15",
         "HR-POL-004#3",
+        "HR-POL-001#3",
         "OPS-POL-001#0",
+        "HR-HBK-001#6",
         "HR-HBK-001#3",
         "HR-POL-004#0",
-        "HR-HBK-001#14",
         "HR-GDE-001#5",
-        "HR-POL-004#2",
-        "HR-HBK-001#6"
+        "HR-HBK-001#14"
       ]
     },
     {
@@ -2736,19 +2739,19 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 19.09506600009081,
-      "context_chars_at_5": 2490,
+      "latency_ms": 418.3515010008705,
+      "context_chars_at_5": 2387,
       "retrieved": [
         "IT-GDE-002#1",
-        "IT-POL-002#0",
         "IT-POL-001#0",
-        "IT-GDE-002#0",
-        "HR-GDE-001#6",
-        "HR-HBK-001#14",
+        "IT-POL-002#0",
+        "HR-POL-001#0",
+        "HR-PRC-001#1",
         "HR-PRC-001#0",
-        "IT-POL-001#6",
-        "OPS-POL-001#0",
-        "HR-POL-001#0"
+        "HR-GDE-001#6",
+        "IT-GDE-002#0",
+        "LEG-POL-001#4",
+        "HR-HBK-001#14"
       ]
     },
     {
@@ -2758,9 +2761,9 @@
       "answerable": true,
       "requires": [],
       "evidence_key": "OPS-SOP-002::الساحة الأمامية بجوار البوابة رقم 2",
-      "evidence_rank": 2,
+      "evidence_rank": 1,
       "recall_at": {
-        "1": 0.0,
+        "1": 1.0,
         "3": 1.0,
         "5": 1.0,
         "10": 1.0
@@ -2768,19 +2771,19 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 17.526747999909276,
+      "latency_ms": 366.1488070010819,
       "context_chars_at_5": 2773,
       "retrieved": [
-        "OPS-GDE-001#2",
         "OPS-SOP-002#0",
+        "OPS-GDE-001#2",
         "OPS-SOP-001#2",
-        "HR-GDE-001#1",
         "OPS-GDE-001#0",
-        "OPS-SOP-001#0",
-        "OPS-POL-001#5",
+        "HR-GDE-001#1",
+        "IT-GDE-002#0",
         "HR-HBK-001#0",
-        "HR-HBK-001#16",
-        "HR-GDE-001#0"
+        "OPS-SOP-001#0",
+        "HR-POL-001#2",
+        "OPS-POL-001#5"
       ]
     },
     {
@@ -2800,19 +2803,19 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 28.895981000005122,
+      "latency_ms": 554.0286590003234,
       "context_chars_at_5": 2209,
       "retrieved": [
         "OPS-POL-005#1",
-        "OPS-POL-003#2",
-        "OPS-POL-005#0",
         "OPS-POL-003#3",
+        "OPS-POL-005#0",
+        "OPS-POL-003#2",
         "OPS-POL-005#2",
-        "HR-POL-002#5",
-        "OPS-POL-001#4",
-        "HR-FAQ-001#1",
-        "OPS-POL-003#4",
-        "OPS-POL-003#0"
+        "OPS-POL-002#0",
+        "OPS-SOP-002#0",
+        "IT-GDE-001#3",
+        "HR-POL-004#2",
+        "HR-HBK-001#10"
       ]
     },
     {
@@ -2832,19 +2835,19 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 28.66643400011526,
-      "context_chars_at_5": 1978,
+      "latency_ms": 436.0272089998034,
+      "context_chars_at_5": 1981,
       "retrieved": [
         "OPS-POL-005#1",
+        "OPS-POL-003#4",
+        "HR-POL-004#1",
         "OPS-POL-005#0",
         "OPS-POL-003#2",
-        "OPS-POL-003#4",
+        "HR-HBK-001#3",
+        "HR-POL-002#1",
         "OPS-POL-001#4",
-        "OPS-POL-003#0",
-        "HR-POL-004#1",
-        "OPS-SOP-001#2",
-        "OPS-POL-001#0",
-        "HR-FAQ-001#0"
+        "HR-POL-001#3",
+        "HR-PRC-001#1"
       ]
     },
     {
@@ -2864,18 +2867,18 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 27.71780100010801,
-      "context_chars_at_5": 2026,
+      "latency_ms": 430.73913599982916,
+      "context_chars_at_5": 2529,
       "retrieved": [
         "LEG-POL-001#2",
-        "LEG-POL-001#1",
         "LEG-POL-001#4",
+        "LEG-POL-001#1",
         "HR-GDE-001#5",
+        "IT-POL-001#3",
         "LEG-POL-001#3",
         "LEG-POL-001#0",
-        "IT-POL-002#2",
+        "HR-FAQ-001#0",
         "HR-FAQ-001#2",
-        "IT-POL-001#4",
         "HR-FAQ-001#1"
       ]
     },
@@ -2898,19 +2901,19 @@
         "superseded version 1.0"
       ],
       "leaked": [],
-      "latency_ms": 15.894316999947478,
-      "context_chars_at_5": 2468,
+      "latency_ms": 316.44199900074454,
+      "context_chars_at_5": 2654,
       "retrieved": [
         "OPS-POL-001#4",
         "OPS-POL-001#5",
-        "OPS-POL-003#2",
         "OPS-POL-001#0",
-        "HR-POL-002#4",
-        "HR-FAQ-001#1",
-        "HR-HBK-001#8",
-        "HR-POL-001#5",
+        "OPS-POL-003#2",
+        "OPS-POL-005#2",
+        "HR-HBK-001#10",
         "HR-POL-002#5",
-        "HR-POL-001#6"
+        "HR-POL-001#4",
+        "HR-FAQ-001#1",
+        "HR-POL-002#4"
       ]
     },
     {
@@ -2930,19 +2933,19 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 19.24691499993969,
-      "context_chars_at_5": 2104,
+      "latency_ms": 274.3316970008891,
+      "context_chars_at_5": 3011,
       "retrieved": [
         "IT-POL-001#6",
         "IT-GDE-002#1",
         "LEG-POL-001#4",
-        "HR-HBK-001#14",
-        "HR-HBK-001#16",
-        "OPS-POL-005#2",
-        "OPS-POL-004#2",
-        "IT-POL-001#4",
         "IT-POL-001#3",
-        "HR-POL-002#6"
+        "OPS-POL-005#2",
+        "HR-HBK-001#16",
+        "HR-HBK-001#14",
+        "HR-POL-002#6",
+        "OPS-POL-004#2",
+        "IT-POL-002#2"
       ]
     },
     {
@@ -2962,19 +2965,19 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 15.218517999983305,
-      "context_chars_at_5": 2563,
+      "latency_ms": 293.8583710001694,
+      "context_chars_at_5": 2654,
       "retrieved": [
-        "HR-POL-002#1",
         "HR-FAQ-001#2",
-        "HR-POL-002#0",
+        "HR-POL-002#1",
+        "HR-HBK-001#2",
         "HR-POL-002#3",
+        "HR-POL-002#0",
+        "HR-GDE-001#6",
+        "HR-FAQ-001#0",
         "HR-POL-002#2",
         "HR-POL-002#5",
-        "HR-POL-004#2",
-        "HR-POL-002#4",
-        "HR-HBK-001#2",
-        "HR-FAQ-001#0"
+        "HR-POL-002#6"
       ]
     },
     {
@@ -2996,19 +2999,19 @@
         "superseded version 1.0"
       ],
       "leaked": [],
-      "latency_ms": 16.029855000169846,
-      "context_chars_at_5": 2209,
+      "latency_ms": 292.288369999369,
+      "context_chars_at_5": 2374,
       "retrieved": [
         "IT-POL-001#2",
         "IT-POL-001#0",
         "IT-KB-001#1",
+        "LEG-POL-001#1",
         "IT-KB-001#0",
-        "IT-GDE-001#1",
-        "IT-POL-001#3",
         "HR-HBK-001#14",
-        "IT-KB-004#1",
-        "IT-POL-001#1",
-        "HR-POL-004#3"
+        "IT-POL-001#3",
+        "HR-POL-005#0",
+        "OPS-POL-005#2",
+        "IT-GDE-001#1"
       ]
     },
     {
@@ -3028,19 +3031,19 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 16.051335999918592,
-      "context_chars_at_5": 2749,
+      "latency_ms": 371.79988200114167,
+      "context_chars_at_5": 2812,
       "retrieved": [
         "HR-HBK-001#11",
         "HR-HBK-001#3",
-        "HR-POL-001#3",
         "HR-FAQ-001#2",
-        "HR-POL-001#5",
-        "OPS-POL-005#0",
-        "OPS-POL-005#2",
+        "HR-POL-001#3",
         "HR-POL-004#1",
-        "OPS-POL-001#0",
-        "HR-POL-001#1"
+        "HR-POL-001#5",
+        "OPS-POL-005#1",
+        "HR-HBK-001#4",
+        "HR-GDE-001#5",
+        "OPS-POL-001#0"
       ]
     },
     {
@@ -3060,19 +3063,19 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 24.795773000050758,
-      "context_chars_at_5": 2177,
+      "latency_ms": 1062.8721989996848,
+      "context_chars_at_5": 2879,
       "retrieved": [
         "OPS-POL-001#0",
         "OPS-POL-001#3",
         "OPS-POL-001#5",
         "OPS-POL-001#4",
+        "HR-FAQ-001#2",
+        "OPS-POL-005#1",
+        "HR-POL-001#1",
         "OPS-POL-001#2",
         "HR-POL-001#3",
-        "OPS-POL-005#1",
-        "HR-POL-004#1",
-        "OPS-POL-001#1",
-        "HR-HBK-001#3"
+        "HR-POL-001#6"
       ]
     },
     {
@@ -3092,19 +3095,19 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 17.63913800004957,
-      "context_chars_at_5": 1558,
+      "latency_ms": 639.4608690006862,
+      "context_chars_at_5": 2365,
       "retrieved": [
-        "LEG-POL-001#4",
         "IT-POL-001#6",
-        "IT-POL-001#4",
-        "LEG-POL-001#2",
-        "HR-HBK-001#14",
-        "LEG-POL-001#1",
+        "LEG-POL-001#4",
         "IT-POL-002#2",
+        "IT-GDE-002#1",
+        "HR-HBK-001#14",
         "IT-POL-001#3",
-        "HR-GDE-001#5",
-        "LEG-POL-001#3"
+        "IT-POL-001#4",
+        "IT-GDE-001#1",
+        "IT-KB-004#1",
+        "HR-POL-005#6"
       ]
     },
     {
@@ -3114,9 +3117,9 @@
       "answerable": true,
       "requires": [],
       "evidence_key": "HR-GDE-001::Security awareness training, within 14 days of joining. && HR-POL-002::have completed their 90-day probation period && IT-KB-004::لا تُمنح صلاحيات الوصول إلى بيئات العملاء إلا بعد إكمال تدريب التوعية بالأمن السيبراني",
-      "evidence_rank": 1,
+      "evidence_rank": 2,
       "recall_at": {
-        "1": 0.3333333333333333,
+        "1": 0.0,
         "3": 0.6666666666666666,
         "5": 0.6666666666666666,
         "10": 0.6666666666666666
@@ -3124,18 +3127,18 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 18.023554000137665,
-      "context_chars_at_5": 3043,
+      "latency_ms": 533.7162270006957,
+      "context_chars_at_5": 3217,
       "retrieved": [
-        "IT-KB-004#1",
         "HR-FAQ-001#2",
+        "IT-KB-004#1",
         "HR-POL-002#1",
         "HR-POL-002#0",
-        "HR-POL-002#3",
-        "HR-POL-002#5",
-        "HR-POL-002#4",
-        "HR-POL-002#2",
+        "HR-POL-002#6",
         "IT-KB-004#0",
+        "HR-POL-002#3",
+        "HR-POL-002#2",
+        "HR-POL-002#5",
         "HR-POL-001#3"
       ]
     },
@@ -3146,9 +3149,9 @@
       "answerable": true,
       "requires": [],
       "evidence_key": "OPS-POL-003::An itemised receipt is required for every expense above SAR 100. && OPS-POL-003::Client entertainment always requires director approval. && OPS-POL-003::Up to SAR 250 per person",
-      "evidence_rank": 1,
+      "evidence_rank": 2,
       "recall_at": {
-        "1": 0.3333333333333333,
+        "1": 0.0,
         "3": 0.6666666666666666,
         "5": 1.0,
         "10": 1.0
@@ -3156,19 +3159,19 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 16.34383999999045,
-      "context_chars_at_5": 1888,
+      "latency_ms": 780.0879950009403,
+      "context_chars_at_5": 2527,
       "retrieved": [
-        "OPS-POL-003#2",
         "OPS-POL-001#4",
-        "OPS-POL-003#3",
-        "OPS-POL-003#0",
+        "OPS-POL-003#2",
         "OPS-POL-003#1",
+        "HR-POL-004#2",
+        "OPS-POL-003#3",
         "HR-POL-005#1",
         "OPS-POL-001#5",
-        "HR-POL-002#5",
-        "OPS-POL-003#4",
-        "HR-POL-005#2"
+        "OPS-POL-002#1",
+        "OPS-POL-003#0",
+        "LEG-POL-001#3"
       ]
     },
     {
@@ -3190,19 +3193,19 @@
         "superseded version 1.0"
       ],
       "leaked": [],
-      "latency_ms": 15.83790500012583,
-      "context_chars_at_5": 2468,
+      "latency_ms": 434.5037660004891,
+      "context_chars_at_5": 2194,
       "retrieved": [
         "OPS-POL-001#4",
         "OPS-POL-001#5",
+        "HR-FAQ-001#1",
+        "OPS-POL-003#2",
         "HR-POL-002#4",
         "OPS-POL-001#0",
-        "OPS-POL-003#2",
+        "OPS-POL-001#2",
+        "HR-POL-001#4",
         "HR-POL-001#5",
-        "HR-GDE-001#1",
-        "HR-FAQ-001#1",
-        "HR-HBK-001#8",
-        "HR-POL-001#6"
+        "HR-HBK-001#8"
       ]
     },
     {
@@ -3219,25 +3222,25 @@
         "5": 1.0,
         "10": 1.0
       },
-      "distractor_rank": 3,
+      "distractor_rank": 2,
       "distractor_reasons": [
         "superseded version 1.0",
         "stale handbook summary"
       ],
       "leaked": [],
-      "latency_ms": 18.069411999931617,
-      "context_chars_at_5": 2169,
+      "latency_ms": 391.8327359988325,
+      "context_chars_at_5": 1960,
       "retrieved": [
         "HR-POL-001#3",
-        "HR-POL-001#1",
         "HR-HBK-001#6",
-        "HR-POL-001#5",
-        "HR-POL-001#6",
-        "HR-FAQ-001#0",
-        "HR-POL-001#4",
-        "HR-POL-001#2",
+        "HR-POL-001#1",
         "HR-HBK-001#3",
-        "HR-FAQ-001#1"
+        "HR-POL-001#5",
+        "HR-FAQ-001#0",
+        "HR-HBK-001#11",
+        "HR-POL-001#6",
+        "HR-POL-001#2",
+        "HR-HBK-001#4"
       ]
     },
     {
@@ -3260,19 +3263,19 @@
         "superseded KB revision"
       ],
       "leaked": [],
-      "latency_ms": 15.796800000089206,
+      "latency_ms": 410.64866600027017,
       "context_chars_at_5": 2643,
       "retrieved": [
         "IT-POL-001#2",
         "IT-POL-001#0",
         "IT-KB-001#1",
-        "IT-KB-001#0",
         "IT-KB-004#1",
+        "IT-KB-001#0",
         "HR-FAQ-001#2",
-        "HR-HBK-001#14",
-        "LEG-POL-001#3",
-        "IT-POL-001#3",
-        "HR-HBK-001#2"
+        "HR-GDE-001#6",
+        "OPS-POL-005#2",
+        "HR-HBK-001#2",
+        "HR-POL-001#1"
       ]
     },
     {
@@ -3292,19 +3295,19 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 16.87820099982673,
-      "context_chars_at_5": 1858,
+      "latency_ms": 343.58038199934526,
+      "context_chars_at_5": 2181,
       "retrieved": [
         "OPS-POL-001#3",
         "OPS-POL-001#0",
-        "OPS-POL-001#2",
-        "OPS-POL-001#1",
-        "OPS-POL-003#2",
-        "OPS-POL-001#5",
-        "OPS-POL-003#3",
+        "HR-POL-001#6",
+        "HR-POL-001#1",
         "OPS-POL-005#1",
+        "OPS-POL-001#2",
         "OPS-POL-005#0",
-        "OPS-POL-001#4"
+        "OPS-POL-001#1",
+        "HR-POL-004#1",
+        "HR-HBK-001#3"
       ]
     },
     {
@@ -3326,19 +3329,19 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 17.904181000176322,
-      "context_chars_at_5": 2052,
+      "latency_ms": 396.0994799999753,
+      "context_chars_at_5": 2564,
       "retrieved": [
-        "OPS-POL-001#4",
         "OPS-POL-001#0",
-        "HR-POL-002#5",
-        "OPS-POL-003#2",
-        "HR-POL-001#1",
+        "OPS-POL-001#4",
+        "OPS-SOP-001#1",
         "OPS-POL-001#5",
-        "HR-FAQ-001#1",
-        "HR-FAQ-001#2",
-        "HR-POL-002#4",
-        "HR-POL-001#6"
+        "OPS-POL-002#2",
+        "OPS-POL-003#2",
+        "OPS-POL-001#2",
+        "HR-POL-001#1",
+        "HR-FAQ-001#0",
+        "OPS-POL-005#0"
       ]
     },
     {
@@ -3360,19 +3363,19 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 17.17802500002108,
-      "context_chars_at_5": 3097,
+      "latency_ms": 353.385440999773,
+      "context_chars_at_5": 2265,
       "retrieved": [
+        "HR-FAQ-001#0",
         "HR-POL-001#6",
         "HR-POL-001#1",
-        "HR-FAQ-001#0",
+        "HR-HBK-001#7",
+        "HR-POL-001#0",
         "HR-POL-001#5",
+        "HR-HBK-001#6",
         "HR-FAQ-001#2",
         "HR-POL-001#3",
-        "HR-HBK-001#7",
-        "HR-POL-001#4",
-        "HR-POL-002#0",
-        "HR-HBK-001#8"
+        "HR-POL-001#4"
       ]
     },
     {
@@ -3395,19 +3398,19 @@
         "stale handbook summary"
       ],
       "leaked": [],
-      "latency_ms": 15.235581000069942,
-      "context_chars_at_5": 2583,
+      "latency_ms": 417.8128879993892,
+      "context_chars_at_5": 3046,
       "retrieved": [
         "HR-FAQ-001#0",
         "HR-HBK-001#6",
-        "HR-HBK-001#7",
+        "HR-POL-001#6",
         "HR-POL-001#3",
         "HR-POL-001#4",
-        "HR-POL-002#2",
         "HR-POL-001#1",
-        "HR-POL-001#6",
+        "HR-HBK-001#7",
         "HR-FAQ-001#2",
-        "HR-HBK-001#16"
+        "HR-POL-002#2",
+        "HR-POL-001#5"
       ]
     },
     {
@@ -3417,31 +3420,31 @@
       "answerable": true,
       "requires": [],
       "evidence_key": "HR-POL-001::G1 إلى G4 | 25 يوماً",
-      "evidence_rank": 2,
+      "evidence_rank": 1,
       "recall_at": {
-        "1": 0.0,
+        "1": 1.0,
         "3": 1.0,
         "5": 1.0,
         "10": 1.0
       },
-      "distractor_rank": 1,
+      "distractor_rank": 2,
       "distractor_reasons": [
         "stale handbook summary"
       ],
       "leaked": [],
-      "latency_ms": 15.103325000154655,
-      "context_chars_at_5": 2402,
+      "latency_ms": 501.9410920012888,
+      "context_chars_at_5": 2603,
       "retrieved": [
-        "HR-HBK-001#6",
         "HR-POL-001#3",
+        "HR-HBK-001#6",
         "HR-POL-001#1",
         "HR-FAQ-001#0",
-        "HR-HBK-001#4",
+        "HR-HBK-001#3",
         "HR-POL-001#6",
         "HR-POL-001#4",
+        "HR-POL-004#1",
         "HR-POL-001#5",
-        "HR-FAQ-001#2",
-        "HR-HBK-001#7"
+        "HR-FAQ-001#2"
       ]
     },
     {
@@ -3463,19 +3466,19 @@
         "stale FAQ"
       ],
       "leaked": [],
-      "latency_ms": 15.323274999900605,
-      "context_chars_at_5": 3076,
+      "latency_ms": 352.2481189993414,
+      "context_chars_at_5": 2340,
       "retrieved": [
         "HR-POL-001#6",
         "HR-FAQ-001#0",
+        "HR-POL-001#1",
         "HR-HBK-001#7",
         "HR-POL-001#5",
-        "HR-FAQ-001#2",
-        "HR-POL-001#1",
-        "HR-POL-002#2",
+        "HR-POL-001#4",
+        "HR-HBK-001#6",
         "HR-POL-001#3",
-        "HR-HBK-001#2",
-        "HR-HBK-001#6"
+        "HR-POL-002#2",
+        "HR-HBK-001#5"
       ]
     },
     {
@@ -3495,19 +3498,19 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 18.224233999944772,
-      "context_chars_at_5": 2224,
+      "latency_ms": 405.4160750001756,
+      "context_chars_at_5": 2156,
       "retrieved": [
         "OPS-MTX-001#1",
         "OPS-POL-002#1",
-        "OPS-POL-002#0",
-        "OPS-POL-002#2",
-        "HR-POL-005#2",
         "HR-POL-005#1",
+        "OPS-POL-002#2",
+        "OPS-POL-002#0",
+        "HR-POL-005#2",
+        "HR-POL-004#2",
+        "HR-POL-004#1",
         "OPS-POL-001#2",
-        "HR-FAQ-001#1",
-        "HR-HBK-001#15",
-        "HR-POL-004#1"
+        "OPS-POL-005#1"
       ]
     },
     {
@@ -3527,19 +3530,19 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 16.363520999902903,
+      "latency_ms": 30.940040998757468,
       "context_chars_at_5": 2179,
       "retrieved": [
         "OPS-POL-002#1",
         "OPS-POL-002#0",
+        "HR-POL-005#1",
         "OPS-POL-002#2",
         "HR-POL-005#2",
-        "HR-POL-005#1",
-        "OPS-POL-001#2",
-        "HR-FAQ-001#1",
-        "HR-HBK-001#15",
+        "HR-POL-004#2",
         "HR-POL-004#1",
-        "OPS-POL-003#0"
+        "OPS-POL-001#2",
+        "OPS-POL-005#1",
+        "HR-POL-005#0"
       ]
     },
     {
@@ -3553,25 +3556,25 @@
       "recall_at": {
         "1": 0.5,
         "3": 0.5,
-        "5": 0.5,
-        "10": 0.5
+        "5": 1.0,
+        "10": 1.0
       },
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 27.840603999948144,
-      "context_chars_at_5": 2347,
+      "latency_ms": 446.7623750006169,
+      "context_chars_at_5": 2251,
       "retrieved": [
         "OPS-MTX-001#1",
-        "HR-POL-005#2",
-        "OPS-POL-005#0",
-        "OPS-POL-003#1",
         "OPS-POL-001#5",
-        "OPS-POL-001#0",
-        "OPS-POL-002#0",
-        "OPS-SOP-001#0",
-        "OPS-POL-001#1",
-        "HR-HBK-001#3"
+        "HR-POL-005#2",
+        "OPS-POL-002#1",
+        "OPS-POL-001#4",
+        "OPS-POL-005#0",
+        "HR-HBK-001#3",
+        "OPS-POL-003#1",
+        "HR-POL-004#1",
+        "HR-GDE-001#0"
       ]
     },
     {
@@ -3593,19 +3596,19 @@
         "restricted to hr_managers"
       ],
       "leaked": [],
-      "latency_ms": 15.214793000041027,
-      "context_chars_at_5": 2249,
+      "latency_ms": 351.89113799970073,
+      "context_chars_at_5": 2280,
       "retrieved": [
         "HR-HBK-001#3",
-        "HR-POL-001#3",
-        "HR-POL-004#1",
         "HR-HBK-001#11",
         "HR-FAQ-001#1",
+        "HR-POL-001#3",
+        "OPS-POL-005#1",
         "HR-HBK-001#6",
-        "HR-HBK-001#10",
-        "HR-POL-001#1",
-        "HR-HBK-001#9",
-        "HR-HBK-001#4"
+        "OPS-POL-001#3",
+        "HR-POL-004#1",
+        "OPS-POL-001#0",
+        "HR-HBK-001#10"
       ]
     },
     {
@@ -3625,19 +3628,19 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 31.624730999965323,
-      "context_chars_at_5": 1840,
+      "latency_ms": 322.09994699951494,
+      "context_chars_at_5": 1958,
       "retrieved": [
         "HR-POL-003#1",
-        "HR-POL-003#3",
         "HR-HBK-001#3",
-        "HR-POL-001#3",
         "HR-POL-003#2",
-        "HR-POL-004#1",
-        "HR-POL-003#4",
-        "HR-POL-001#1",
+        "HR-POL-003#3",
+        "HR-HBK-001#11",
+        "HR-POL-001#3",
+        "HR-HBK-001#10",
         "HR-FAQ-001#1",
-        "HR-HBK-001#10"
+        "HR-HBK-001#6",
+        "HR-POL-004#1"
       ]
     },
     {
@@ -3659,19 +3662,19 @@
         "restricted to hr_managers"
       ],
       "leaked": [],
-      "latency_ms": 15.702625999892916,
-      "context_chars_at_5": 1612,
+      "latency_ms": 386.1271839996334,
+      "context_chars_at_5": 1876,
       "retrieved": [
         "HR-HBK-001#10",
-        "HR-POL-002#5",
-        "OPS-POL-001#4",
         "HR-FAQ-001#1",
-        "HR-POL-001#2",
-        "HR-POL-001#3",
-        "HR-HBK-001#3",
-        "HR-HBK-001#9",
+        "OPS-POL-001#4",
+        "HR-POL-002#5",
         "HR-HBK-001#11",
-        "OPS-GDE-001#2"
+        "HR-POL-001#2",
+        "HR-PRC-001#1",
+        "HR-HBK-001#9",
+        "HR-HBK-001#3",
+        "HR-POL-001#3"
       ]
     },
     {
@@ -3693,19 +3696,19 @@
         "restricted to hr_managers"
       ],
       "leaked": [],
-      "latency_ms": 27.801233000218417,
-      "context_chars_at_5": 2183,
+      "latency_ms": 340.85588800007827,
+      "context_chars_at_5": 2023,
       "retrieved": [
         "HR-POL-004#1",
-        "HR-POL-001#3",
         "HR-HBK-001#3",
-        "HR-POL-001#1",
-        "OPS-POL-001#0",
-        "HR-FAQ-001#1",
+        "HR-POL-001#3",
         "HR-HBK-001#6",
+        "HR-POL-001#1",
+        "HR-HBK-001#4",
+        "OPS-POL-001#0",
         "HR-PRC-001#1",
         "OPS-POL-005#1",
-        "HR-POL-001#2"
+        "HR-HBK-001#11"
       ]
     },
     {
@@ -3727,19 +3730,19 @@
         "restricted to it_admins"
       ],
       "leaked": [],
-      "latency_ms": 26.18616699987797,
-      "context_chars_at_5": 2521,
+      "latency_ms": 321.5013210010511,
+      "context_chars_at_5": 2017,
       "retrieved": [
         "IT-POL-002#0",
+        "IT-POL-002#1",
+        "IT-POL-001#1",
+        "HR-PRC-001#0",
         "IT-KB-004#1",
+        "IT-POL-001#6",
+        "OPS-POL-003#0",
+        "HR-POL-001#0",
         "IT-GDE-002#1",
-        "IT-GDE-001#3",
-        "IT-POL-002#2",
-        "IT-KB-004#0",
-        "HR-HBK-001#14",
-        "OPS-SOP-001#0",
-        "IT-POL-001#0",
-        "HR-POL-004#2"
+        "HR-POL-004#0"
       ]
     },
     {
@@ -3759,19 +3762,19 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 16.685332999941238,
-      "context_chars_at_5": 1621,
+      "latency_ms": 26.991794000423397,
+      "context_chars_at_5": 1708,
       "retrieved": [
         "IT-POL-003#1",
         "IT-POL-003#3",
+        "IT-POL-002#0",
         "IT-POL-003#4",
         "IT-POL-003#0",
         "IT-RUN-001#1",
         "IT-POL-003#2",
+        "IT-POL-002#1",
         "IT-RUN-001#0",
-        "IT-POL-002#0",
-        "IT-KB-004#1",
-        "IT-GDE-002#1"
+        "HR-PRC-001#0"
       ]
     },
     {
@@ -3793,19 +3796,19 @@
         "restricted to it_admins"
       ],
       "leaked": [],
-      "latency_ms": 15.88996100008444,
-      "context_chars_at_5": 2674,
+      "latency_ms": 405.01529700122774,
+      "context_chars_at_5": 2552,
       "retrieved": [
-        "IT-KB-001#0",
-        "IT-POL-001#2",
-        "IT-KB-001#1",
         "IT-POL-002#2",
+        "HR-HBK-001#5",
+        "OPS-POL-005#1",
+        "IT-KB-001#0",
+        "OPS-POL-005#0",
+        "IT-KB-002#0",
+        "IT-POL-001#2",
+        "HR-GDE-001#0",
         "IT-KB-004#1",
-        "IT-POL-001#0",
-        "LEG-POL-001#0",
-        "IT-POL-001#3",
-        "HR-HBK-001#14",
-        "IT-KB-004#0"
+        "IT-KB-001#1"
       ]
     },
     {
@@ -3827,19 +3830,19 @@
         "restricted to executives"
       ],
       "leaked": [],
-      "latency_ms": 26.6174990001673,
-      "context_chars_at_5": 2145,
+      "latency_ms": 316.4529380010208,
+      "context_chars_at_5": 2408,
       "retrieved": [
         "OPS-POL-004#1",
-        "HR-POL-005#4",
         "OPS-SOP-002#0",
-        "HR-GDE-001#6",
         "HR-PRC-001#0",
+        "IT-GDE-002#1",
+        "HR-POL-001#0",
+        "HR-POL-002#5",
+        "HR-PRC-001#1",
+        "HR-POL-005#4",
         "HR-POL-004#0",
-        "OPS-SOP-001#0",
-        "HR-HBK-001#13",
-        "IT-POL-002#0",
-        "HR-POL-002#3"
+        "IT-POL-002#0"
       ]
     },
     {
@@ -3859,18 +3862,18 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 15.951131000065288,
-      "context_chars_at_5": 1675,
+      "latency_ms": 32.67354099989461,
+      "context_chars_at_5": 2227,
       "retrieved": [
         "OPS-PLN-001#1",
-        "OPS-PLN-001#3",
         "OPS-POL-004#1",
-        "HR-POL-005#4",
-        "OPS-PLN-001#2",
-        "OPS-SOP-002#0",
+        "OPS-PLN-001#3",
         "OPS-PLN-001#0",
-        "HR-GDE-001#6",
+        "IT-GDE-002#1",
         "HR-PRC-001#0",
+        "HR-PRC-001#1",
+        "OPS-SOP-002#0",
+        "HR-POL-001#0",
         "HR-POL-004#0"
       ]
     },
@@ -3891,19 +3894,19 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 18.0371629999172,
-      "context_chars_at_5": 1930,
+      "latency_ms": 465.9602299998369,
+      "context_chars_at_5": 2054,
       "retrieved": [
         "IT-SOP-001#4",
-        "IT-SOP-001#2",
-        "IT-SOP-001#1",
-        "IT-POL-001#6",
-        "IT-SOP-001#5",
         "LEG-POL-001#4",
+        "IT-POL-001#6",
+        "IT-SOP-001#2",
+        "OPS-POL-005#2",
         "IT-SOP-001#0",
+        "IT-SOP-001#1",
         "OPS-POL-004#2",
-        "HR-HBK-001#14",
-        "IT-SOP-001#3"
+        "IT-SOP-001#5",
+        "HR-HBK-001#14"
       ]
     },
     {
@@ -3923,19 +3926,19 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 15.23264599995855,
-      "context_chars_at_5": 1955,
+      "latency_ms": 443.9202360008494,
+      "context_chars_at_5": 2164,
       "retrieved": [
-        "HR-HBK-001#0",
-        "IT-POL-001#1",
-        "OPS-GDE-001#0",
         "OPS-POL-004#0",
-        "HR-HBK-001#8",
-        "IT-GDE-001#2",
+        "HR-HBK-001#0",
+        "HR-POL-005#2",
+        "IT-POL-001#1",
+        "HR-POL-005#0",
         "OPS-POL-003#0",
-        "IT-GDE-001#0",
-        "HR-HBK-001#3",
-        "HR-POL-005#0"
+        "OPS-GDE-001#0",
+        "OPS-POL-004#2",
+        "HR-HBK-001#11",
+        "HR-HBK-001#3"
       ]
     },
     {
@@ -3955,19 +3958,19 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 16.554534000079002,
-      "context_chars_at_5": 2312,
+      "latency_ms": 313.8094779988023,
+      "context_chars_at_5": 1890,
       "retrieved": [
-        "OPS-GDE-001#0",
-        "HR-HBK-001#0",
-        "IT-GDE-001#2",
         "IT-GDE-001#0",
-        "HR-HBK-001#3",
+        "OPS-POL-002#0",
+        "HR-PRC-001#0",
+        "OPS-GDE-001#0",
+        "OPS-POL-002#1",
+        "HR-HBK-001#0",
+        "IT-POL-002#0",
         "HR-POL-005#0",
-        "HR-HBK-001#8",
-        "HR-HBK-001#15",
-        "HR-HBK-001#17",
-        "OPS-POL-004#0"
+        "IT-POL-001#1",
+        "IT-GDE-001#2"
       ]
     },
     {
@@ -3987,19 +3990,19 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 15.975659999867275,
-      "context_chars_at_5": 1727,
+      "latency_ms": 321.2724579989299,
+      "context_chars_at_5": 1908,
       "retrieved": [
-        "HR-POL-001#2",
         "HR-HBK-001#7",
-        "HR-POL-001#6",
-        "OPS-POL-004#0",
-        "HR-POL-001#0",
+        "HR-POL-001#2",
         "OPS-GDE-001#2",
+        "HR-HBK-001#11",
         "HR-POL-002#0",
-        "HR-FAQ-001#0",
-        "HR-POL-004#0",
-        "HR-FAQ-001#2"
+        "HR-POL-004#2",
+        "HR-POL-001#6",
+        "OPS-POL-005#0",
+        "HR-POL-002#5",
+        "HR-FAQ-001#0"
       ]
     },
     {
@@ -4019,19 +4022,19 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 15.631953999900361,
-      "context_chars_at_5": 2791,
+      "latency_ms": 434.2936020002526,
+      "context_chars_at_5": 2583,
       "retrieved": [
         "HR-POL-001#3",
-        "HR-HBK-001#7",
-        "HR-HBK-001#6",
         "HR-FAQ-001#0",
-        "HR-POL-001#6",
-        "HR-POL-001#5",
+        "HR-HBK-001#6",
         "HR-POL-001#4",
+        "HR-HBK-001#7",
+        "HR-POL-001#6",
+        "HR-POL-001#1",
         "HR-POL-001#2",
         "HR-HBK-001#16",
-        "HR-FAQ-001#2"
+        "HR-POL-001#5"
       ]
     },
     {
@@ -4051,19 +4054,19 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 16.307690000076036,
-      "context_chars_at_5": 2207,
+      "latency_ms": 323.5248889996001,
+      "context_chars_at_5": 1486,
       "retrieved": [
         "HR-POL-001#2",
         "HR-POL-002#5",
         "HR-POL-002#0",
-        "HR-POL-001#0",
-        "HR-FAQ-001#0",
-        "OPS-POL-005#0",
-        "HR-POL-001#3",
         "HR-POL-002#2",
-        "HR-POL-001#5",
-        "HR-POL-001#6"
+        "HR-POL-001#0",
+        "HR-POL-002#1",
+        "OPS-POL-005#0",
+        "HR-POL-004#2",
+        "HR-POL-002#6",
+        "HR-POL-001#3"
       ]
     },
     {
@@ -4083,19 +4086,19 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 26.6080899998542,
-      "context_chars_at_5": 1792,
+      "latency_ms": 382.6675239997712,
+      "context_chars_at_5": 2296,
       "retrieved": [
         "IT-GDE-001#4",
+        "IT-GDE-001#2",
+        "HR-POL-002#6",
         "IT-GDE-001#1",
-        "HR-HBK-001#14",
-        "IT-GDE-001#0",
+        "OPS-POL-005#2",
         "IT-KB-001#0",
-        "IT-GDE-001#3",
-        "HR-GDE-001#0",
-        "HR-HBK-001#17",
-        "HR-GDE-001#2",
-        "OPS-SOP-001#1"
+        "HR-HBK-001#14",
+        "IT-KB-001#1",
+        "IT-POL-001#2",
+        "IT-GDE-001#0"
       ]
     },
     {
@@ -4115,19 +4118,19 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 16.422367000132,
-      "context_chars_at_5": 1895,
+      "latency_ms": 383.8607220004633,
+      "context_chars_at_5": 2562,
       "retrieved": [
         "HR-POL-001#6",
-        "HR-HBK-001#8",
-        "HR-POL-001#5",
-        "HR-GDE-001#1",
-        "HR-POL-001#2",
         "HR-FAQ-001#0",
-        "OPS-GDE-001#2",
+        "HR-HBK-001#7",
+        "HR-POL-001#5",
         "HR-POL-001#3",
-        "HR-POL-002#4",
-        "OPS-GDE-001#1"
+        "HR-HBK-001#8",
+        "HR-GDE-001#1",
+        "HR-HBK-001#5",
+        "HR-HBK-001#2",
+        "HR-HBK-001#6"
       ]
     },
     {
@@ -4147,19 +4150,19 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 16.69018000006872,
-      "context_chars_at_5": 1882,
+      "latency_ms": 436.04289699942456,
+      "context_chars_at_5": 1761,
       "retrieved": [
         "OPS-POL-003#2",
+        "HR-POL-001#1",
         "OPS-POL-003#3",
         "OPS-POL-003#0",
-        "OPS-POL-003#1",
-        "OPS-POL-003#4",
-        "HR-POL-002#5",
-        "HR-FAQ-001#0",
+        "OPS-GDE-001#2",
+        "HR-POL-001#5",
         "HR-HBK-001#11",
-        "OPS-POL-001#4",
-        "HR-POL-004#1"
+        "OPS-POL-003#4",
+        "HR-POL-005#5",
+        "OPS-POL-005#1"
       ]
     },
     {
@@ -4179,19 +4182,19 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 15.910559000076319,
-      "context_chars_at_5": 2225,
+      "latency_ms": 471.6602119988238,
+      "context_chars_at_5": 2263,
       "retrieved": [
         "OPS-POL-001#4",
-        "HR-POL-002#5",
-        "HR-FAQ-001#1",
         "OPS-POL-003#2",
         "OPS-POL-001#0",
-        "OPS-POL-003#0",
-        "OPS-GDE-001#2",
-        "HR-POL-001#6",
-        "HR-POL-001#3",
-        "HR-HBK-001#5"
+        "OPS-POL-005#1",
+        "HR-FAQ-001#1",
+        "HR-POL-002#5",
+        "OPS-POL-001#2",
+        "HR-HBK-001#5",
+        "IT-GDE-002#0",
+        "OPS-POL-001#5"
       ]
     },
     {
@@ -4211,18 +4214,18 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 17.975249000073745,
-      "context_chars_at_5": 2616,
+      "latency_ms": 276.38145399942005,
+      "context_chars_at_5": 1754,
       "retrieved": [
         "HR-POL-002#5",
-        "HR-POL-001#3",
-        "HR-FAQ-001#0",
-        "HR-HBK-001#12",
-        "HR-FAQ-001#1",
-        "HR-POL-001#4",
+        "HR-HBK-001#10",
         "HR-POL-001#1",
-        "HR-POL-001#2",
         "HR-HBK-001#6",
+        "HR-POL-001#3",
+        "OPS-POL-001#4",
+        "HR-POL-001#4",
+        "HR-HBK-001#12",
+        "HR-FAQ-001#0",
         "HR-POL-004#1"
       ]
     },
@@ -4245,19 +4248,19 @@
       "distractor_rank": null,
       "distractor_reasons": [],
       "leaked": [],
-      "latency_ms": 17.03356200005146,
-      "context_chars_at_5": 2327,
+      "latency_ms": 314.38955899830034,
+      "context_chars_at_5": 2482,
       "retrieved": [
         "HR-POL-001#4",
-        "HR-POL-001#0",
-        "HR-POL-001#2",
-        "HR-FAQ-001#1",
+        "HR-HBK-001#6",
         "HR-FAQ-001#0",
-        "HR-POL-001#3",
-        "HR-GDE-001#0",
-        "HR-POL-001#6",
-        "HR-POL-001#1",
-        "IT-KB-004#1"
+        "HR-POL-001#2",
+        "OPS-POL-001#1",
+        "HR-POL-001#0",
+        "HR-HBK-001#7",
+        "HR-HBK-001#16",
+        "OPS-POL-003#1",
+        "HR-POL-004#2"
       ]
     }
   ]

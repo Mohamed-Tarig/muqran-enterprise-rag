@@ -45,7 +45,7 @@ Build a secure, reliable, measurable, and deployable enterprise knowledge assist
 
 Under active development.
 
-Current phase: Milestone 05 complete. Authenticated API (RS256 bearer tokens with a required scope, groups resolved from the directory on every request and again before release), per-user rate limits, a bounded generation queue, audit-before-release, JSON logs without question text and Prometheus metrics. Answers: 81% judged correct, 100% abstention on unanswerable and restricted questions, zero leaks, about 1.5 s p50. Prompt injection: 0/16 attacks reached the employee, at the cost of withholding answers in 4 cases. See [API.md](docs/API.md) and [SECURITY.md](docs/SECURITY.md). Next: hybrid search and reranking.
+Current phase: Milestone 06 complete. Hybrid retrieval: BM25 sparse vectors with Arabic normalization, fused with dense search by RRF inside one Qdrant query (ACL filter in every branch), over the question and its translation. Document-ID lookups found at rank 1: 34% → 83%. Cross-lingual questions: 12/12. A cross-encoder reranker was evaluated and left off: it demoted official and conflicting sources. End to end: 80% judged correct, 100% abstention on unanswerable and restricted questions, 0.9% false abstention, zero leaks, about 2.2 s p50. Earlier milestones: authenticated API with directory-resolved authorization, audit and metrics ([API.md](docs/API.md), [SECURITY.md](docs/SECURITY.md)). See [ADR-011](docs/adr/011-hybrid-retrieval.md). Next: performance and deployment.
 
 ## Disclaimer
 

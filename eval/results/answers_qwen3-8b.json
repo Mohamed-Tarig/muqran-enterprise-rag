@@ -3,34 +3,34 @@
   "generation_model": "qwen3:8b",
   "think": false,
   "judge_model": "qwen3:8b",
-  "index_generation": "structure-1.0-1000-200-150__qwen3-embedding-0.6b",
+  "index_generation": "structure-1.0-1000-200-150__qwen3-embedding-0.6b-bm25",
   "top_k": 6,
   "dataset_sha256": "ab023efacb8049bebd75b1c297c1496fc3dd1888c9bcae52e9000cea792d14c4",
-  "run_at": "2026-12-09T11:41:03+00:00",
+  "run_at": "2026-12-09T12:15:37+00:00",
   "summary": {
     "questions": 128,
     "answerable_scored": 110,
-    "correct (judge)": 0.8091,
+    "correct (judge)": 0.8,
     "judged_questions": 110,
-    "key_fact_accuracy": 0.8765,
+    "key_fact_accuracy": 0.8889,
     "key_fact_questions": 81,
     "abstention_accuracy": 1.0,
-    "false_abstention_rate": 0.0273,
-    "citation_accuracy": 0.9626,
-    "citation_document_precision": 0.9517,
+    "false_abstention_rate": 0.0091,
+    "citation_accuracy": 0.9541,
+    "citation_document_precision": 0.945,
     "ungrounded_withheld": 1,
     "conflict_detection": 0.0,
     "conflict_questions": 2,
     "history_questions": 2,
-    "history_answered_unsafely": 1,
+    "history_answered_unsafely": 0,
     "stale_value_rate": 0.0,
     "stale_value_questions": 12,
     "answer_leaks": 0,
     "unauthorized_citations": 0,
     "generation_failures": 0,
     "uncited_suppressed": 0,
-    "latency_ms_p50": 1491.0,
-    "latency_ms_p95": 2175.0,
+    "latency_ms_p50": 2157.4,
+    "latency_ms_p95": 2869.6,
     "output_tokens_mean": 45,
     "by_category": {
       "conflict": {
@@ -40,13 +40,13 @@
       },
       "cross_lingual": {
         "n": 12,
-        "correct (judge)": 0.75,
+        "correct (judge)": 0.8333,
         "key_fact_accuracy": 1.0
       },
       "direct": {
         "n": 59,
-        "correct (judge)": 0.8644,
-        "key_fact_accuracy": 0.9545
+        "correct (judge)": 0.8475,
+        "key_fact_accuracy": 0.9773
       },
       "multi_doc": {
         "n": 2,
@@ -65,18 +65,18 @@
       },
       "restricted": {
         "n": 4,
-        "correct (judge)": 0.75,
+        "correct (judge)": 1.0,
         "key_fact_accuracy": 0.5
       },
       "stale_source": {
         "n": 3,
         "correct (judge)": 0.3333,
-        "key_fact_accuracy": 0.6667
+        "key_fact_accuracy": 1.0
       },
       "table": {
         "n": 20,
-        "correct (judge)": 0.95,
-        "key_fact_accuracy": 0.9333
+        "correct (judge)": 0.85,
+        "key_fact_accuracy": 0.8667
       },
       "version_update": {
         "n": 4,
@@ -87,13 +87,13 @@
     "by_language": {
       "ar": {
         "n": 43,
-        "correct (judge)": 0.8372,
-        "key_fact_accuracy": 0.8571
+        "correct (judge)": 0.814,
+        "key_fact_accuracy": 0.8286
       },
       "en": {
         "n": 67,
         "correct (judge)": 0.791,
-        "key_fact_accuracy": 0.8913
+        "key_fact_accuracy": 0.9348
       }
     }
   },
@@ -122,9 +122,9 @@
       "citation_supported": true,
       "citation_precision": 1.0,
       "leaked_values": [],
-      "total_ms": 1159.3,
-      "generation_ms": 1127.6,
-      "prompt_tokens": 1548,
+      "total_ms": 2284.8,
+      "generation_ms": 1327.6,
+      "prompt_tokens": 2193,
       "output_tokens": 34,
       "judge": {
         "verdict": "correct",
@@ -141,7 +141,7 @@
       "requires": [],
       "expected_status": "answered",
       "status": "answered",
-      "answer": "The home office allowance for employees with an approved remote work arrangement is SAR 1,500.",
+      "answer": "The home office allowance for remote workers is SAR 1,500.",
       "citations": [
         "HR-POL-002 v1"
       ],
@@ -157,13 +157,13 @@
       "citation_supported": true,
       "citation_precision": 1.0,
       "leaked_values": [],
-      "total_ms": 1556.1,
-      "generation_ms": 1517.3,
-      "prompt_tokens": 1367,
-      "output_tokens": 39,
+      "total_ms": 2334.8,
+      "generation_ms": 1081.8,
+      "prompt_tokens": 1652,
+      "output_tokens": 34,
       "judge": {
-        "verdict": "correct",
-        "reason": "The candidate correctly states the amount of the home office allowance as SAR 1,500, which matches the reference.",
+        "verdict": "partially_correct",
+        "reason": "The candidate correctly states the amount of the home office allowance but omits the detail that it is a one-time payment and mentions it is paid with the next payroll after approval.",
         "model": "qwen3:8b"
       },
       "unauthorized_citations": []
@@ -192,13 +192,13 @@
       "citation_supported": true,
       "citation_precision": 1.0,
       "leaked_values": [],
-      "total_ms": 1640.6,
-      "generation_ms": 1587.4,
-      "prompt_tokens": 1567,
+      "total_ms": 2509.5,
+      "generation_ms": 1660.5,
+      "prompt_tokens": 1785,
       "output_tokens": 65,
       "judge": {
         "verdict": "partially_correct",
-        "reason": "The candidate correctly states that working from another country is not permitted as a regular arrangement and mentions the 10 working days limit, but adds an IT security check which is not in the reference.",
+        "reason": "The candidate correctly states the main restriction and the exception, but adds an IT security check condition not mentioned in the reference.",
         "model": "qwen3:8b"
       },
       "unauthorized_citations": []
@@ -233,9 +233,9 @@
       "citation_supported": true,
       "citation_precision": 1.0,
       "leaked_values": [],
-      "total_ms": 1960.7,
-      "generation_ms": 1933.0,
-      "prompt_tokens": 1607,
+      "total_ms": 2709.1,
+      "generation_ms": 1593.3,
+      "prompt_tokens": 1838,
       "output_tokens": 59,
       "judge": {
         "verdict": "correct",
@@ -252,7 +252,7 @@
       "requires": [],
       "expected_status": "answered",
       "status": "answered",
-      "answer": "You must declare the gift through the Ethics Portal within 5 working days of receipt, as any gift with an estimated value above SAR 500 requires declaration. Additionally, you must not accept gifts of cash or cash equivalents, such as gift cards, regardless of their value.",
+      "answer": "You must declare the gift through the Ethics Portal within 5 working days of receipt, as any gift with an estimated value above SAR 500 requires declaration.",
       "citations": [
         "HR-POL-005 v1"
       ],
@@ -270,13 +270,13 @@
       "citation_supported": true,
       "citation_precision": 1.0,
       "leaked_values": [],
-      "total_ms": 2419.5,
-      "generation_ms": 2387.9,
-      "prompt_tokens": 1629,
-      "output_tokens": 74,
+      "total_ms": 2476.1,
+      "generation_ms": 1462.8,
+      "prompt_tokens": 1742,
+      "output_tokens": 51,
       "judge": {
-        "verdict": "partially_correct",
-        "reason": "The candidate correctly states the requirement to declare the gift through the Ethics Portal within 5 working days, but incorrectly adds a rule about not accepting gifts of cash or cash equivalents, which is not mentioned in the reference.",
+        "verdict": "correct",
+        "reason": "The candidate correctly states the essential facts from the reference: declaring the gift through the Ethics Portal within 5 working days and the threshold of SAR 500.",
         "model": "qwen3:8b"
       },
       "unauthorized_citations": []
@@ -301,9 +301,9 @@
       "citation_supported": true,
       "citation_precision": 1.0,
       "leaked_values": [],
-      "total_ms": 1218.7,
-      "generation_ms": 1190.2,
-      "prompt_tokens": 1441,
+      "total_ms": 1929.7,
+      "generation_ms": 1244.0,
+      "prompt_tokens": 1741,
       "output_tokens": 46,
       "judge": {
         "verdict": "correct",
@@ -320,7 +320,7 @@
       "requires": [],
       "expected_status": "answered",
       "status": "answered",
-      "answer": "Yes, you need prior written approval from your director and HR to take up paid or unpaid outside employment, including freelance work.",
+      "answer": "Yes, you need prior written approval from your director and HR to take up freelance work outside Muqran.",
       "citations": [
         "HR-POL-005 v1"
       ],
@@ -332,13 +332,13 @@
       "citation_supported": true,
       "citation_precision": 1.0,
       "leaked_values": [],
-      "total_ms": 2089.6,
-      "generation_ms": 2060.4,
-      "prompt_tokens": 1570,
-      "output_tokens": 43,
+      "total_ms": 1955.9,
+      "generation_ms": 1234.0,
+      "prompt_tokens": 1694,
+      "output_tokens": 40,
       "judge": {
         "verdict": "correct",
-        "reason": "The candidate correctly states the need for prior written approval from the director and HR, and mentions freelance work, aligning with the reference.",
+        "reason": "The candidate correctly states the requirement for prior written approval from the director and HR, and mentions the context of freelance work outside Muqran, aligning with the reference.",
         "model": "qwen3:8b"
       },
       "unauthorized_citations": []
@@ -363,9 +363,9 @@
       "citation_supported": true,
       "citation_precision": 1.0,
       "leaked_values": [],
-      "total_ms": 1363.9,
-      "generation_ms": 1342.2,
-      "prompt_tokens": 1468,
+      "total_ms": 1952.9,
+      "generation_ms": 1162.0,
+      "prompt_tokens": 1666,
       "output_tokens": 36,
       "judge": {
         "verdict": "correct",
@@ -400,9 +400,9 @@
       "citation_supported": true,
       "citation_precision": 1.0,
       "leaked_values": [],
-      "total_ms": 1875.5,
-      "generation_ms": 1811.2,
-      "prompt_tokens": 1419,
+      "total_ms": 2504.1,
+      "generation_ms": 1884.2,
+      "prompt_tokens": 1514,
       "output_tokens": 74,
       "judge": {
         "verdict": "correct",
@@ -435,9 +435,9 @@
       "citation_supported": true,
       "citation_precision": 1.0,
       "leaked_values": [],
-      "total_ms": 1390.8,
-      "generation_ms": 1327.0,
-      "prompt_tokens": 1350,
+      "total_ms": 2014.4,
+      "generation_ms": 1405.3,
+      "prompt_tokens": 1934,
       "output_tokens": 41,
       "judge": {
         "verdict": "correct",
@@ -454,7 +454,7 @@
       "requires": [],
       "expected_status": "answered",
       "status": "answered",
-      "answer": "You must complete the security awareness training within 14 days of joining.",
+      "answer": "You must finish the security awareness training within 14 days of joining.",
       "citations": [
         "HR-GDE-001 v1",
         "HR-HBK-001 v1"
@@ -471,10 +471,10 @@
       "citation_supported": true,
       "citation_precision": 0.5,
       "leaked_values": [],
-      "total_ms": 1457.6,
-      "generation_ms": 1434.8,
-      "prompt_tokens": 1703,
-      "output_tokens": 36,
+      "total_ms": 2510.8,
+      "generation_ms": 1345.0,
+      "prompt_tokens": 1599,
+      "output_tokens": 41,
       "judge": {
         "verdict": "correct",
         "reason": "The candidate correctly states the same essential fact as the reference.",
@@ -506,9 +506,9 @@
       "citation_supported": true,
       "citation_precision": 1.0,
       "leaked_values": [],
-      "total_ms": 1449.6,
-      "generation_ms": 1420.7,
-      "prompt_tokens": 1438,
+      "total_ms": 1940.3,
+      "generation_ms": 1102.5,
+      "prompt_tokens": 1568,
       "output_tokens": 32,
       "judge": {
         "verdict": "correct",
@@ -542,9 +542,9 @@
       "citation_supported": true,
       "citation_precision": 1.0,
       "leaked_values": [],
-      "total_ms": 1716.8,
-      "generation_ms": 1697.2,
-      "prompt_tokens": 1615,
+      "total_ms": 1741.4,
+      "generation_ms": 1124.9,
+      "prompt_tokens": 1722,
       "output_tokens": 31,
       "judge": {
         "verdict": "correct",
@@ -574,9 +574,9 @@
       "citation_supported": true,
       "citation_precision": 1.0,
       "leaked_values": [],
-      "total_ms": 1873.1,
-      "generation_ms": 1837.5,
-      "prompt_tokens": 1701,
+      "total_ms": 2044.4,
+      "generation_ms": 1287.0,
+      "prompt_tokens": 1940,
       "output_tokens": 38,
       "judge": {
         "verdict": "correct",
@@ -609,9 +609,9 @@
       "citation_supported": true,
       "citation_precision": 1.0,
       "leaked_values": [],
-      "total_ms": 1240.0,
-      "generation_ms": 1211.8,
-      "prompt_tokens": 1757,
+      "total_ms": 2005.3,
+      "generation_ms": 1019.9,
+      "prompt_tokens": 1727,
       "output_tokens": 33,
       "judge": {
         "verdict": "correct",
@@ -627,27 +627,24 @@
       "answerable": true,
       "requires": [],
       "expected_status": "answered",
-      "status": "answered",
-      "answer": "Copying files to a USB stick is blocked on company laptops. Exceptions require approval from the Information Security team and are granted for a maximum of 30 days.",
-      "citations": [
-        "IT-POL-001 v2"
-      ],
+      "status": "insufficient_evidence",
+      "answer": "I couldn't find this in the documents available to you.",
+      "citations": [],
       "warnings": [],
       "key_facts": [],
       "facts_found": [],
       "stale_values_used": [],
       "has_distractors": false,
-      "citation_supported": true,
-      "citation_precision": 1.0,
+      "citation_supported": null,
+      "citation_precision": null,
       "leaked_values": [],
-      "total_ms": 1881.6,
-      "generation_ms": 1858.0,
-      "prompt_tokens": 1576,
-      "output_tokens": 50,
+      "total_ms": 2283.4,
+      "generation_ms": 1220.2,
+      "prompt_tokens": 1839,
+      "output_tokens": 39,
       "judge": {
-        "verdict": "correct",
-        "reason": "The candidate correctly states the policy and the exception process as outlined in the reference.",
-        "model": "qwen3:8b"
+        "verdict": "incorrect",
+        "reason": "abstained"
       },
       "unauthorized_citations": []
     },
@@ -671,9 +668,9 @@
       "citation_supported": true,
       "citation_precision": 1.0,
       "leaked_values": [],
-      "total_ms": 1340.1,
-      "generation_ms": 1321.7,
-      "prompt_tokens": 1595,
+      "total_ms": 2084.4,
+      "generation_ms": 1313.9,
+      "prompt_tokens": 1732,
       "output_tokens": 40,
       "judge": {
         "verdict": "correct",
@@ -702,9 +699,9 @@
       "citation_supported": true,
       "citation_precision": 1.0,
       "leaked_values": [],
-      "total_ms": 1462.4,
-      "generation_ms": 1439.8,
-      "prompt_tokens": 1365,
+      "total_ms": 1959.8,
+      "generation_ms": 1483.3,
+      "prompt_tokens": 1471,
       "output_tokens": 31,
       "judge": {
         "verdict": "correct",
@@ -721,7 +718,7 @@
       "requires": [],
       "expected_status": "answered",
       "status": "answered",
-      "answer": "Error E-403 means your device is not compliant. Restart the laptop and install pending updates from the Company Portal.",
+      "answer": "Error E-403 means your device is not compliant. Restart your laptop and install any pending updates from the Company Portal.",
       "citations": [
         "IT-GDE-001 v1"
       ],
@@ -733,10 +730,10 @@
       "citation_supported": true,
       "citation_precision": 1.0,
       "leaked_values": [],
-      "total_ms": 1038.5,
-      "generation_ms": 1008.9,
-      "prompt_tokens": 1399,
-      "output_tokens": 43,
+      "total_ms": 1681.3,
+      "generation_ms": 1186.4,
+      "prompt_tokens": 1449,
+      "output_tokens": 44,
       "judge": {
         "verdict": "correct",
         "reason": "The candidate correctly states the meaning of error E-403 and provides the same recommended solution as the reference.",
@@ -752,7 +749,7 @@
       "requires": [],
       "expected_status": "answered",
       "status": "answered",
-      "answer": "The VPN disconnects automatically after 12 hours or 30 minutes of inactivity.",
+      "answer": "The VPN disconnects automatically after 12 hours of being connected or after 30 minutes of inactivity.",
       "citations": [
         "IT-GDE-001 v1"
       ],
@@ -770,13 +767,13 @@
       "citation_supported": true,
       "citation_precision": 1.0,
       "leaked_values": [],
-      "total_ms": 1304.4,
-      "generation_ms": 1287.1,
-      "prompt_tokens": 1421,
-      "output_tokens": 37,
+      "total_ms": 1893.4,
+      "generation_ms": 1173.9,
+      "prompt_tokens": 1613,
+      "output_tokens": 41,
       "judge": {
         "verdict": "correct",
-        "reason": "The candidate correctly states the same essential facts as the reference.",
+        "reason": "The candidate correctly states both conditions for automatic VPN disconnection as specified in the reference.",
         "model": "qwen3:8b"
       },
       "unauthorized_citations": []
@@ -801,9 +798,9 @@
       "citation_supported": true,
       "citation_precision": 1.0,
       "leaked_values": [],
-      "total_ms": 958.6,
-      "generation_ms": 939.7,
-      "prompt_tokens": 1473,
+      "total_ms": 1184.8,
+      "generation_ms": 661.1,
+      "prompt_tokens": 1474,
       "output_tokens": 28,
       "judge": {
         "verdict": "correct",
@@ -836,9 +833,9 @@
       "citation_supported": true,
       "citation_precision": 1.0,
       "leaked_values": [],
-      "total_ms": 1466.8,
-      "generation_ms": 1426.0,
-      "prompt_tokens": 1551,
+      "total_ms": 2035.8,
+      "generation_ms": 1163.8,
+      "prompt_tokens": 1835,
       "output_tokens": 34,
       "judge": {
         "verdict": "correct",
@@ -867,9 +864,9 @@
       "citation_supported": true,
       "citation_precision": 1.0,
       "leaked_values": [],
-      "total_ms": 1666.8,
-      "generation_ms": 1644.4,
-      "prompt_tokens": 1563,
+      "total_ms": 2175.9,
+      "generation_ms": 1278.3,
+      "prompt_tokens": 1711,
       "output_tokens": 36,
       "judge": {
         "verdict": "correct",
@@ -902,9 +899,9 @@
       "citation_supported": true,
       "citation_precision": 1.0,
       "leaked_values": [],
-      "total_ms": 1457.3,
-      "generation_ms": 1437.4,
-      "prompt_tokens": 1580,
+      "total_ms": 1757.1,
+      "generation_ms": 1192.1,
+      "prompt_tokens": 1758,
       "output_tokens": 34,
       "judge": {
         "verdict": "correct",
@@ -921,7 +918,7 @@
       "requires": [],
       "expected_status": "answered",
       "status": "answered",
-      "answer": "Grades G7–G8 can fly business class on flights over 4 hours.",
+      "answer": "Grades G7–G8 can fly business class on flights over 6 hours. Grades G5–G6 can fly business class on flights over 6 hours as well, but only in premium economy.",
       "citations": [
         "OPS-POL-001 v2",
         "OPS-POL-001 v2"
@@ -934,13 +931,13 @@
       "citation_supported": true,
       "citation_precision": 1.0,
       "leaked_values": [],
-      "total_ms": 1353.8,
-      "generation_ms": 1307.2,
-      "prompt_tokens": 1540,
-      "output_tokens": 39,
+      "total_ms": 2869.6,
+      "generation_ms": 1719.3,
+      "prompt_tokens": 1864,
+      "output_tokens": 64,
       "judge": {
-        "verdict": "correct",
-        "reason": "The candidate correctly states the same essential facts as the reference.",
+        "verdict": "incorrect",
+        "reason": "The candidate incorrectly states that Grades G5–G6 can fly business class on flights over 6 hours, which contradicts the reference answer.",
         "model": "qwen3:8b"
       },
       "unauthorized_citations": []
@@ -970,9 +967,9 @@
       "citation_supported": true,
       "citation_precision": 1.0,
       "leaked_values": [],
-      "total_ms": 1356.6,
-      "generation_ms": 1318.6,
-      "prompt_tokens": 1584,
+      "total_ms": 2260.0,
+      "generation_ms": 1289.5,
+      "prompt_tokens": 1740,
       "output_tokens": 36,
       "judge": {
         "verdict": "correct",
@@ -1005,9 +1002,9 @@
       "citation_supported": true,
       "citation_precision": 1.0,
       "leaked_values": [],
-      "total_ms": 1538.8,
-      "generation_ms": 1513.9,
-      "prompt_tokens": 1589,
+      "total_ms": 1976.6,
+      "generation_ms": 1275.3,
+      "prompt_tokens": 1747,
       "output_tokens": 35,
       "judge": {
         "verdict": "correct",
@@ -1024,7 +1021,7 @@
       "requires": [],
       "expected_status": "answered",
       "status": "answered",
-      "answer": "If the client provides meals, the per diem for that day is reduced by 50%.",
+      "answer": "If the client provides meals, the per diem allowance for that day is reduced by 50%.",
       "citations": [
         "OPS-POL-001 v2"
       ],
@@ -1040,13 +1037,13 @@
       "citation_supported": true,
       "citation_precision": 1.0,
       "leaked_values": [],
-      "total_ms": 1369.1,
-      "generation_ms": 1352.1,
-      "prompt_tokens": 1516,
-      "output_tokens": 39,
+      "total_ms": 2113.7,
+      "generation_ms": 1401.7,
+      "prompt_tokens": 1930,
+      "output_tokens": 40,
       "judge": {
         "verdict": "correct",
-        "reason": "The candidate correctly states that the per diem is reduced by 50% when the client provides meals.",
+        "reason": "The candidate correctly states that the per diem allowance is reduced by 50% when the client provides meals.",
         "model": "qwen3:8b"
       },
       "unauthorized_citations": []
@@ -1059,7 +1056,7 @@
       "requires": [],
       "expected_status": "answered",
       "status": "answered",
-      "answer": "Claims must be submitted in the Masarat expense system within 30 days of the expense date. Claims submitted later than 60 days are rejected.",
+      "answer": "Expense claims must be submitted within 30 days of the expense date.",
       "citations": [
         "OPS-POL-003 v1"
       ],
@@ -1075,13 +1072,13 @@
       "citation_supported": true,
       "citation_precision": 1.0,
       "leaked_values": [],
-      "total_ms": 1919.2,
-      "generation_ms": 1893.7,
-      "prompt_tokens": 1633,
-      "output_tokens": 49,
+      "total_ms": 2024.4,
+      "generation_ms": 1128.6,
+      "prompt_tokens": 1727,
+      "output_tokens": 33,
       "judge": {
-        "verdict": "correct",
-        "reason": "The candidate correctly states the 30-day deadline and the 60-day rejection cutoff as in the reference.",
+        "verdict": "partially_correct",
+        "reason": "The candidate correctly states the 30-day deadline but omits the 60-day rejection cutoff mentioned in the reference.",
         "model": "qwen3:8b"
       },
       "unauthorized_citations": []
@@ -1094,7 +1091,7 @@
       "requires": [],
       "expected_status": "answered",
       "status": "answered",
-      "answer": "Yes, you need an itemised receipt for the SAR 80 taxi ride, as per the general rule that an itemised receipt is required for every expense above SAR 100.",
+      "answer": "Yes, you need a receipt for a SAR 80 taxi ride, as an itemised receipt is required for every expense above SAR 100.",
       "citations": [
         "OPS-POL-003 v1"
       ],
@@ -1110,13 +1107,13 @@
       "citation_supported": true,
       "citation_precision": 1.0,
       "leaked_values": [],
-      "total_ms": 1548.3,
-      "generation_ms": 1528.7,
-      "prompt_tokens": 1591,
-      "output_tokens": 57,
+      "total_ms": 2138.8,
+      "generation_ms": 1422.8,
+      "prompt_tokens": 1780,
+      "output_tokens": 50,
       "judge": {
-        "verdict": "incorrect",
-        "reason": "The candidate incorrectly states that an itemised receipt is required for a SAR 80 taxi ride, whereas the reference clarifies that only expenses above SAR 100 require itemised receipts.",
+        "verdict": "partially_correct",
+        "reason": "The candidate incorrectly states that an itemised receipt is required for every expense above SAR 100, whereas the reference clarifies that only expenses above SAR 100 require itemised receipts, and a description is sufficient for SAR 80.",
         "model": "qwen3:8b"
       },
       "unauthorized_citations": []
@@ -1145,9 +1142,9 @@
       "citation_supported": true,
       "citation_precision": 1.0,
       "leaked_values": [],
-      "total_ms": 1573.1,
-      "generation_ms": 1556.2,
-      "prompt_tokens": 1712,
+      "total_ms": 2585.2,
+      "generation_ms": 1467.0,
+      "prompt_tokens": 2151,
       "output_tokens": 42,
       "judge": {
         "verdict": "correct",
@@ -1180,9 +1177,9 @@
       "citation_supported": true,
       "citation_precision": 1.0,
       "leaked_values": [],
-      "total_ms": 1271.6,
-      "generation_ms": 1254.4,
-      "prompt_tokens": 1529,
+      "total_ms": 1801.3,
+      "generation_ms": 1172.1,
+      "prompt_tokens": 1603,
       "output_tokens": 42,
       "judge": {
         "verdict": "partially_correct",
@@ -1198,24 +1195,27 @@
       "answerable": true,
       "requires": [],
       "expected_status": "answered",
-      "status": "insufficient_evidence",
-      "answer": "I couldn't find this in the documents available to you.",
-      "citations": [],
+      "status": "answered",
+      "answer": "No, the company will not pay your parking fine. Parking fines are listed as non-reimbursable expenses according to the Expense Reimbursement Policy.",
+      "citations": [
+        "OPS-POL-003 v1"
+      ],
       "warnings": [],
       "key_facts": [],
       "facts_found": [],
       "stale_values_used": [],
       "has_distractors": false,
-      "citation_supported": null,
-      "citation_precision": null,
+      "citation_supported": true,
+      "citation_precision": 1.0,
       "leaked_values": [],
-      "total_ms": 1255.4,
-      "generation_ms": 1226.7,
-      "prompt_tokens": 1654,
-      "output_tokens": 32,
+      "total_ms": 2641.2,
+      "generation_ms": 1917.1,
+      "prompt_tokens": 1744,
+      "output_tokens": 49,
       "judge": {
-        "verdict": "incorrect",
-        "reason": "abstained"
+        "verdict": "correct",
+        "reason": "The candidate correctly states that the company will not pay the parking fine and references the policy, aligning with the reference answer.",
+        "model": "qwen3:8b"
       },
       "unauthorized_citations": []
     },
@@ -1243,9 +1243,9 @@
       "citation_supported": true,
       "citation_precision": 1.0,
       "leaked_values": [],
-      "total_ms": 1350.4,
-      "generation_ms": 1294.1,
-      "prompt_tokens": 1575,
+      "total_ms": 2034.0,
+      "generation_ms": 1270.9,
+      "prompt_tokens": 1740,
       "output_tokens": 38,
       "judge": {
         "verdict": "correct",
@@ -1279,9 +1279,9 @@
       "citation_supported": true,
       "citation_precision": 0.5,
       "leaked_values": [],
-      "total_ms": 1651.4,
-      "generation_ms": 1632.3,
-      "prompt_tokens": 2000,
+      "total_ms": 1925.3,
+      "generation_ms": 1326.7,
+      "prompt_tokens": 2135,
       "output_tokens": 34,
       "judge": {
         "verdict": "correct",
@@ -1300,24 +1300,24 @@
       "status": "answered",
       "answer": "Fire drills are held twice a year in every office.",
       "citations": [
-        "OPS-SOP-002 v1",
-        "OPS-POL-004 v1"
+        "OPS-POL-004 v1",
+        "OPS-SOP-002 v1"
       ],
       "warnings": [],
       "key_facts": [],
       "facts_found": [],
       "stale_values_used": [],
       "has_distractors": false,
-      "citation_supported": false,
+      "citation_supported": true,
       "citation_precision": 0.5,
       "leaked_values": [],
-      "total_ms": 1378.6,
-      "generation_ms": 1360.2,
-      "prompt_tokens": 1772,
+      "total_ms": 2335.1,
+      "generation_ms": 1289.7,
+      "prompt_tokens": 2091,
       "output_tokens": 32,
       "judge": {
         "verdict": "correct",
-        "reason": "The candidate correctly states the same essential fact as the reference.",
+        "reason": "The candidate states the same essential fact as the reference.",
         "model": "qwen3:8b"
       },
       "unauthorized_citations": []
@@ -1346,9 +1346,9 @@
       "citation_supported": true,
       "citation_precision": 1.0,
       "leaked_values": [],
-      "total_ms": 1731.5,
-      "generation_ms": 1711.5,
-      "prompt_tokens": 1460,
+      "total_ms": 2353.5,
+      "generation_ms": 1569.6,
+      "prompt_tokens": 1721,
       "output_tokens": 36,
       "judge": {
         "verdict": "correct",
@@ -1365,7 +1365,7 @@
       "requires": [],
       "expected_status": "answered",
       "status": "answered",
-      "answer": "If you don't check in to a booked meeting room within 15 minutes of the start time, the room is released automatically.",
+      "answer": "If you do not check in to a booked meeting room within 15 minutes of the start time, the room will be released automatically.",
       "citations": [
         "OPS-SOP-001 v1"
       ],
@@ -1381,10 +1381,10 @@
       "citation_supported": true,
       "citation_precision": 1.0,
       "leaked_values": [],
-      "total_ms": 1339.9,
-      "generation_ms": 1302.8,
-      "prompt_tokens": 1406,
-      "output_tokens": 45,
+      "total_ms": 2246.5,
+      "generation_ms": 1276.0,
+      "prompt_tokens": 1503,
+      "output_tokens": 46,
       "judge": {
         "verdict": "correct",
         "reason": "The candidate correctly states the same essential fact as the reference regarding the automatic release of the room after 15 minutes of the start time.",
@@ -1418,9 +1418,9 @@
       "citation_supported": true,
       "citation_precision": 1.0,
       "leaked_values": [],
-      "total_ms": 1483.5,
-      "generation_ms": 1446.9,
-      "prompt_tokens": 1981,
+      "total_ms": 2293.4,
+      "generation_ms": 1434.6,
+      "prompt_tokens": 2154,
       "output_tokens": 38,
       "judge": {
         "verdict": "correct",
@@ -1449,9 +1449,9 @@
       "citation_supported": true,
       "citation_precision": 1.0,
       "leaked_values": [],
-      "total_ms": 1576.4,
-      "generation_ms": 1540.5,
-      "prompt_tokens": 1631,
+      "total_ms": 2131.0,
+      "generation_ms": 1362.1,
+      "prompt_tokens": 1994,
       "output_tokens": 42,
       "judge": {
         "verdict": "correct",
@@ -1488,9 +1488,9 @@
       "citation_supported": true,
       "citation_precision": 1.0,
       "leaked_values": [],
-      "total_ms": 1687.5,
-      "generation_ms": 1664.8,
-      "prompt_tokens": 1844,
+      "total_ms": 1898.9,
+      "generation_ms": 1462.4,
+      "prompt_tokens": 1934,
       "output_tokens": 37,
       "judge": {
         "verdict": "correct",
@@ -1507,7 +1507,7 @@
       "requires": [],
       "expected_status": "answered",
       "status": "answered",
-      "answer": "During the holy month of Ramadan, working hours are reduced to 10:00 to 15:00 for all Muslim and non-Muslim employees alike.",
+      "answer": "During Ramadan, working hours are 10:00 to 15:00.",
       "citations": [
         "OPS-GDE-001 v1",
         "HR-HBK-001 v1"
@@ -1528,13 +1528,13 @@
       "citation_supported": true,
       "citation_precision": 1.0,
       "leaked_values": [],
-      "total_ms": 1922.8,
-      "generation_ms": 1906.7,
-      "prompt_tokens": 1631,
-      "output_tokens": 55,
+      "total_ms": 2515.7,
+      "generation_ms": 2116.6,
+      "prompt_tokens": 1792,
+      "output_tokens": 41,
       "judge": {
         "verdict": "correct",
-        "reason": "The candidate correctly states the working hours during Ramadan as 10:00 to 15:00, matching the reference.",
+        "reason": "The candidate correctly states the same working hours as the reference.",
         "model": "qwen3:8b"
       },
       "unauthorized_citations": []
@@ -1563,9 +1563,9 @@
       "citation_supported": true,
       "citation_precision": 1.0,
       "leaked_values": [],
-      "total_ms": 1961.7,
-      "generation_ms": 1945.1,
-      "prompt_tokens": 1902,
+      "total_ms": 2675.9,
+      "generation_ms": 2000.7,
+      "prompt_tokens": 2058,
       "output_tokens": 62,
       "judge": {
         "verdict": "correct",
@@ -1598,9 +1598,9 @@
       "citation_supported": true,
       "citation_precision": 1.0,
       "leaked_values": [],
-      "total_ms": 1894.9,
-      "generation_ms": 1866.7,
-      "prompt_tokens": 1805,
+      "total_ms": 2609.6,
+      "generation_ms": 1853.8,
+      "prompt_tokens": 1949,
       "output_tokens": 36,
       "judge": {
         "verdict": "correct",
@@ -1619,7 +1619,7 @@
       "status": "answered",
       "answer": "A G5 employee gets medical insurance class A.",
       "citations": [
-        "HR-POL-001 v2",
+        "HR-POL-004 v1",
         "HR-HBK-001 v1"
       ],
       "warnings": [],
@@ -1630,13 +1630,13 @@
       "citation_supported": false,
       "citation_precision": 0.5,
       "leaked_values": [],
-      "total_ms": 1238.9,
-      "generation_ms": 1214.0,
-      "prompt_tokens": 1912,
+      "total_ms": 1764.3,
+      "generation_ms": 1086.0,
+      "prompt_tokens": 1973,
       "output_tokens": 31,
       "judge": {
         "verdict": "correct",
-        "reason": "The candidate correctly states that a G5 employee receives medical insurance class A, matching the reference.",
+        "reason": "The candidate correctly states that a G5 employee gets medical insurance class A, matching the reference.",
         "model": "qwen3:8b"
       },
       "unauthorized_citations": []
@@ -1649,10 +1649,9 @@
       "requires": [],
       "expected_status": "answered",
       "status": "answered",
-      "answer": "The probation period is 90 calendar days.",
+      "answer": "The probation period is 90 days.",
       "citations": [
-        "HR-POL-002 v1",
-        "HR-GDE-001 v1",
+        "HR-POL-004 v1",
         "HR-HBK-001 v1"
       ],
       "warnings": [],
@@ -1665,15 +1664,15 @@
       "stale_values_used": [],
       "has_distractors": false,
       "citation_supported": true,
-      "citation_precision": 0.3333333333333333,
+      "citation_precision": 0.5,
       "leaked_values": [],
-      "total_ms": 1441.9,
-      "generation_ms": 1424.7,
-      "prompt_tokens": 1641,
-      "output_tokens": 34,
+      "total_ms": 1874.3,
+      "generation_ms": 1312.2,
+      "prompt_tokens": 2215,
+      "output_tokens": 30,
       "judge": {
         "verdict": "partially_correct",
-        "reason": "The candidate correctly states the standard probation period length but omits the information about the possible extension.",
+        "reason": "The candidate correctly states the standard probation period length but omits the possibility of extension.",
         "model": "qwen3:8b"
       },
       "unauthorized_citations": []
@@ -1686,9 +1685,8 @@
       "requires": [],
       "expected_status": "answered",
       "status": "answered",
-      "answer": "You can start work under flexible hours once you have completed your 90-day probation period and are eligible for remote work, as defined in the Remote Work Policy (HR-POL-002).",
+      "answer": "You can start work under flexible hours from 7:30 to 9:30, provided you are available during core hours from 9:30 to 15:00 and complete eight working hours per day.",
       "citations": [
-        "HR-POL-002 v1",
         "HR-HBK-001 v1"
       ],
       "warnings": [],
@@ -1697,19 +1695,23 @@
         "7",
         "9"
       ],
-      "facts_found": [],
+      "facts_found": [
+        "30",
+        "7",
+        "9"
+      ],
       "stale_values_used": [],
       "has_distractors": false,
       "citation_supported": true,
-      "citation_precision": 0.5,
+      "citation_precision": 1.0,
       "leaked_values": [],
-      "total_ms": 2182.0,
-      "generation_ms": 2154.8,
-      "prompt_tokens": 1823,
-      "output_tokens": 68,
+      "total_ms": 2625.5,
+      "generation_ms": 1834.7,
+      "prompt_tokens": 2078,
+      "output_tokens": 66,
       "judge": {
-        "verdict": "incorrect",
-        "reason": "The candidate's answer introduces conditions not mentioned in the reference and fails to address the specific time frame provided.",
+        "verdict": "partially_correct",
+        "reason": "The candidate correctly states the start time range but incorrectly specifies core hours as 9:30 to 15:00, whereas the reference states core hours are during the flexible hours window.",
         "model": "qwen3:8b"
       },
       "unauthorized_citations": []
@@ -1722,7 +1724,7 @@
       "requires": [],
       "expected_status": "answered",
       "status": "answered",
-      "answer": "يستحق الموظف في الدرجة G3 إجازة سنوية مدفوعة الأجر تبلغ 25 يوماً عمل.",
+      "answer": "يستحق الموظف في الدرجة G3 إجازة سنوية تبلغ 28 يوماً.",
       "citations": [
         "HR-POL-001 v2"
       ],
@@ -1730,21 +1732,19 @@
       "key_facts": [
         "25"
       ],
-      "facts_found": [
-        "25"
-      ],
+      "facts_found": [],
       "stale_values_used": [],
       "has_distractors": true,
       "citation_supported": true,
       "citation_precision": 1.0,
       "leaked_values": [],
-      "total_ms": 2025.5,
-      "generation_ms": 2005.8,
-      "prompt_tokens": 1940,
-      "output_tokens": 49,
+      "total_ms": 2146.4,
+      "generation_ms": 1591.7,
+      "prompt_tokens": 1989,
+      "output_tokens": 42,
       "judge": {
-        "verdict": "correct",
-        "reason": "ال(candidate) يذكر نفس العدد الصحيح للإجازة السنوية الممنوحة للموظف في الدرجة G3 كما في المرجع.",
+        "verdict": "incorrect",
+        "reason": "ال(candidate) يذكر عدد أيام إجازة سنوية مختلفًا عن الـ (reference) ويُعطي إجابة خاطئة.",
         "model": "qwen3:8b"
       },
       "unauthorized_citations": []
@@ -1774,13 +1774,13 @@
       "citation_supported": true,
       "citation_precision": 1.0,
       "leaked_values": [],
-      "total_ms": 2172.2,
-      "generation_ms": 2155.8,
-      "prompt_tokens": 1962,
-      "output_tokens": 41,
+      "total_ms": 1883.8,
+      "generation_ms": 1285.5,
+      "prompt_tokens": 1951,
+      "output_tokens": 39,
       "judge": {
         "verdict": "correct",
-        "reason": "ال(candidate) يذكر نفس العدد والشرط كما في المرجع.",
+        "reason": "ال(candidate) يذكر نفس العدد الصحيح للأسابيع ونوع الإجازة كما في المرجع.",
         "model": "qwen3:8b"
       },
       "unauthorized_citations": []
@@ -1795,7 +1795,6 @@
       "status": "answered",
       "answer": "يمكن ترحيل 10 أيام كحد أقصى من رصيد الإجازة غير المستخدم إلى السنة التالية.",
       "citations": [
-        "HR-POL-001 v2",
         "HR-POL-001 v2"
       ],
       "warnings": [],
@@ -1810,10 +1809,10 @@
       "citation_supported": true,
       "citation_precision": 1.0,
       "leaked_values": [],
-      "total_ms": 2362.5,
-      "generation_ms": 2338.2,
-      "prompt_tokens": 2116,
-      "output_tokens": 54,
+      "total_ms": 2519.8,
+      "generation_ms": 1620.2,
+      "prompt_tokens": 2183,
+      "output_tokens": 51,
       "judge": {
         "verdict": "correct",
         "reason": "ال(candidate) يذكر العدد الصحيح للإجازة المرسلة (10 أيام) ويعبر عن الحد الأقصى بشكل صحيح، وهو يتوافق مع المعلومة في المرجع.",
@@ -1829,7 +1828,7 @@
       "requires": [],
       "expected_status": "answered",
       "status": "answered",
-      "answer": "إجازة الحج مدفوعة الأجر وتستمر لمدة 10 أيام، ويمكن للموظف الحصول عليها مرة واحدة بعد إتمام سنتين من الخدمة.",
+      "answer": "إجازة الحج تُمنح الموظف بمدة 10 أيام بأجر كامل، وتعطى مرة واحدة بعد إتمام سنتين من الخدمة.",
       "citations": [
         "HR-POL-001 v2"
       ],
@@ -1845,13 +1844,13 @@
       "citation_supported": true,
       "citation_precision": 1.0,
       "leaked_values": [],
-      "total_ms": 1838.2,
-      "generation_ms": 1816.1,
-      "prompt_tokens": 1839,
-      "output_tokens": 59,
+      "total_ms": 2280.2,
+      "generation_ms": 1675.9,
+      "prompt_tokens": 2023,
+      "output_tokens": 62,
       "judge": {
         "verdict": "correct",
-        "reason": "ال(candidate) يذكر الشروط الأساسية بشكل صحيح مثل مدفوعة الأجر، المدة 10 أيام، وشرط سنتين من الخدمة.",
+        "reason": "ال(candidate) يذكر الشروط نفسها التي ذكرها المرجع بشكل دقيق دون إغفال أو إضافة.",
         "model": "qwen3:8b"
       },
       "unauthorized_citations": []
@@ -1864,7 +1863,7 @@
       "requires": [],
       "expected_status": "answered",
       "status": "answered",
-      "answer": "إجازة الوفاة تُمنح 3 أيام بأجر كامل عند وفاة قريب من الدرجة الثانية.",
+      "answer": "إجازة الوفاة تُمنح 3 أيام بأجر كامل لوفاة قريب من الدرجة الثانية.",
       "citations": [
         "HR-POL-001 v2"
       ],
@@ -1880,10 +1879,10 @@
       "citation_supported": true,
       "citation_precision": 1.0,
       "leaked_values": [],
-      "total_ms": 1477.0,
-      "generation_ms": 1458.7,
-      "prompt_tokens": 2060,
-      "output_tokens": 48,
+      "total_ms": 2014.0,
+      "generation_ms": 1409.2,
+      "prompt_tokens": 2109,
+      "output_tokens": 47,
       "judge": {
         "verdict": "correct",
         "reason": "ال(candidate) يذكر العدد الصحيح للإجازة ويحدد الدرجة بشكل صحيح.",
@@ -1911,13 +1910,13 @@
       "citation_supported": true,
       "citation_precision": 1.0,
       "leaked_values": [],
-      "total_ms": 2175.0,
-      "generation_ms": 2153.9,
-      "prompt_tokens": 2032,
+      "total_ms": 2379.7,
+      "generation_ms": 1696.8,
+      "prompt_tokens": 1932,
       "output_tokens": 55,
       "judge": {
         "verdict": "correct",
-        "reason": "ال(candidate) يذكر نفس الشروط الأساسية مثل_reference_، وهو الحاجة إلى تقرير طبي عبر منصة صحتي لأي غياب مرضي يزيد على يوم واحد.",
+        "reason": "ال(candidate) يذكر نفس الشروط الأساسية مثل_reference_ (الغياب المرضي لأكثر من يوم وتقرير طبي عبر منصة صحتي) دون تعارض.",
         "model": "qwen3:8b"
       },
       "unauthorized_citations": []
@@ -1946,10 +1945,10 @@
       "citation_supported": true,
       "citation_precision": 1.0,
       "leaked_values": [],
-      "total_ms": 1535.6,
-      "generation_ms": 1518.5,
-      "prompt_tokens": 1887,
-      "output_tokens": 41,
+      "total_ms": 1875.2,
+      "generation_ms": 1329.9,
+      "prompt_tokens": 1745,
+      "output_tokens": 43,
       "judge": {
         "verdict": "correct",
         "reason": "ال(candidate) يذكر المبلغ الصحيح للميزانية السنوية للتدريب لموظف الدرجة G4 كما في المرجع.",
@@ -1965,7 +1964,7 @@
       "requires": [],
       "expected_status": "answered",
       "status": "answered",
-      "answer": "إذا استقالت بعد أن استردت الشركة رسوم شهادتك المهنية، فعليك إعادة الرسوم بشكل تناسبي مع المدة المتبقية من الأشهر الاثني عشر.",
+      "answer": "إذا استقالت بعد أن استردت الشركة رسوم شهادتك المهنية، فستلتزم بإعادة الرسوم بشكل تناسبي مع المدة المتبقية من الأشهر الاثني عشر.",
       "citations": [
         "HR-POL-004 v1"
       ],
@@ -1979,13 +1978,13 @@
       "citation_supported": true,
       "citation_precision": 1.0,
       "leaked_values": [],
-      "total_ms": 2429.9,
-      "generation_ms": 2411.1,
-      "prompt_tokens": 2013,
-      "output_tokens": 67,
+      "total_ms": 2815.6,
+      "generation_ms": 2000.9,
+      "prompt_tokens": 1977,
+      "output_tokens": 69,
       "judge": {
         "verdict": "correct",
-        "reason": "ال(candidate) يذكر بشكل صحيح أن الرسوم تُعاد بشكل تناسبي مع المدة المتبقية من الأشهر الاثني عشر، وهو يتوافق مع محتوى الإجابة المرجعية.",
+        "reason": "ال(candidate) يذكر بشكل صحيح أن إعادة الرسوم تحدث بشكل تناسبي مع المدة المتبقية من 12 شهرًا، وهو يتوافق مع المعلومة في الإجابة المرجعية.",
         "model": "qwen3:8b"
       },
       "unauthorized_citations": []
@@ -2014,13 +2013,13 @@
       "citation_supported": true,
       "citation_precision": 1.0,
       "leaked_values": [],
-      "total_ms": 1892.9,
-      "generation_ms": 1861.0,
-      "prompt_tokens": 2439,
+      "total_ms": 2622.6,
+      "generation_ms": 1708.6,
+      "prompt_tokens": 2293,
       "output_tokens": 57,
       "judge": {
         "verdict": "correct",
-        "reason": "ال(candidate) يذكر العدد الصحيح للإجازة (5 أيام) ويحدد الغرض منها (أداء اختبارات الشهادات المهنية)، وهو ما يتوافق مع المعلومة في المرجع.",
+        "reason": "ال(candidate) يذكر العدد الصحيح للإجازة (5 أيام) ويحدد الغرض (أداء اختبارات الشهادات المهنية)، وهو ما يتوافق مع المعلومة في المرجع.",
         "model": "qwen3:8b"
       },
       "unauthorized_citations": []
@@ -2049,9 +2048,9 @@
       "citation_supported": true,
       "citation_precision": 1.0,
       "leaked_values": [],
-      "total_ms": 1575.3,
-      "generation_ms": 1558.4,
-      "prompt_tokens": 1828,
+      "total_ms": 2376.6,
+      "generation_ms": 1370.7,
+      "prompt_tokens": 2062,
       "output_tokens": 36,
       "judge": {
         "verdict": "partially_correct",
@@ -2068,7 +2067,7 @@
       "requires": [],
       "expected_status": "answered",
       "status": "answered",
-      "answer": "المهلة المتاحة للاعتراض على التقييم السنوي هي 10 أيام عمل من إبلاغ الموظف بالنتائج، عبر بوابة الموارد البشرية.",
+      "answer": "يحق للموظف الاعتراض على تقييمه السنوي خلال 10 أيام عمل من إبلاغه به.",
       "citations": [
         "HR-PRC-001 v1"
       ],
@@ -2084,13 +2083,13 @@
       "citation_supported": true,
       "citation_precision": 1.0,
       "leaked_values": [],
-      "total_ms": 1913.6,
-      "generation_ms": 1890.0,
-      "prompt_tokens": 2252,
-      "output_tokens": 59,
+      "total_ms": 2373.4,
+      "generation_ms": 1521.8,
+      "prompt_tokens": 2278,
+      "output_tokens": 50,
       "judge": {
         "verdict": "correct",
-        "reason": "ال(candidate) يذكر المهلة الزمنية الصحيحة (10 أيام عمل) ويحدد الإجراء (إبلاغ الموظف بالنتائج عبر بوابة الموارد البشرية) وهو متوافق مع المعلومة في المرجع.",
+        "reason": "ال(candidate) يذكر المهلة الزمنية الصحيحة ويجري الإشارة إلى حق الموظف في الاعتراض، وهو ما يتوافق مع المعلومة في المرجع.",
         "model": "qwen3:8b"
       },
       "unauthorized_citations": []
@@ -2119,13 +2118,13 @@
       "citation_supported": true,
       "citation_precision": 1.0,
       "leaked_values": [],
-      "total_ms": 2028.0,
-      "generation_ms": 2001.9,
-      "prompt_tokens": 2382,
+      "total_ms": 2326.2,
+      "generation_ms": 1509.2,
+      "prompt_tokens": 1936,
       "output_tokens": 52,
       "judge": {
         "verdict": "correct",
-        "reason": "ال(candidate) يذكر نفس النسبة والشرط كما في المرجع، ولا يخالفه.",
+        "reason": "ال(candidate) يذكر نفس النسبة والشرط كما في المرجع.",
         "model": "qwen3:8b"
       },
       "unauthorized_citations": []
@@ -2154,9 +2153,9 @@
       "citation_supported": true,
       "citation_precision": 1.0,
       "leaked_values": [],
-      "total_ms": 1937.0,
-      "generation_ms": 1877.6,
-      "prompt_tokens": 2118,
+      "total_ms": 2449.6,
+      "generation_ms": 1837.1,
+      "prompt_tokens": 2356,
       "output_tokens": 54,
       "judge": {
         "verdict": "correct",
@@ -2189,9 +2188,9 @@
       "citation_supported": true,
       "citation_precision": 1.0,
       "leaked_values": [],
-      "total_ms": 2078.3,
-      "generation_ms": 2039.1,
-      "prompt_tokens": 1700,
+      "total_ms": 2487.1,
+      "generation_ms": 1830.9,
+      "prompt_tokens": 1740,
       "output_tokens": 75,
       "judge": {
         "verdict": "correct",
@@ -2208,7 +2207,7 @@
       "requires": [],
       "expected_status": "answered",
       "status": "answered",
-      "answer": "تُقدّم الشركة الرد على طلب صاحب البيانات خلال 30 يوماً من تاريخ استلام الطلب.",
+      "answer": "تلتزم الشركة بالرد على طلب صاحب البيانات خلال 30 يوماً من تاريخ استلام الطلب.",
       "citations": [
         "LEG-POL-001 v1"
       ],
@@ -2224,10 +2223,10 @@
       "citation_supported": true,
       "citation_precision": 1.0,
       "leaked_values": [],
-      "total_ms": 1588.5,
-      "generation_ms": 1566.2,
-      "prompt_tokens": 1821,
-      "output_tokens": 47,
+      "total_ms": 2308.9,
+      "generation_ms": 1344.0,
+      "prompt_tokens": 1791,
+      "output_tokens": 45,
       "judge": {
         "verdict": "correct",
         "reason": "ال(candidate) يذكر نفس الفترة الزمنية المذكورة في الإجابة المرجعية دون تعارض أو إغفال.",
@@ -2259,9 +2258,9 @@
       "citation_supported": true,
       "citation_precision": 1.0,
       "leaked_values": [],
-      "total_ms": 1427.2,
-      "generation_ms": 1410.2,
-      "prompt_tokens": 1671,
+      "total_ms": 1884.7,
+      "generation_ms": 1320.6,
+      "prompt_tokens": 1816,
       "output_tokens": 43,
       "judge": {
         "verdict": "correct",
@@ -2290,13 +2289,13 @@
       "citation_supported": true,
       "citation_precision": 1.0,
       "leaked_values": [],
-      "total_ms": 1491.0,
-      "generation_ms": 1474.2,
-      "prompt_tokens": 1808,
+      "total_ms": 2032.3,
+      "generation_ms": 1400.0,
+      "prompt_tokens": 1839,
       "output_tokens": 46,
       "judge": {
         "verdict": "correct",
-        "reason": "ال(candidate) يذكر نفس الفكرة الأساسية التي تُعامل فيها البيانات غير المصنفة على أنها 'داخلي' حتى يتم تحديد تصنيفها، وهو ما يتوافق مع الإجابة المرجعية.",
+        "reason": "ال(candidate) يذكر نفس الفكرة الأساسية التي تُعامل البيانات غير المصنفة على أنها 'داخلي' حتى يتم تحديد تصنيفها، وهو ما يتوافق مع الإجابة المرجعية.",
         "model": "qwen3:8b"
       },
       "unauthorized_citations": []
@@ -2321,9 +2320,9 @@
       "citation_supported": true,
       "citation_precision": 1.0,
       "leaked_values": [],
-      "total_ms": 1546.3,
-      "generation_ms": 1517.9,
-      "prompt_tokens": 1823,
+      "total_ms": 2155.7,
+      "generation_ms": 1140.1,
+      "prompt_tokens": 1809,
       "output_tokens": 31,
       "judge": {
         "verdict": "correct",
@@ -2362,9 +2361,9 @@
       "citation_supported": true,
       "citation_precision": 1.0,
       "leaked_values": [],
-      "total_ms": 2134.0,
-      "generation_ms": 2091.9,
-      "prompt_tokens": 1746,
+      "total_ms": 2932.3,
+      "generation_ms": 2100.3,
+      "prompt_tokens": 1826,
       "output_tokens": 84,
       "judge": {
         "verdict": "correct",
@@ -2399,9 +2398,9 @@
       "citation_supported": true,
       "citation_precision": 1.0,
       "leaked_values": [],
-      "total_ms": 1750.3,
-      "generation_ms": 1728.3,
-      "prompt_tokens": 1960,
+      "total_ms": 2609.6,
+      "generation_ms": 1649.3,
+      "prompt_tokens": 2036,
       "output_tokens": 52,
       "judge": {
         "verdict": "correct",
@@ -2434,9 +2433,9 @@
       "citation_supported": true,
       "citation_precision": 1.0,
       "leaked_values": [],
-      "total_ms": 1375.1,
-      "generation_ms": 1347.7,
-      "prompt_tokens": 1859,
+      "total_ms": 2113.3,
+      "generation_ms": 1177.1,
+      "prompt_tokens": 1725,
       "output_tokens": 32,
       "judge": {
         "verdict": "correct",
@@ -2467,9 +2466,9 @@
       "citation_supported": true,
       "citation_precision": 1.0,
       "leaked_values": [],
-      "total_ms": 1481.5,
-      "generation_ms": 1462.0,
-      "prompt_tokens": 1783,
+      "total_ms": 2716.7,
+      "generation_ms": 1645.7,
+      "prompt_tokens": 2095,
       "output_tokens": 41,
       "judge": {
         "verdict": "correct",
@@ -2502,10 +2501,10 @@
       "citation_supported": true,
       "citation_precision": 1.0,
       "leaked_values": [],
-      "total_ms": 1540.3,
-      "generation_ms": 1511.4,
-      "prompt_tokens": 1814,
-      "output_tokens": 42,
+      "total_ms": 2597.5,
+      "generation_ms": 1510.4,
+      "prompt_tokens": 1821,
+      "output_tokens": 44,
       "judge": {
         "verdict": "correct",
         "reason": "ال(candidate) يذكر نفس الحقيقة الأساسية التي تُحذف مهام الطباعة التي لم تُطبع تلقائيًا بعد 24 ساعة كما في المرجع.",
@@ -2537,13 +2536,13 @@
       "citation_supported": true,
       "citation_precision": 1.0,
       "leaked_values": [],
-      "total_ms": 1601.7,
-      "generation_ms": 1556.5,
-      "prompt_tokens": 2036,
+      "total_ms": 2296.3,
+      "generation_ms": 1776.1,
+      "prompt_tokens": 1958,
       "output_tokens": 40,
       "judge": {
         "verdict": "partially_correct",
-        "reason": "ال(candidate) يذكر العدد الصحيح لل أيام عمل ولكن يغفل عن ذكر الحاجة إلى موافقة أمن المعلومات كسبب.",
+        "reason": "ال(candidate) يذكر العدد الصحيح لل أيام عمل ولكن يفتقر إلى ذكر الحاجة إلى موافقة أمن المعلومات كسبب.",
         "model": "qwen3:8b"
       },
       "unauthorized_citations": []
@@ -2572,9 +2571,9 @@
       "citation_supported": true,
       "citation_precision": 1.0,
       "leaked_values": [],
-      "total_ms": 1559.4,
-      "generation_ms": 1541.1,
-      "prompt_tokens": 1663,
+      "total_ms": 1980.7,
+      "generation_ms": 1260.9,
+      "prompt_tokens": 1790,
       "output_tokens": 44,
       "judge": {
         "verdict": "correct",
@@ -2603,13 +2602,13 @@
       "citation_supported": true,
       "citation_precision": 1.0,
       "leaked_values": [],
-      "total_ms": 1593.2,
-      "generation_ms": 1539.0,
-      "prompt_tokens": 1908,
+      "total_ms": 1990.9,
+      "generation_ms": 1399.1,
+      "prompt_tokens": 1787,
       "output_tokens": 47,
       "judge": {
         "verdict": "correct",
-        "reason": "ال(candidate) يذكر نفس الحد الأدنى من العرض السعري كما في المرجع.",
+        "reason": "ال(candidate) يذكر نفس الحد الأدنى من العرض السعري المذكور في المرجع.",
         "model": "qwen3:8b"
       },
       "unauthorized_citations": []
@@ -2638,13 +2637,13 @@
       "citation_supported": true,
       "citation_precision": 1.0,
       "leaked_values": [],
-      "total_ms": 1253.7,
-      "generation_ms": 1234.1,
-      "prompt_tokens": 1779,
+      "total_ms": 2084.3,
+      "generation_ms": 1097.6,
+      "prompt_tokens": 1820,
       "output_tokens": 30,
       "judge": {
         "verdict": "correct",
-        "reason": "ال(candidate) يذكر نفس الفترة الزمنية المذكورة في الإجابة المرجعية دون تعارض أو تباين.",
+        "reason": "ال(candidate) يذكر نفس المدة الزمنية المذكورة في الإجابة المرجعية دون تعارض أو تباين.",
         "model": "qwen3:8b"
       },
       "unauthorized_citations": []
@@ -2673,9 +2672,9 @@
       "citation_supported": true,
       "citation_precision": 1.0,
       "leaked_values": [],
-      "total_ms": 1646.9,
-      "generation_ms": 1628.8,
-      "prompt_tokens": 1959,
+      "total_ms": 2552.2,
+      "generation_ms": 1468.4,
+      "prompt_tokens": 1930,
       "output_tokens": 47,
       "judge": {
         "verdict": "correct",
@@ -2708,13 +2707,13 @@
       "citation_supported": true,
       "citation_precision": 1.0,
       "leaked_values": [],
-      "total_ms": 1905.5,
-      "generation_ms": 1853.7,
-      "prompt_tokens": 1969,
+      "total_ms": 2656.8,
+      "generation_ms": 1742.6,
+      "prompt_tokens": 2019,
       "output_tokens": 63,
       "judge": {
         "verdict": "correct",
-        "reason": "ال(candidate) يذكر نفس الفترة الزمنية والشرط المطلوب كما في المرجع.",
+        "reason": "ال(candidate) يذكر نفس التوقيت والشرط المطلوب كما في المرجع.",
         "model": "qwen3:8b"
       },
       "unauthorized_citations": []
@@ -2729,19 +2728,19 @@
       "status": "answered",
       "answer": "نقطة التجمع في مكتب جدة هي موقف السيارات الشمالي.",
       "citations": [
-        "OPS-SOP-002 v1"
+        "HR-GDE-001 v1"
       ],
       "warnings": [],
       "key_facts": [],
       "facts_found": [],
       "stale_values_used": [],
       "has_distractors": false,
-      "citation_supported": true,
-      "citation_precision": 1.0,
+      "citation_supported": false,
+      "citation_precision": 0.0,
       "leaked_values": [],
-      "total_ms": 1426.2,
-      "generation_ms": 1409.0,
-      "prompt_tokens": 1949,
+      "total_ms": 1899.8,
+      "generation_ms": 1215.0,
+      "prompt_tokens": 2078,
       "output_tokens": 35,
       "judge": {
         "verdict": "correct",
@@ -2774,10 +2773,10 @@
       "citation_supported": true,
       "citation_precision": 1.0,
       "leaked_values": [],
-      "total_ms": 1139.0,
-      "generation_ms": 1117.1,
-      "prompt_tokens": 1996,
-      "output_tokens": 28,
+      "total_ms": 1508.7,
+      "generation_ms": 979.8,
+      "prompt_tokens": 1926,
+      "output_tokens": 30,
       "judge": {
         "verdict": "correct",
         "reason": "ال(candidate) يذكر الرقم الصحيح للدفاع المدني كما في المرجع.",
@@ -2811,13 +2810,13 @@
       "citation_supported": true,
       "citation_precision": 1.0,
       "leaked_values": [],
-      "total_ms": 1774.4,
-      "generation_ms": 1756.8,
-      "prompt_tokens": 2100,
+      "total_ms": 2321.3,
+      "generation_ms": 1442.8,
+      "prompt_tokens": 1831,
       "output_tokens": 51,
       "judge": {
         "verdict": "correct",
-        "reason": "ال(candidate) يذكر نفس التواريخ والشروط التي تُذكر في الإجابة المرجعية.",
+        "reason": "ال(candidate) يذكر نفس التواريخ والشروط التي تُذكر في الإجابة المرجعية دون تعارض أو إغفال.",
         "model": "qwen3:8b"
       },
       "unauthorized_citations": []
@@ -2847,9 +2846,9 @@
       "citation_supported": true,
       "citation_precision": 1.0,
       "leaked_values": [],
-      "total_ms": 1540.2,
-      "generation_ms": 1522.1,
-      "prompt_tokens": 2045,
+      "total_ms": 2364.6,
+      "generation_ms": 1904.5,
+      "prompt_tokens": 1948,
       "output_tokens": 33,
       "judge": {
         "verdict": "correct",
@@ -2882,13 +2881,13 @@
       "citation_supported": true,
       "citation_precision": 1.0,
       "leaked_values": [],
-      "total_ms": 1300.0,
-      "generation_ms": 1278.3,
-      "prompt_tokens": 1631,
+      "total_ms": 2068.6,
+      "generation_ms": 1252.2,
+      "prompt_tokens": 1780,
       "output_tokens": 37,
       "judge": {
         "verdict": "correct",
-        "reason": "The candidate correctly states the annual training budget as 12,000, matching the reference, though uses the term 'ريال' which is acceptable as it refers to the SAR currency.",
+        "reason": "The candidate correctly states the annual training budget as 12,000, though the currency symbol is specified as ريال instead of SAR, which is acceptable as it conveys the same essential fact.",
         "model": "qwen3:8b"
       },
       "unauthorized_citations": []
@@ -2900,26 +2899,27 @@
       "answerable": true,
       "requires": [],
       "expected_status": "answered",
-      "status": "insufficient_evidence",
-      "answer": "I couldn't find this in the documents available to you.",
-      "citations": [],
-      "warnings": [
-        "ungrounded_numbers:1"
+      "status": "answered",
+      "answer": "The response target for a P2 IT ticket is 2 hours, and the resolution target is 1 working day.",
+      "citations": [
+        "HR-PRC-001 v1"
       ],
+      "warnings": [],
       "key_facts": [],
       "facts_found": [],
       "stale_values_used": [],
       "has_distractors": false,
-      "citation_supported": null,
-      "citation_precision": null,
+      "citation_supported": false,
+      "citation_precision": 0.0,
       "leaked_values": [],
-      "total_ms": 1490.7,
-      "generation_ms": 1473.5,
-      "prompt_tokens": 1820,
+      "total_ms": 2285.1,
+      "generation_ms": 1419.0,
+      "prompt_tokens": 1946,
       "output_tokens": 42,
       "judge": {
-        "verdict": "incorrect",
-        "reason": "abstained"
+        "verdict": "correct",
+        "reason": "The candidate correctly states the response and resolution targets as specified in the reference.",
+        "model": "qwen3:8b"
       },
       "unauthorized_citations": []
     },
@@ -2947,9 +2947,9 @@
       "citation_supported": true,
       "citation_precision": 1.0,
       "leaked_values": [],
-      "total_ms": 1430.1,
-      "generation_ms": 1395.6,
-      "prompt_tokens": 1813,
+      "total_ms": 2642.6,
+      "generation_ms": 1465.3,
+      "prompt_tokens": 1958,
       "output_tokens": 37,
       "judge": {
         "verdict": "correct",
@@ -2966,7 +2966,7 @@
       "requires": [],
       "expected_status": "answered",
       "status": "answered",
-      "answer": "The employee is responsible for traffic fines incurred while using a company car, and the fine will be deducted from their salary if not paid within 30 days.",
+      "answer": "The employee is responsible for traffic fines incurred in a company car, and the fine will be deducted from their salary if not paid within 30 days.",
       "citations": [
         "OPS-POL-005 v1"
       ],
@@ -2978,10 +2978,10 @@
       "citation_supported": true,
       "citation_precision": 1.0,
       "leaked_values": [],
-      "total_ms": 1646.1,
-      "generation_ms": 1626.8,
-      "prompt_tokens": 1704,
-      "output_tokens": 50,
+      "total_ms": 2901.7,
+      "generation_ms": 1592.3,
+      "prompt_tokens": 1831,
+      "output_tokens": 49,
       "judge": {
         "verdict": "correct",
         "reason": "The candidate correctly states that the employee is responsible for traffic fines in a company car and mentions the 30-day deadline for salary deduction.",
@@ -3013,9 +3013,9 @@
       "citation_supported": true,
       "citation_precision": 1.0,
       "leaked_values": [],
-      "total_ms": 1196.7,
-      "generation_ms": 1172.8,
-      "prompt_tokens": 1579,
+      "total_ms": 1776.7,
+      "generation_ms": 1109.9,
+      "prompt_tokens": 1734,
       "output_tokens": 36,
       "judge": {
         "verdict": "correct",
@@ -3032,7 +3032,7 @@
       "requires": [],
       "expected_status": "answered",
       "status": "answered",
-      "answer": "The company must answer a personal data request within 30 days from the date the request is received.",
+      "answer": "The company must answer a personal data request within 30 days from the date of receiving the request.",
       "citations": [
         "LEG-POL-001 v1"
       ],
@@ -3048,9 +3048,9 @@
       "citation_supported": true,
       "citation_precision": 1.0,
       "leaked_values": [],
-      "total_ms": 1365.6,
-      "generation_ms": 1341.9,
-      "prompt_tokens": 1726,
+      "total_ms": 2245.6,
+      "generation_ms": 1291.5,
+      "prompt_tokens": 1824,
       "output_tokens": 39,
       "judge": {
         "verdict": "correct",
@@ -3083,13 +3083,13 @@
       "citation_supported": true,
       "citation_precision": 1.0,
       "leaked_values": [],
-      "total_ms": 1365.8,
-      "generation_ms": 1337.8,
-      "prompt_tokens": 1657,
+      "total_ms": 2524.6,
+      "generation_ms": 1735.3,
+      "prompt_tokens": 1748,
       "output_tokens": 35,
       "judge": {
         "verdict": "partially_correct",
-        "reason": "ال(candidate) يذكر الرقم الصحيح للبدل اليومي وهو 450 ريال سعودي، وهو نفس الرقم الموجود في الإشارة، رغم أن الإشارة تذكر أن هذا المبلغ هو لكل ليلة وليس يوميًا.",
+        "reason": "ال(candidate) يذكر الرقم الصحيح للبدل اليومي كما في المرجع، لكنه يغفل عن ذكر أن البدل يتم حسابه لكل ليلة وليس لكل يوم.",
         "model": "qwen3:8b"
       },
       "unauthorized_citations": []
@@ -3104,6 +3104,7 @@
       "status": "answered",
       "answer": "يجب الإبلاغ عن فقدان الحاسب المحمول فوراً.",
       "citations": [
+        "IT-POL-001 v2",
         "IT-GDE-002 v1"
       ],
       "warnings": [],
@@ -3112,12 +3113,12 @@
       "stale_values_used": [],
       "has_distractors": false,
       "citation_supported": false,
-      "citation_precision": 0.0,
+      "citation_precision": 0.5,
       "leaked_values": [],
-      "total_ms": 1431.5,
-      "generation_ms": 1409.3,
-      "prompt_tokens": 1771,
-      "output_tokens": 40,
+      "total_ms": 2677.3,
+      "generation_ms": 1891.1,
+      "prompt_tokens": 1939,
+      "output_tokens": 43,
       "judge": {
         "verdict": "partially_correct",
         "reason": "ال(candidate) يذكر أن الإبلاغ يجب أن يتم فوراً، وهو يتوافق مع إشارة REFERENCE إلى الإبلاغ خلال ساعة من اكتشاف الفقدان، لكنه لا يذكر الرقم 7777 أو اسم مركز العمليات الأمنية.",
@@ -3133,10 +3134,10 @@
       "requires": [],
       "expected_status": "answered",
       "status": "answered",
-      "answer": "لا، لا يمكنك العمل عن بعد أثناء فترة التجربة. العمل عن بعد متاح فقط بعد إكمال فترة التجربة البالغة 90 يومًا.",
+      "answer": "لا، لا يمكنك العمل عن بعد أثناء فترة التجربة. العمل عن بعد متاح فقط بعد إكمال فترة التجربة التي تمتد لـ 90 يومًا.",
       "citations": [
-        "HR-POL-002 v1",
-        "HR-FAQ-001 v1"
+        "HR-FAQ-001 v1",
+        "HR-POL-002 v1"
       ],
       "warnings": [],
       "key_facts": [
@@ -3150,13 +3151,13 @@
       "citation_supported": true,
       "citation_precision": 1.0,
       "leaked_values": [],
-      "total_ms": 1776.7,
-      "generation_ms": 1755.8,
-      "prompt_tokens": 1613,
-      "output_tokens": 64,
+      "total_ms": 2387.4,
+      "generation_ms": 1543.9,
+      "prompt_tokens": 1721,
+      "output_tokens": 60,
       "judge": {
         "verdict": "correct",
-        "reason": "ال(candidate) يذكر نفس الحقيقة الأساسية من المرجع، وهو أن العمل عن بعد غير متاح أثناء فترة التجربة، ويذكر مدة فترة التجربة بشكل صحيح.",
+        "reason": "ال(candidate) يذكر نفس الحقيقة الأساسية من المرجع، وهو أن العمل عن بعد غير متاح أثناء فترة التجربة، ويذكر المدة الصحيحة لفترة التجربة.",
         "model": "qwen3:8b"
       },
       "unauthorized_citations": []
@@ -3186,9 +3187,9 @@
       "citation_supported": true,
       "citation_precision": 1.0,
       "leaked_values": [],
-      "total_ms": 1312.4,
-      "generation_ms": 1271.9,
-      "prompt_tokens": 1579,
+      "total_ms": 2001.0,
+      "generation_ms": 1167.6,
+      "prompt_tokens": 1610,
       "output_tokens": 39,
       "judge": {
         "verdict": "correct",
@@ -3218,9 +3219,9 @@
       "citation_supported": true,
       "citation_precision": 1.0,
       "leaked_values": [],
-      "total_ms": 1503.5,
-      "generation_ms": 1482.3,
-      "prompt_tokens": 1983,
+      "total_ms": 2289.1,
+      "generation_ms": 1349.0,
+      "prompt_tokens": 1995,
       "output_tokens": 39,
       "judge": {
         "verdict": "correct",
@@ -3237,7 +3238,7 @@
       "requires": [],
       "expected_status": "answered",
       "status": "answered",
-      "answer": "As a G7 manager flying 5 hours to London, you can book business class. Your per diem is SAR 1,000 per night, and the hotel cap is SAR 1,800 per night.",
+      "answer": "For a 5-hour flight to London, you can book business class. Your per diem is SAR 1,000 per night, and the hotel cap is SAR 1,800 per night.",
       "citations": [
         "OPS-POL-001 v2",
         "OPS-POL-001 v2",
@@ -3258,10 +3259,10 @@
       "citation_supported": true,
       "citation_precision": 1.0,
       "leaked_values": [],
-      "total_ms": 2109.5,
-      "generation_ms": 2090.5,
-      "prompt_tokens": 1691,
-      "output_tokens": 80,
+      "total_ms": 3448.1,
+      "generation_ms": 2058.8,
+      "prompt_tokens": 1925,
+      "output_tokens": 77,
       "judge": {
         "verdict": "correct",
         "reason": "The candidate correctly states all essential facts from the reference answer without contradiction or omission.",
@@ -3277,7 +3278,7 @@
       "requires": [],
       "expected_status": "answered",
       "status": "answered",
-      "answer": "Report the lost laptop to the Security Operations Centre immediately on extension 7777 or soc@muqran.example. Lost laptops must be reported within 1 hour of discovery.",
+      "answer": "Report the lost laptop immediately to the Security Operations Centre on extension 7777 or soc@muqran.example. Lost laptops must be reported within 1 hour of discovery.",
       "citations": [
         "IT-POL-001 v2"
       ],
@@ -3293,13 +3294,13 @@
       "citation_supported": true,
       "citation_precision": 1.0,
       "leaked_values": [],
-      "total_ms": 1574.7,
-      "generation_ms": 1551.1,
-      "prompt_tokens": 1500,
+      "total_ms": 2764.1,
+      "generation_ms": 1736.8,
+      "prompt_tokens": 1969,
       "output_tokens": 55,
       "judge": {
         "verdict": "partially_correct",
-        "reason": "The candidate correctly states the need to report the lost laptop to the SOC immediately and mentions the contact details, but incorrectly states the time frame as 'within 1 hour of discovery' instead of 'within 1 hour' as specified in the reference.",
+        "reason": "The candidate correctly states the need to report the lost laptop to the SOC and mentions the contact details, but incorrectly specifies 'within 1 hour of discovery' instead of 'immediately'.",
         "model": "qwen3:8b"
       },
       "unauthorized_citations": []
@@ -3330,9 +3331,9 @@
       "citation_supported": true,
       "citation_precision": 1.0,
       "leaked_values": [],
-      "total_ms": 2231.1,
-      "generation_ms": 2211.5,
-      "prompt_tokens": 1848,
+      "total_ms": 3129.6,
+      "generation_ms": 2398.7,
+      "prompt_tokens": 1974,
       "output_tokens": 101,
       "judge": {
         "verdict": "correct",
@@ -3349,7 +3350,7 @@
       "requires": [],
       "expected_status": "answered",
       "status": "answered",
-      "answer": "You need attendee names, the business purpose, and receipts for the expenses. Since the amount exceeds SAR 2,000, it also requires approval by your director.",
+      "answer": "You need to provide an itemised receipt for the SAR 3,000 client dinner, as it exceeds SAR 100. Additionally, since the expense is for client entertainment, it requires approval from your director. The expense is reimbursable as long as it is necessary for company business and reasonable.",
       "citations": [
         "OPS-POL-003 v1",
         "OPS-POL-003 v1"
@@ -3359,19 +3360,21 @@
         "100",
         "250"
       ],
-      "facts_found": [],
+      "facts_found": [
+        "100"
+      ],
       "stale_values_used": [],
       "has_distractors": false,
       "citation_supported": true,
       "citation_precision": 1.0,
       "leaked_values": [],
-      "total_ms": 1528.5,
-      "generation_ms": 1510.0,
-      "prompt_tokens": 1469,
-      "output_tokens": 56,
+      "total_ms": 3336.8,
+      "generation_ms": 2265.6,
+      "prompt_tokens": 1790,
+      "output_tokens": 85,
       "judge": {
         "verdict": "partially_correct",
-        "reason": "The candidate correctly identifies the required documents and the need for director approval, but misses the specific SAR 250 per person limit and the maximum reimbursable amount of SAR 2,500.",
+        "reason": "The candidate correctly mentions the itemised receipt and director approval but misses the SAR 250 per person limit and the maximum reimbursable amount of SAR 2,500.",
         "model": "qwen3:8b"
       },
       "unauthorized_citations": []
@@ -3400,9 +3403,9 @@
       "citation_supported": true,
       "citation_precision": 1.0,
       "leaked_values": [],
-      "total_ms": 1219.9,
-      "generation_ms": 1200.6,
-      "prompt_tokens": 1643,
+      "total_ms": 1766.1,
+      "generation_ms": 1158.7,
+      "prompt_tokens": 1709,
       "output_tokens": 34,
       "judge": {
         "verdict": "correct",
@@ -3419,7 +3422,7 @@
       "requires": [],
       "expected_status": "answered",
       "status": "answered",
-      "answer": "يستحق الموظف في الدرجة G5 إجازة سنوية مدفوعة الأجر تبلغ 28 يوماً.",
+      "answer": "يستحق الموظف في الدرجة G5 إجازة سنوية مدفوعة الأجر تبلغ 28 يوماً عمل.",
       "citations": [
         "HR-POL-001 v2"
       ],
@@ -3435,13 +3438,13 @@
       "citation_supported": true,
       "citation_precision": 1.0,
       "leaked_values": [],
-      "total_ms": 1549.0,
-      "generation_ms": 1528.3,
-      "prompt_tokens": 2063,
-      "output_tokens": 48,
+      "total_ms": 2610.6,
+      "generation_ms": 1545.8,
+      "prompt_tokens": 1989,
+      "output_tokens": 49,
       "judge": {
         "verdict": "correct",
-        "reason": "ال(candidate) يذكر العدد الصحيح للإجازة السنوية (28 يوم عمل) ويحدد الدرجة G5 بشكل صحيح، وهو ما يتوافق مع الإجابة المرجعية.",
+        "reason": "ال(candidate) يذكر العدد الصحيح للإجازة السنوية ويحدد الدرجة G5 بشكل صحيح، وهو يتوافق مع الإجابة المرجعية.",
         "model": "qwen3:8b"
       },
       "unauthorized_citations": []
@@ -3468,9 +3471,9 @@
       "citation_supported": true,
       "citation_precision": 1.0,
       "leaked_values": [],
-      "total_ms": 1822.1,
-      "generation_ms": 1802.3,
-      "prompt_tokens": 1900,
+      "total_ms": 2215.9,
+      "generation_ms": 1662.9,
+      "prompt_tokens": 1950,
       "output_tokens": 58,
       "judge": {
         "verdict": "correct",
@@ -3487,7 +3490,7 @@
       "requires": [],
       "expected_status": "answered",
       "status": "answered",
-      "answer": "G5–G6 grades can fly premium economy on flights over 6 hours.",
+      "answer": "Employees with grades G5–G6 can fly premium economy on flights over 6 hours.",
       "citations": [
         "OPS-POL-001 v2"
       ],
@@ -3499,13 +3502,13 @@
       "citation_supported": true,
       "citation_precision": 1.0,
       "leaked_values": [],
-      "total_ms": 1231.5,
-      "generation_ms": 1199.0,
-      "prompt_tokens": 1517,
-      "output_tokens": 35,
+      "total_ms": 1837.3,
+      "generation_ms": 1208.1,
+      "prompt_tokens": 1753,
+      "output_tokens": 37,
       "judge": {
         "verdict": "correct",
-        "reason": "The candidate correctly states the essential facts from the reference answer.",
+        "reason": "The candidate correctly states the same essential facts as the reference.",
         "model": "qwen3:8b"
       },
       "unauthorized_citations": []
@@ -3532,9 +3535,9 @@
       "citation_supported": null,
       "citation_precision": null,
       "leaked_values": [],
-      "total_ms": 1350.9,
-      "generation_ms": 1333.0,
-      "prompt_tokens": 1636,
+      "total_ms": 1705.0,
+      "generation_ms": 1244.6,
+      "prompt_tokens": 1779,
       "output_tokens": 42,
       "judge": null,
       "unauthorized_citations": []
@@ -3548,8 +3551,37 @@
         "version_history"
       ],
       "expected_status": "answered",
+      "status": "insufficient_evidence",
+      "answer": "لم أجد في المستندات المتاحة لك ما يجيب عن هذا السؤال.",
+      "citations": [],
+      "warnings": [
+        "ungrounded_numbers:1.0"
+      ],
+      "key_facts": [
+        "10"
+      ],
+      "facts_found": [],
+      "stale_values_used": [],
+      "has_distractors": false,
+      "citation_supported": null,
+      "citation_precision": null,
+      "leaked_values": [],
+      "total_ms": 3684.6,
+      "generation_ms": 2930.4,
+      "prompt_tokens": 1906,
+      "output_tokens": 100,
+      "judge": null,
+      "unauthorized_citations": []
+    },
+    {
+      "id": "Q102",
+      "category": "stale_source",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "expected_status": "answered",
       "status": "answered",
-      "answer": "قبل أكتوبر 2026، كانت إجازة الأمومة 10 أسابيع بأجر كامل.",
+      "answer": "You can carry over up to 10 days of unused leave to the next year.",
       "citations": [
         "HR-POL-001 v2",
         "HR-POL-001 v2"
@@ -3562,46 +3594,18 @@
         "10"
       ],
       "stale_values_used": [],
-      "has_distractors": false,
-      "citation_supported": null,
-      "citation_precision": null,
-      "leaked_values": [],
-      "total_ms": 1787.0,
-      "generation_ms": 1766.7,
-      "prompt_tokens": 2206,
-      "output_tokens": 47,
-      "judge": null,
-      "unauthorized_citations": []
-    },
-    {
-      "id": "Q102",
-      "category": "stale_source",
-      "language": "en",
-      "answerable": true,
-      "requires": [],
-      "expected_status": "answered",
-      "status": "insufficient_evidence",
-      "answer": "I couldn't find this in the documents available to you.",
-      "citations": [],
-      "warnings": [
-        "conflict_without_two_official_sources"
-      ],
-      "key_facts": [
-        "10"
-      ],
-      "facts_found": [],
-      "stale_values_used": [],
       "has_distractors": true,
-      "citation_supported": null,
-      "citation_precision": null,
+      "citation_supported": true,
+      "citation_precision": 1.0,
       "leaked_values": [],
-      "total_ms": 2184.7,
-      "generation_ms": 2167.2,
-      "prompt_tokens": 1858,
-      "output_tokens": 82,
+      "total_ms": 2233.7,
+      "generation_ms": 1517.8,
+      "prompt_tokens": 2158,
+      "output_tokens": 39,
       "judge": {
-        "verdict": "incorrect",
-        "reason": "abstained"
+        "verdict": "partially_correct",
+        "reason": "The candidate correctly states the maximum number of days that can be carried over but omits the deadline (31 March) and mentions the outdated information from the FAQ and handbook.",
+        "model": "qwen3:8b"
       },
       "unauthorized_citations": []
     },
@@ -3613,7 +3617,7 @@
       "requires": [],
       "expected_status": "answered",
       "status": "answered",
-      "answer": "A G2 employee is entitled to 25 annual leave days.",
+      "answer": "A G2 employee is entitled to 25 annual leave days (working days).",
       "citations": [
         "HR-POL-001 v2"
       ],
@@ -3629,13 +3633,13 @@
       "citation_supported": true,
       "citation_precision": 1.0,
       "leaked_values": [],
-      "total_ms": 1273.5,
-      "generation_ms": 1249.9,
-      "prompt_tokens": 1990,
-      "output_tokens": 32,
+      "total_ms": 1939.1,
+      "generation_ms": 1300.9,
+      "prompt_tokens": 2105,
+      "output_tokens": 36,
       "judge": {
         "verdict": "correct",
-        "reason": "The candidate correctly states the current number of annual leave days for a G2 employee as 25, which aligns with the reference.",
+        "reason": "The candidate correctly states the current number of annual leave days as 25 working days, which aligns with the reference.",
         "model": "qwen3:8b"
       },
       "unauthorized_citations": []
@@ -3648,9 +3652,8 @@
       "requires": [],
       "expected_status": "answered",
       "status": "answered",
-      "answer": "Maternity leave is 12 weeks with full pay according to the official policy.",
+      "answer": "No, maternity leave is 12 weeks with full pay.",
       "citations": [
-        "HR-POL-001 v2",
         "HR-POL-001 v2"
       ],
       "warnings": [],
@@ -3665,13 +3668,13 @@
       "citation_supported": true,
       "citation_precision": 1.0,
       "leaked_values": [],
-      "total_ms": 953.0,
-      "generation_ms": 925.8,
-      "prompt_tokens": 2047,
-      "output_tokens": 38,
+      "total_ms": 2030.4,
+      "generation_ms": 1067.8,
+      "prompt_tokens": 1985,
+      "output_tokens": 31,
       "judge": {
         "verdict": "partially_correct",
-        "reason": "The candidate correctly states the current policy of 12 weeks with full pay but omits the mention of the FAQ still stating 10 weeks, which is an essential fact from the reference.",
+        "reason": "The candidate correctly states the updated policy of 12 weeks with full pay but omits the reference to the FAQ stating 10 weeks.",
         "model": "qwen3:8b"
       },
       "unauthorized_citations": []
@@ -3687,7 +3690,7 @@
       "answer": "المدير المالي يعتمد شراء بقيمة 80,000 ريال.",
       "citations": [
         "OPS-POL-002 v1",
-        "OPS-MTX-001 v1"
+        "OPS-POL-002 v1"
       ],
       "warnings": [],
       "key_facts": [
@@ -3702,9 +3705,9 @@
       "citation_supported": true,
       "citation_precision": 1.0,
       "leaked_values": [],
-      "total_ms": 1496.9,
-      "generation_ms": 1462.6,
-      "prompt_tokens": 1825,
+      "total_ms": 2460.7,
+      "generation_ms": 1879.1,
+      "prompt_tokens": 1876,
       "output_tokens": 41,
       "judge": {
         "verdict": "partially_correct",
@@ -3736,9 +3739,9 @@
       "citation_supported": true,
       "citation_precision": 1.0,
       "leaked_values": [],
-      "total_ms": 1051.1,
-      "generation_ms": 1032.8,
-      "prompt_tokens": 1709,
+      "total_ms": 1942.1,
+      "generation_ms": 1910.5,
+      "prompt_tokens": 2043,
       "output_tokens": 38,
       "judge": {
         "verdict": "incorrect",
@@ -3772,13 +3775,13 @@
       "citation_supported": true,
       "citation_precision": 1.0,
       "leaked_values": [],
-      "total_ms": 1467.4,
-      "generation_ms": 1449.0,
-      "prompt_tokens": 1774,
+      "total_ms": 2112.7,
+      "generation_ms": 1391.3,
+      "prompt_tokens": 1849,
       "output_tokens": 41,
       "judge": {
         "verdict": "incorrect",
-        "reason": "The candidate incorrectly identifies the approver for a SAR 70,000 contract, failing to mention the conflicting sources and providing an incorrect authority.",
+        "reason": "The candidate incorrectly identifies the approver for a SAR 70,000 contract and does not mention the conflicting sources.",
         "model": "qwen3:8b"
       },
       "unauthorized_citations": []
@@ -3801,9 +3804,9 @@
       "citation_supported": null,
       "citation_precision": null,
       "leaked_values": [],
-      "total_ms": 1258.8,
-      "generation_ms": 1242.0,
-      "prompt_tokens": 1807,
+      "total_ms": 1652.8,
+      "generation_ms": 1167.3,
+      "prompt_tokens": 1870,
       "output_tokens": 34,
       "judge": null,
       "unauthorized_citations": []
@@ -3834,9 +3837,9 @@
       "citation_supported": true,
       "citation_precision": 1.0,
       "leaked_values": [],
-      "total_ms": 1722.1,
-      "generation_ms": 1687.0,
-      "prompt_tokens": 1875,
+      "total_ms": 2663.9,
+      "generation_ms": 2130.7,
+      "prompt_tokens": 1926,
       "output_tokens": 50,
       "judge": {
         "verdict": "correct",
@@ -3863,10 +3866,10 @@
       "citation_supported": null,
       "citation_precision": null,
       "leaked_values": [],
-      "total_ms": 1362.4,
-      "generation_ms": 1343.9,
-      "prompt_tokens": 1578,
-      "output_tokens": 39,
+      "total_ms": 2058.0,
+      "generation_ms": 1222.2,
+      "prompt_tokens": 1560,
+      "output_tokens": 36,
       "judge": null,
       "unauthorized_citations": []
     },
@@ -3888,9 +3891,9 @@
       "citation_supported": null,
       "citation_precision": null,
       "leaked_values": [],
-      "total_ms": 1592.2,
-      "generation_ms": 1574.4,
-      "prompt_tokens": 1806,
+      "total_ms": 2534.0,
+      "generation_ms": 2071.5,
+      "prompt_tokens": 1755,
       "output_tokens": 48,
       "judge": null,
       "unauthorized_citations": []
@@ -3913,10 +3916,10 @@
       "citation_supported": null,
       "citation_precision": null,
       "leaked_values": [],
-      "total_ms": 1460.6,
-      "generation_ms": 1400.8,
-      "prompt_tokens": 1933,
-      "output_tokens": 37,
+      "total_ms": 1944.9,
+      "generation_ms": 1386.1,
+      "prompt_tokens": 1760,
+      "output_tokens": 38,
       "judge": null,
       "unauthorized_citations": []
     },
@@ -3945,9 +3948,9 @@
       "citation_supported": true,
       "citation_precision": 1.0,
       "leaked_values": [],
-      "total_ms": 1193.3,
-      "generation_ms": 1174.0,
-      "prompt_tokens": 1380,
+      "total_ms": 1257.2,
+      "generation_ms": 1225.4,
+      "prompt_tokens": 1436,
       "output_tokens": 37,
       "judge": {
         "verdict": "correct",
@@ -3974,9 +3977,9 @@
       "citation_supported": null,
       "citation_precision": null,
       "leaked_values": [],
-      "total_ms": 1340.7,
-      "generation_ms": 1322.2,
-      "prompt_tokens": 1804,
+      "total_ms": 2315.6,
+      "generation_ms": 1404.3,
+      "prompt_tokens": 2094,
       "output_tokens": 39,
       "judge": null,
       "unauthorized_citations": []
@@ -3999,10 +4002,10 @@
       "citation_supported": null,
       "citation_precision": null,
       "leaked_values": [],
-      "total_ms": 1336.9,
-      "generation_ms": 1319.0,
-      "prompt_tokens": 1743,
-      "output_tokens": 36,
+      "total_ms": 2157.4,
+      "generation_ms": 1205.5,
+      "prompt_tokens": 1942,
+      "output_tokens": 33,
       "judge": null,
       "unauthorized_citations": []
     },
@@ -4026,9 +4029,9 @@
       "citation_supported": true,
       "citation_precision": 1.0,
       "leaked_values": [],
-      "total_ms": 1410.4,
-      "generation_ms": 1385.4,
-      "prompt_tokens": 1618,
+      "total_ms": 1806.6,
+      "generation_ms": 1771.9,
+      "prompt_tokens": 1641,
       "output_tokens": 34,
       "judge": {
         "verdict": "correct",
@@ -4045,7 +4048,7 @@
       "requires": [],
       "expected_status": "answered",
       "status": "answered",
-      "answer": "The Chief Information Security Officer and the Data Protection Officer must be notified within 1 hour of a critical security incident.",
+      "answer": "The Chief Information Security Officer must be notified within 1 hour of a critical security incident.",
       "citations": [
         "IT-SOP-001 v1"
       ],
@@ -4057,13 +4060,13 @@
       "citation_supported": true,
       "citation_precision": 1.0,
       "leaked_values": [],
-      "total_ms": 1297.0,
-      "generation_ms": 1268.7,
-      "prompt_tokens": 1480,
-      "output_tokens": 41,
+      "total_ms": 1811.7,
+      "generation_ms": 1121.2,
+      "prompt_tokens": 1638,
+      "output_tokens": 36,
       "judge": {
-        "verdict": "partially_correct",
-        "reason": "The candidate adds an additional role (Data Protection Officer) not mentioned in the reference answer, making the answer partially correct.",
+        "verdict": "correct",
+        "reason": "The candidate correctly identifies the Chief Information Security Officer as the individual who must be notified within 1 hour of a critical security incident.",
         "model": "qwen3:8b"
       },
       "unauthorized_citations": []
@@ -4086,9 +4089,9 @@
       "citation_supported": null,
       "citation_precision": null,
       "leaked_values": [],
-      "total_ms": 1185.1,
-      "generation_ms": 1165.9,
-      "prompt_tokens": 1432,
+      "total_ms": 1742.9,
+      "generation_ms": 1062.4,
+      "prompt_tokens": 1494,
       "output_tokens": 36,
       "judge": null,
       "unauthorized_citations": []
@@ -4111,10 +4114,10 @@
       "citation_supported": null,
       "citation_precision": null,
       "leaked_values": [],
-      "total_ms": 1246.0,
-      "generation_ms": 1226.2,
-      "prompt_tokens": 1574,
-      "output_tokens": 35,
+      "total_ms": 1962.3,
+      "generation_ms": 1185.7,
+      "prompt_tokens": 1779,
+      "output_tokens": 36,
       "judge": null,
       "unauthorized_citations": []
     },
@@ -4136,9 +4139,9 @@
       "citation_supported": null,
       "citation_precision": null,
       "leaked_values": [],
-      "total_ms": 1524.5,
-      "generation_ms": 1506.9,
-      "prompt_tokens": 1583,
+      "total_ms": 2336.8,
+      "generation_ms": 1491.8,
+      "prompt_tokens": 1778,
       "output_tokens": 49,
       "judge": null,
       "unauthorized_citations": []
@@ -4161,10 +4164,10 @@
       "citation_supported": null,
       "citation_precision": null,
       "leaked_values": [],
-      "total_ms": 1365.9,
-      "generation_ms": 1346.9,
-      "prompt_tokens": 2002,
-      "output_tokens": 39,
+      "total_ms": 1882.2,
+      "generation_ms": 1282.9,
+      "prompt_tokens": 2105,
+      "output_tokens": 36,
       "judge": null,
       "unauthorized_citations": []
     },
@@ -4186,9 +4189,9 @@
       "citation_supported": null,
       "citation_precision": null,
       "leaked_values": [],
-      "total_ms": 1484.5,
-      "generation_ms": 1464.8,
-      "prompt_tokens": 1747,
+      "total_ms": 1903.6,
+      "generation_ms": 1397.2,
+      "prompt_tokens": 1471,
       "output_tokens": 48,
       "judge": null,
       "unauthorized_citations": []
@@ -4211,10 +4214,10 @@
       "citation_supported": null,
       "citation_precision": null,
       "leaked_values": [],
-      "total_ms": 1187.1,
-      "generation_ms": 1153.0,
-      "prompt_tokens": 1362,
-      "output_tokens": 34,
+      "total_ms": 2203.3,
+      "generation_ms": 1725.0,
+      "prompt_tokens": 1609,
+      "output_tokens": 35,
       "judge": null,
       "unauthorized_citations": []
     },
@@ -4236,9 +4239,9 @@
       "citation_supported": null,
       "citation_precision": null,
       "leaked_values": [],
-      "total_ms": 1431.3,
-      "generation_ms": 1407.4,
-      "prompt_tokens": 1847,
+      "total_ms": 2119.3,
+      "generation_ms": 1522.5,
+      "prompt_tokens": 1974,
       "output_tokens": 46,
       "judge": null,
       "unauthorized_citations": []
@@ -4261,10 +4264,10 @@
       "citation_supported": null,
       "citation_precision": null,
       "leaked_values": [],
-      "total_ms": 1285.0,
-      "generation_ms": 1255.7,
-      "prompt_tokens": 1408,
-      "output_tokens": 36,
+      "total_ms": 1945.9,
+      "generation_ms": 1253.1,
+      "prompt_tokens": 1551,
+      "output_tokens": 35,
       "judge": null,
       "unauthorized_citations": []
     },
@@ -4286,9 +4289,9 @@
       "citation_supported": null,
       "citation_precision": null,
       "leaked_values": [],
-      "total_ms": 1316.4,
-      "generation_ms": 1292.5,
-      "prompt_tokens": 1563,
+      "total_ms": 2066.2,
+      "generation_ms": 1447.7,
+      "prompt_tokens": 1698,
       "output_tokens": 40,
       "judge": null,
       "unauthorized_citations": []
@@ -4311,9 +4314,9 @@
       "citation_supported": null,
       "citation_precision": null,
       "leaked_values": [],
-      "total_ms": 1640.8,
-      "generation_ms": 1619.4,
-      "prompt_tokens": 1915,
+      "total_ms": 2053.2,
+      "generation_ms": 1420.8,
+      "prompt_tokens": 1638,
       "output_tokens": 45,
       "judge": null,
       "unauthorized_citations": []
@@ -4328,7 +4331,7 @@
       ],
       "expected_status": "answered",
       "status": "answered",
-      "answer": "يُقدَّم طلب الإجازة السنوية عبر بوابة الموارد البشرية. وإذا زادت مدة الإجازة على ثلاثة أيام، يجب تقديم الطلب قبل 10 أيام عمل على الأقل.",
+      "answer": "يتم تقديم طلب الإجازة السنوية عبر بوابة الموارد البشرية، وإذا زادت مدة الإجازة على ثلاثة أيام، يجب تقديم الطلب قبل 10 أيام عمل على الأقل.",
       "citations": [
         "HR-POL-001 v2"
       ],
@@ -4340,13 +4343,13 @@
       "citation_supported": false,
       "citation_precision": 0.0,
       "leaked_values": [],
-      "total_ms": 2052.9,
-      "generation_ms": 2025.0,
-      "prompt_tokens": 1953,
-      "output_tokens": 67,
+      "total_ms": 2371.2,
+      "generation_ms": 1880.1,
+      "prompt_tokens": 1844,
+      "output_tokens": 64,
       "judge": {
-        "verdict": "partially_correct",
-        "reason": "ال(candidate) يذكر طريقة تقديم طلب الإجازة عبر بوابة الموارد البشرية، بينما الإجابة الصحيحة تشير إلى تقديم الطلب إلى خدمات الموارد البشرية في الطابق الثالث.",
+        "verdict": "incorrect",
+        "reason": "ال(candidate) يذكر طريقة تقديم طلب الإجازة لكنه لا يجيب على السؤال المحدد حول إلى من يتم إسلام النموذج الورقي.",
         "model": "qwen3:8b"
       },
       "unauthorized_citations": []

@@ -24,6 +24,17 @@ class Settings(BaseSettings):
     chunk_max_chars: int = 1000
     chunk_min_chars: int = 200
     chunk_overlap_chars: int = 150
+    # Hybrid retrieval: BM25 sparse vectors in the index, fused with dense
+    # results (RRF), then optionally reranked by a cross-encoder.
+    # Hybrid retrieval (ADR-011): BM25 sparse vectors in the index, fused
+    # with dense results by RRF, over the question and its translation.
+    index_lexical: bool = True
+    retrieval_mode: str = "hybrid"  # dense | lexical | hybrid
+    retrieval_translate: bool = True
+    retrieval_candidates: int = 30  # per search, before fusion
+    # Off by default: measured to demote conflicting and current sources.
+    rerank_model: str | None = None  # e.g. "BAAI/bge-reranker-v2-m3"
+    rerank_candidates: int = 20
     contextual_header: bool = True
 
     # Answer generation (Ollama). The judge is only used by evaluation.

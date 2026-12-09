@@ -25,14 +25,12 @@ def build_services() -> ApiServices:
     from app.core.config import settings
     from app.generation import OllamaChat
     from app.indexing.factory import build_indexer
-    from app.retrieval import DenseRetriever, PostgresAccessGuard
+    from app.retrieval.factory import build_retriever
     from app.storage.postgres import engine
 
     indexer = build_indexer(settings)
-    retriever = DenseRetriever(
-        indexer.embedder, indexer.vector_index, PostgresAccessGuard(engine)
-    )
     llm = OllamaChat(settings.generation_model, base_url=settings.ollama_url)
+    retriever = build_retriever(settings, indexer, engine, llm)
     return ApiServices(
         engine=engine,
         verifier=TokenVerifier.from_file(

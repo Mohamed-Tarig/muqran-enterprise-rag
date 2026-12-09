@@ -9,6 +9,15 @@ separate ``exp__*`` collection, without touching the serving index::
 
     uv run python -m eval.run_retrieval --build --prefix exp \\
         --chunker recursive --model bge-m3 --no-context --label recursive-bge
+
+Hybrid search needs a generation with BM25 vectors (``--lexical``); then
+``--mode`` picks dense, lexical or hybrid, and ``--rerank`` adds a
+cross-encoder::
+
+    uv run python -m eval.run_retrieval --build --prefix exp --lexical \
+        --mode hybrid --label hybrid
+    uv run --extra rerank python -m eval.run_retrieval --prefix exp --lexical \
+        --mode hybrid --rerank BAAI/bge-reranker-v2-m3 --label hybrid-rerank
 """
 
 import argparse
@@ -25,7 +34,7 @@ from app.core.config import settings
 from app.indexing.factory import build_indexer
 from app.indexing.indexer import Indexer, VersionMetadata
 from app.ingestion.parsed_artifacts import load_parsed_document
-from app.retrieval import DenseRetriever, PostgresAccessGuard
+from app.retrieval import HybridRetriever, PostgresAccessGuard
 from app.storage.artifacts.local import LocalArtifactStore
 from app.storage.models import Document, DocumentVersion
 from app.storage.postgres import engine
@@ -106,7 +115,7 @@ def build_from_active_versions(indexer: Indexer) -> dict:
     }
 
 
-def run(retriever: DenseRetriever, dataset: list[dict], top_k: int) -> list:
+def run(retriever: HybridRetriever, dataset: list[dict], top_k: int) -> list:
     acl = catalog_acl()
     ks = tuple(k for k in KS if k <= top_k)
     retriever.retrieve("warm-up query", ["all_employees"], top_k)  # load model
@@ -142,6 +151,16 @@ def main() -> None:
     parser.add_argument("--prefix", help="Collection prefix (e.g. exp)")
     parser.add_argument("--build", action="store_true")
     parser.add_argument("--top-k", type=int, default=10)
+    parser.add_argument("--lexical", action="store_true", help="BM25 generation")
+    parser.add_argument(
+        "--mode", default="dense", choices=("dense", "lexical", "hybrid")
+    )
+    parser.add_argument("--candidates", type=int, default=30)
+    parser.add_argument(
+        "--rerank", help="Cross-encoder model, e.g. BAAI/bge-reranker-v2-m3"
+    )
+    parser.add_argument("--rerank-candidates", type=int, default=20)
+    parser.add_argument("--translate", help="LLM for bilingual query expansion")
     args = parser.parse_args()
 
     config = settings
@@ -156,6 +175,7 @@ def main() -> None:
         embedding_model=args.model,
         contextual_header=False if args.no_context else None,
         collection_prefix=args.prefix,
+        lexical=args.lexical or None,
     )
     serving = build_indexer(settings).generation.collection
     if args.build:
@@ -167,8 +187,30 @@ def main() -> None:
     else:
         build = None
 
-    retriever = DenseRetriever(
-        indexer.embedder, indexer.vector_index, PostgresAccessGuard(engine)
+    reranker = None
+    if args.rerank:
+        from app.retrieval.rerank import CrossEncoderReranker
+
+        reranker = CrossEncoderReranker(args.rerank)
+    translator = None
+    if args.translate:
+        from app.generation import OllamaChat
+        from app.retrieval.expansion import QueryTranslator
+
+        translator = QueryTranslator(
+            OllamaChat(
+                args.translate, base_url=settings.ollama_url, max_output_tokens=128
+            )
+        )
+    retriever = HybridRetriever(
+        indexer.embedder,
+        indexer.vector_index,
+        PostgresAccessGuard(engine),
+        mode=args.mode,
+        candidates=args.candidates,
+        reranker=reranker,
+        rerank_candidates=args.rerank_candidates,
+        translator=translator,
     )
     results = run(retriever, load_dataset(), args.top_k)
     summary = summarize(results, tuple(k for k in KS if k <= args.top_k))
@@ -176,6 +218,9 @@ def main() -> None:
     report = {
         "label": args.label,
         "generation": indexer.generation.name,
+        "retriever": retriever.name,
+        "rerank_model": args.rerank,
+        "translate_model": args.translate,
         "collection": indexer.generation.collection,
         "run_at": datetime.now(UTC).isoformat(timespec="seconds"),
         "build": build,

@@ -1,0 +1,4148 @@
+{
+  "label": "exp-lexical",
+  "generation": "structure-1.0-1000-200-150__qwen3-embedding-0.6b-bm25",
+  "retriever": "lexical",
+  "rerank_model": null,
+  "collection": "exp__structure-1.0-1000-200-150__qwen3-embedding-0.6b-bm25",
+  "run_at": "2026-12-09T11:48:08+00:00",
+  "build": null,
+  "summary": {
+    "questions": 128,
+    "scored": 110,
+    "hit@1": 0.7455,
+    "hit@3": 0.8455,
+    "hit@5": 0.8545,
+    "hit@10": 0.8727,
+    "recall@1": 0.7015,
+    "recall@3": 0.8106,
+    "recall@5": 0.8348,
+    "recall@10": 0.853,
+    "mrr@10": 0.7954,
+    "leaks": 0,
+    "distractor_questions": 20,
+    "distractor_in_top5": 0.25,
+    "distractor_outranks_evidence": 0.2,
+    "context_chars@5": 2310,
+    "latency_ms_p50": 3.3,
+    "latency_ms_p95": 4.2,
+    "by_category": {
+      "conflict": {
+        "n": 3,
+        "hit@1": 0.6667,
+        "hit@3": 0.6667,
+        "hit@5": 0.6667,
+        "hit@10": 0.6667
+      },
+      "cross_lingual": {
+        "n": 12,
+        "hit@1": 0.1667,
+        "hit@3": 0.1667,
+        "hit@5": 0.1667,
+        "hit@10": 0.25
+      },
+      "direct": {
+        "n": 59,
+        "hit@1": 0.8475,
+        "hit@3": 0.9661,
+        "hit@5": 0.9831,
+        "hit@10": 1.0
+      },
+      "multi_doc": {
+        "n": 2,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0
+      },
+      "multi_part": {
+        "n": 2,
+        "hit@1": 0.5,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0
+      },
+      "ocr": {
+        "n": 1,
+        "hit@1": 0.0,
+        "hit@3": 0.0,
+        "hit@5": 0.0,
+        "hit@10": 0.0
+      },
+      "restricted": {
+        "n": 4,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0
+      },
+      "stale_source": {
+        "n": 3,
+        "hit@1": 0.0,
+        "hit@3": 0.0,
+        "hit@5": 0.0,
+        "hit@10": 0.0
+      },
+      "table": {
+        "n": 20,
+        "hit@1": 0.85,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0
+      },
+      "version_update": {
+        "n": 4,
+        "hit@1": 1.0,
+        "hit@3": 1.0,
+        "hit@5": 1.0,
+        "hit@10": 1.0
+      }
+    },
+    "by_language": {
+      "ar": {
+        "n": 43,
+        "hit@1": 0.8605,
+        "hit@3": 0.8837,
+        "hit@5": 0.8837,
+        "hit@10": 0.8837
+      },
+      "en": {
+        "n": 67,
+        "hit@1": 0.6716,
+        "hit@3": 0.8209,
+        "hit@5": 0.8358,
+        "hit@10": 0.8657
+      }
+    }
+  },
+  "questions": [
+    {
+      "id": "Q001",
+      "category": "direct",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "evidence_key": "HR-POL-002::Eligible employees may work remotely for up to 2 days per week. && HR-POL-002::have completed their 90-day probation period",
+      "evidence_rank": 1,
+      "recall_at": {
+        "1": 0.5,
+        "3": 0.5,
+        "5": 0.5,
+        "10": 0.5
+      },
+      "distractor_rank": null,
+      "distractor_reasons": [],
+      "leaked": [],
+      "latency_ms": 5.347954999706417,
+      "context_chars_at_5": 2565,
+      "retrieved": [
+        "HR-POL-002#2",
+        "HR-HBK-001#5",
+        "HR-GDE-001#3",
+        "HR-POL-002#6",
+        "HR-POL-002#3",
+        "HR-POL-002#4",
+        "HR-FAQ-001#2",
+        "HR-POL-002#0",
+        "HR-FAQ-001#0",
+        "OPS-POL-001#4"
+      ]
+    },
+    {
+      "id": "Q002",
+      "category": "direct",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "evidence_key": "HR-POL-002::one-time home office allowance of SAR 1,500",
+      "evidence_rank": 1,
+      "recall_at": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "distractor_rank": null,
+      "distractor_reasons": [],
+      "leaked": [],
+      "latency_ms": 3.910684000402398,
+      "context_chars_at_5": 2719,
+      "retrieved": [
+        "HR-POL-002#5",
+        "OPS-POL-001#4",
+        "HR-POL-002#6",
+        "HR-POL-002#3",
+        "HR-HBK-001#5",
+        "HR-HBK-001#10",
+        "HR-POL-002#2",
+        "HR-POL-002#0",
+        "HR-POL-002#1",
+        "OPS-GDE-001#0"
+      ]
+    },
+    {
+      "id": "Q003",
+      "category": "direct",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "evidence_key": "HR-POL-002::a director may approve up to 10 working days per calendar year of work from abroad",
+      "evidence_rank": 3,
+      "recall_at": {
+        "1": 0.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "distractor_rank": null,
+      "distractor_reasons": [],
+      "leaked": [],
+      "latency_ms": 4.194494000330451,
+      "context_chars_at_5": 1912,
+      "retrieved": [
+        "IT-GDE-001#3",
+        "OPS-POL-001#4",
+        "HR-POL-002#4",
+        "HR-POL-005#7",
+        "HR-POL-005#5",
+        "HR-HBK-001#5",
+        "HR-HBK-001#0",
+        "HR-FAQ-001#2",
+        "HR-POL-002#0",
+        "HR-POL-002#2"
+      ]
+    },
+    {
+      "id": "Q004",
+      "category": "direct",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "evidence_key": "HR-POL-002::core hours, 9:30 to 15:00 Riyadh time",
+      "evidence_rank": 1,
+      "recall_at": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "distractor_rank": null,
+      "distractor_reasons": [],
+      "leaked": [],
+      "latency_ms": 4.361207000329159,
+      "context_chars_at_5": 2807,
+      "retrieved": [
+        "HR-POL-002#3",
+        "OPS-GDE-001#1",
+        "HR-POL-002#6",
+        "HR-HBK-001#5",
+        "HR-HBK-001#4",
+        "OPS-POL-001#0",
+        "OPS-GDE-001#2",
+        "HR-POL-005#1",
+        "OPS-POL-001#4",
+        "HR-POL-002#5"
+      ]
+    },
+    {
+      "id": "Q005",
+      "category": "direct",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "evidence_key": "HR-POL-005::Any gift or hospitality with an estimated value above SAR 500 must be declared through the Ethics Portal within 5 working days of receipt.",
+      "evidence_rank": 1,
+      "recall_at": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "distractor_rank": null,
+      "distractor_reasons": [],
+      "leaked": [],
+      "latency_ms": 4.001240000434336,
+      "context_chars_at_5": 2255,
+      "retrieved": [
+        "HR-POL-005#1",
+        "HR-POL-005#2",
+        "HR-GDE-001#0",
+        "HR-HBK-001#13",
+        "OPS-POL-001#5",
+        "OPS-POL-001#4",
+        "OPS-POL-003#2",
+        "HR-POL-005#3",
+        "HR-POL-002#6",
+        "OPS-POL-003#1"
+      ]
+    },
+    {
+      "id": "Q006",
+      "category": "direct",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "evidence_key": "HR-POL-005::Gifts of cash or cash equivalents, such as gift cards, must never be accepted",
+      "evidence_rank": 1,
+      "recall_at": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "distractor_rank": null,
+      "distractor_reasons": [],
+      "leaked": [],
+      "latency_ms": 4.459718999896722,
+      "context_chars_at_5": 2064,
+      "retrieved": [
+        "HR-POL-005#1",
+        "HR-POL-005#2",
+        "HR-HBK-001#12",
+        "HR-GDE-001#5",
+        "OPS-POL-003#4",
+        "IT-GDE-001#1",
+        "HR-POL-005#0",
+        "OPS-POL-001#4",
+        "HR-POL-005#5",
+        "HR-HBK-001#11"
+      ]
+    },
+    {
+      "id": "Q007",
+      "category": "direct",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "evidence_key": "HR-POL-005::without prior written approval from your director and HR",
+      "evidence_rank": 1,
+      "recall_at": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "distractor_rank": null,
+      "distractor_reasons": [],
+      "leaked": [],
+      "latency_ms": 4.703432000496832,
+      "context_chars_at_5": 2154,
+      "retrieved": [
+        "HR-POL-005#5",
+        "IT-GDE-001#0",
+        "HR-POL-002#3",
+        "OPS-SOP-001#0",
+        "HR-POL-002#4",
+        "HR-POL-002#2",
+        "HR-HBK-001#17",
+        "HR-POL-002#5",
+        "HR-POL-002#0",
+        "HR-GDE-001#0"
+      ]
+    },
+    {
+      "id": "Q008",
+      "category": "direct",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "evidence_key": "HR-POL-005::Reports can be made anonymously. && HR-POL-005::confidentially through the ethics hotline at ethics@muqran.example",
+      "evidence_rank": 1,
+      "recall_at": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "distractor_rank": null,
+      "distractor_reasons": [],
+      "leaked": [],
+      "latency_ms": 5.143723999935901,
+      "context_chars_at_5": 1943,
+      "retrieved": [
+        "HR-POL-005#7",
+        "IT-POL-001#6",
+        "HR-HBK-001#13",
+        "IT-POL-001#0",
+        "IT-POL-001#4",
+        "HR-GDE-001#1",
+        "OPS-POL-004#1",
+        "OPS-POL-004#2",
+        "HR-POL-002#6"
+      ]
+    },
+    {
+      "id": "Q009",
+      "category": "direct",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "evidence_key": "HR-GDE-001::Report to the reception desk on the ground floor of the Riyadh headquarters at 8:30 on your first day",
+      "evidence_rank": 3,
+      "recall_at": {
+        "1": 0.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "distractor_rank": null,
+      "distractor_reasons": [],
+      "leaked": [],
+      "latency_ms": 3.976349000367918,
+      "context_chars_at_5": 2091,
+      "retrieved": [
+        "HR-GDE-001#2",
+        "HR-POL-002#6",
+        "HR-GDE-001#1",
+        "HR-GDE-001#3",
+        "HR-GDE-001#4",
+        "HR-GDE-001#0",
+        "HR-POL-002#3",
+        "HR-GDE-001#5",
+        "HR-HBK-001#14",
+        "HR-HBK-001#2"
+      ]
+    },
+    {
+      "id": "Q010",
+      "category": "direct",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "evidence_key": "HR-GDE-001::Collect your laptop from the IT Service Desk on the 2nd floor after your HR induction.",
+      "evidence_rank": 7,
+      "recall_at": {
+        "1": 0.0,
+        "3": 0.0,
+        "5": 0.0,
+        "10": 1.0
+      },
+      "distractor_rank": null,
+      "distractor_reasons": [],
+      "leaked": [],
+      "latency_ms": 3.6836749995927676,
+      "context_chars_at_5": 1569,
+      "retrieved": [
+        "HR-GDE-001#4",
+        "HR-HBK-001#2",
+        "HR-POL-005#6",
+        "HR-HBK-001#11",
+        "IT-KB-003#2",
+        "IT-GDE-001#1",
+        "HR-GDE-001#2",
+        "OPS-POL-004#1",
+        "OPS-SOP-001#1",
+        "IT-KB-001#1"
+      ]
+    },
+    {
+      "id": "Q011",
+      "category": "direct",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "evidence_key": "HR-GDE-001::Security awareness training, within 14 days of joining.",
+      "evidence_rank": 1,
+      "recall_at": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "distractor_rank": null,
+      "distractor_reasons": [],
+      "leaked": [],
+      "latency_ms": 3.2670470000084606,
+      "context_chars_at_5": 2339,
+      "retrieved": [
+        "HR-GDE-001#5",
+        "HR-HBK-001#14",
+        "IT-POL-001#3",
+        "IT-GDE-001#3",
+        "HR-HBK-001#4",
+        "HR-POL-002#3",
+        "HR-HBK-001#15",
+        "IT-POL-001#6",
+        "IT-POL-001#2",
+        "IT-POL-001#5"
+      ]
+    },
+    {
+      "id": "Q012",
+      "category": "direct",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "evidence_key": "HR-GDE-001::onboarding buddy from their department for the first 30 days",
+      "evidence_rank": 1,
+      "recall_at": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "distractor_rank": null,
+      "distractor_reasons": [],
+      "leaked": [],
+      "latency_ms": 3.567394000128843,
+      "context_chars_at_5": 2098,
+      "retrieved": [
+        "HR-GDE-001#4",
+        "HR-GDE-001#3",
+        "IT-POL-001#2",
+        "HR-GDE-001#0",
+        "HR-HBK-001#3",
+        "HR-FAQ-001#0",
+        "HR-GDE-001#1",
+        "HR-GDE-001#6",
+        "HR-GDE-001#2",
+        "HR-GDE-001#5"
+      ]
+    },
+    {
+      "id": "Q013",
+      "category": "direct",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "evidence_key": "IT-POL-001::be at least 14 characters long",
+      "evidence_rank": 2,
+      "recall_at": {
+        "1": 0.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "distractor_rank": null,
+      "distractor_reasons": [
+        "superseded version 1.0"
+      ],
+      "leaked": [],
+      "latency_ms": 3.272431999903347,
+      "context_chars_at_5": 2438,
+      "retrieved": [
+        "IT-POL-001#0",
+        "IT-POL-001#2",
+        "HR-POL-005#0",
+        "IT-KB-001#1",
+        "IT-KB-001#0",
+        "HR-HBK-001#11",
+        "IT-GDE-001#4",
+        "IT-POL-001#1",
+        "HR-HBK-001#14",
+        "IT-GDE-001#2"
+      ]
+    },
+    {
+      "id": "Q014",
+      "category": "direct",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "evidence_key": "IT-POL-001::SMS codes are no longer accepted.",
+      "evidence_rank": 1,
+      "recall_at": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "distractor_rank": null,
+      "distractor_reasons": [],
+      "leaked": [],
+      "latency_ms": 3.1759369994688313,
+      "context_chars_at_5": 2511,
+      "retrieved": [
+        "IT-POL-001#3",
+        "IT-GDE-001#4",
+        "IT-POL-001#0",
+        "HR-HBK-001#10",
+        "HR-HBK-001#14",
+        "HR-POL-002#5",
+        "HR-GDE-001#0",
+        "OPS-GDE-001#1",
+        "HR-HBK-001#12",
+        "HR-POL-005#0"
+      ]
+    },
+    {
+      "id": "Q015",
+      "category": "direct",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "evidence_key": "IT-POL-001::Your screen must lock automatically after 10 minutes of inactivity.",
+      "evidence_rank": 1,
+      "recall_at": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "distractor_rank": null,
+      "distractor_reasons": [],
+      "leaked": [],
+      "latency_ms": 3.18309100020997,
+      "context_chars_at_5": 2821,
+      "retrieved": [
+        "IT-POL-001#3",
+        "HR-POL-002#6",
+        "IT-GDE-001#3",
+        "HR-GDE-001#2",
+        "HR-POL-005#2",
+        "HR-POL-002#5",
+        "IT-KB-003#1",
+        "HR-HBK-001#4",
+        "IT-GDE-001#4",
+        "HR-POL-005#6"
+      ]
+    },
+    {
+      "id": "Q016",
+      "category": "direct",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "evidence_key": "IT-POL-001::USB storage devices are blocked on company laptops.",
+      "evidence_rank": 4,
+      "recall_at": {
+        "1": 0.0,
+        "3": 0.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "distractor_rank": null,
+      "distractor_reasons": [],
+      "leaked": [],
+      "latency_ms": 2.6808690008692793,
+      "context_chars_at_5": 2226,
+      "retrieved": [
+        "HR-GDE-001#0",
+        "IT-GDE-001#0",
+        "IT-KB-003#1",
+        "IT-POL-001#3"
+      ]
+    },
+    {
+      "id": "Q017",
+      "category": "direct",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "evidence_key": "IT-POL-001::Report suspicious emails using the \"Report Phish\" button in Outlook.",
+      "evidence_rank": 1,
+      "recall_at": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "distractor_rank": null,
+      "distractor_reasons": [],
+      "leaked": [],
+      "latency_ms": 3.796140000304149,
+      "context_chars_at_5": 2396,
+      "retrieved": [
+        "IT-POL-001#4",
+        "HR-POL-002#6",
+        "IT-KB-003#2",
+        "IT-POL-001#3",
+        "HR-HBK-001#14",
+        "IT-GDE-001#2",
+        "IT-GDE-001#0",
+        "HR-GDE-001#1",
+        "HR-GDE-001#0",
+        "IT-KB-001#1"
+      ]
+    },
+    {
+      "id": "Q018",
+      "category": "direct",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "evidence_key": "IT-GDE-001::vpn.muqran.example",
+      "evidence_rank": 1,
+      "recall_at": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "distractor_rank": null,
+      "distractor_reasons": [],
+      "leaked": [],
+      "latency_ms": 3.4847529996113735,
+      "context_chars_at_5": 2172,
+      "retrieved": [
+        "IT-GDE-001#2",
+        "IT-GDE-001#4",
+        "IT-GDE-001#0",
+        "HR-POL-002#6",
+        "IT-GDE-001#3",
+        "IT-KB-003#2",
+        "IT-KB-003#1",
+        "IT-GDE-001#1",
+        "OPS-GDE-001#0",
+        "IT-KB-001#1"
+      ]
+    },
+    {
+      "id": "Q019",
+      "category": "direct",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "evidence_key": "IT-GDE-001::Device not compliant",
+      "evidence_rank": 1,
+      "recall_at": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "distractor_rank": null,
+      "distractor_reasons": [],
+      "leaked": [],
+      "latency_ms": 2.933375999418786,
+      "context_chars_at_5": 1688,
+      "retrieved": [
+        "IT-GDE-001#4",
+        "IT-KB-001#0",
+        "IT-GDE-001#2",
+        "OPS-SOP-001#1",
+        "IT-GDE-001#1",
+        "IT-GDE-001#0"
+      ]
+    },
+    {
+      "id": "Q020",
+      "category": "direct",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "evidence_key": "IT-GDE-001::Sessions disconnect after 12 hours and after 30 minutes of inactivity.",
+      "evidence_rank": 1,
+      "recall_at": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "distractor_rank": null,
+      "distractor_reasons": [],
+      "leaked": [],
+      "latency_ms": 2.8203970005051815,
+      "context_chars_at_5": 2631,
+      "retrieved": [
+        "IT-GDE-001#3",
+        "IT-POL-001#3",
+        "IT-GDE-001#0",
+        "HR-POL-002#6",
+        "IT-GDE-001#2",
+        "IT-GDE-001#1",
+        "IT-KB-003#1",
+        "IT-POL-001#2",
+        "IT-KB-001#1",
+        "OPS-SOP-001#0"
+      ]
+    },
+    {
+      "id": "Q021",
+      "category": "direct",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "evidence_key": "IT-GDE-001::Split tunnelling is disabled",
+      "evidence_rank": 1,
+      "recall_at": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "distractor_rank": null,
+      "distractor_reasons": [],
+      "leaked": [],
+      "latency_ms": 2.7937539998674765,
+      "context_chars_at_5": 1990,
+      "retrieved": [
+        "IT-GDE-001#3",
+        "OPS-POL-003#4",
+        "IT-GDE-001#0",
+        "HR-POL-002#5",
+        "HR-POL-002#6",
+        "IT-GDE-001#2",
+        "IT-GDE-001#1",
+        "IT-GDE-001#4",
+        "IT-POL-001#3"
+      ]
+    },
+    {
+      "id": "Q022",
+      "category": "direct",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "evidence_key": "IT-KB-003::Access is usually active within 4 working hours of approval.",
+      "evidence_rank": 1,
+      "recall_at": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "distractor_rank": null,
+      "distractor_reasons": [],
+      "leaked": [],
+      "latency_ms": 3.671006000331545,
+      "context_chars_at_5": 1717,
+      "retrieved": [
+        "IT-KB-003#0",
+        "IT-KB-003#1",
+        "IT-KB-003#2",
+        "IT-GDE-001#2",
+        "HR-POL-005#5",
+        "IT-POL-001#2",
+        "HR-FAQ-001#2",
+        "HR-FAQ-001#0",
+        "IT-GDE-001#0",
+        "IT-GDE-001#1"
+      ]
+    },
+    {
+      "id": "Q023",
+      "category": "direct",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "evidence_key": "IT-KB-001::passwordreset.muqran.example",
+      "evidence_rank": 2,
+      "recall_at": {
+        "1": 0.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "distractor_rank": null,
+      "distractor_reasons": [],
+      "leaked": [],
+      "latency_ms": 3.1821269994907198,
+      "context_chars_at_5": 2237,
+      "retrieved": [
+        "IT-KB-001#0",
+        "IT-KB-001#1",
+        "IT-GDE-001#4",
+        "IT-POL-001#1",
+        "IT-POL-001#2",
+        "HR-POL-005#6",
+        "IT-POL-001#0",
+        "IT-POL-001#4",
+        "OPS-POL-003#4",
+        "HR-HBK-001#1"
+      ]
+    },
+    {
+      "id": "Q024",
+      "category": "table",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "evidence_key": "OPS-POL-001::Inside Saudi Arabia | SAR 450",
+      "evidence_rank": 1,
+      "recall_at": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "distractor_rank": null,
+      "distractor_reasons": [
+        "superseded version 1.0"
+      ],
+      "leaked": [],
+      "latency_ms": 3.0908399994586944,
+      "context_chars_at_5": 2347,
+      "retrieved": [
+        "OPS-POL-001#4",
+        "OPS-POL-001#0",
+        "OPS-POL-003#2",
+        "OPS-POL-001#5",
+        "HR-HBK-001#10",
+        "HR-POL-002#4",
+        "OPS-POL-001#2",
+        "HR-POL-002#5",
+        "HR-POL-002#1",
+        "HR-HBK-001#8"
+      ]
+    },
+    {
+      "id": "Q025",
+      "category": "table",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "evidence_key": "OPS-POL-001::G7–G8 | Economy | Business | Business",
+      "evidence_rank": 1,
+      "recall_at": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "distractor_rank": null,
+      "distractor_reasons": [],
+      "leaked": [],
+      "latency_ms": 3.113470999778656,
+      "context_chars_at_5": 2447,
+      "retrieved": [
+        "OPS-POL-001#3",
+        "HR-HBK-001#3",
+        "HR-HBK-001#11",
+        "OPS-POL-001#0",
+        "HR-HBK-001#6",
+        "HR-HBK-001#4",
+        "OPS-SOP-001#2",
+        "OPS-POL-003#2",
+        "OPS-POL-001#1",
+        "HR-HBK-001#10"
+      ]
+    },
+    {
+      "id": "Q026",
+      "category": "direct",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "evidence_key": "OPS-POL-001::14 working days for international trips",
+      "evidence_rank": 2,
+      "recall_at": {
+        "1": 0.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "distractor_rank": null,
+      "distractor_reasons": [],
+      "leaked": [],
+      "latency_ms": 3.2473629999003606,
+      "context_chars_at_5": 2391,
+      "retrieved": [
+        "OPS-POL-001#1",
+        "OPS-POL-001#2",
+        "OPS-POL-001#5",
+        "OPS-POL-001#0",
+        "OPS-GDE-001#1",
+        "HR-HBK-001#6",
+        "IT-KB-003#2",
+        "OPS-POL-003#4",
+        "IT-POL-001#5",
+        "OPS-POL-004#3"
+      ]
+    },
+    {
+      "id": "Q027",
+      "category": "table",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "evidence_key": "OPS-POL-001::London, Paris, New York | SAR 1,800",
+      "evidence_rank": 1,
+      "recall_at": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "distractor_rank": null,
+      "distractor_reasons": [],
+      "leaked": [],
+      "latency_ms": 3.3019490001606755,
+      "context_chars_at_5": 3112,
+      "retrieved": [
+        "OPS-POL-001#5",
+        "OPS-POL-001#0",
+        "OPS-POL-001#2",
+        "HR-HBK-001#6",
+        "IT-POL-001#3"
+      ]
+    },
+    {
+      "id": "Q028",
+      "category": "direct",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "evidence_key": "OPS-POL-001::the allowance for that day is reduced by 50%",
+      "evidence_rank": 1,
+      "recall_at": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "distractor_rank": null,
+      "distractor_reasons": [],
+      "leaked": [],
+      "latency_ms": 3.3510270004626364,
+      "context_chars_at_5": 2343,
+      "retrieved": [
+        "OPS-POL-001#4",
+        "OPS-POL-003#2",
+        "HR-POL-002#0",
+        "HR-HBK-001#5",
+        "IT-GDE-001#1",
+        "HR-HBK-001#7",
+        "HR-POL-002#3",
+        "HR-POL-002#2",
+        "HR-POL-002#4",
+        "HR-HBK-001#6"
+      ]
+    },
+    {
+      "id": "Q029",
+      "category": "direct",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "evidence_key": "OPS-POL-003::within 30 days of the expense date",
+      "evidence_rank": 2,
+      "recall_at": {
+        "1": 0.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "distractor_rank": null,
+      "distractor_reasons": [],
+      "leaked": [],
+      "latency_ms": 2.9176139996707207,
+      "context_chars_at_5": 1882,
+      "retrieved": [
+        "OPS-POL-003#4",
+        "OPS-POL-003#1",
+        "OPS-POL-003#3",
+        "OPS-POL-003#0",
+        "OPS-POL-003#2",
+        "OPS-POL-001#5",
+        "OPS-POL-001#4",
+        "HR-POL-005#5"
+      ]
+    },
+    {
+      "id": "Q030",
+      "category": "direct",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "evidence_key": "OPS-POL-003::An itemised receipt is required for every expense above SAR 100.",
+      "evidence_rank": 2,
+      "recall_at": {
+        "1": 0.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "distractor_rank": null,
+      "distractor_reasons": [],
+      "leaked": [],
+      "latency_ms": 2.8475080007410725,
+      "context_chars_at_5": 2230,
+      "retrieved": [
+        "OPS-POL-003#2",
+        "OPS-POL-003#1",
+        "HR-POL-005#1",
+        "OPS-POL-001#5",
+        "OPS-POL-001#4",
+        "HR-HBK-001#7",
+        "HR-HBK-001#17",
+        "IT-GDE-001#0",
+        "HR-POL-002#5",
+        "OPS-POL-003#3"
+      ]
+    },
+    {
+      "id": "Q031",
+      "category": "table",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "evidence_key": "OPS-POL-003::SAR 0.75 per kilometre",
+      "evidence_rank": 2,
+      "recall_at": {
+        "1": 0.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "distractor_rank": null,
+      "distractor_reasons": [],
+      "leaked": [],
+      "latency_ms": 2.7998679997836007,
+      "context_chars_at_5": 2013,
+      "retrieved": [
+        "IT-POL-001#4",
+        "OPS-POL-003#2",
+        "OPS-POL-001#5",
+        "OPS-POL-001#0"
+      ]
+    },
+    {
+      "id": "Q032",
+      "category": "table",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "evidence_key": "OPS-POL-003::Up to SAR 250 per person",
+      "evidence_rank": 2,
+      "recall_at": {
+        "1": 0.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "distractor_rank": null,
+      "distractor_reasons": [],
+      "leaked": [],
+      "latency_ms": 3.882760000124108,
+      "context_chars_at_5": 2529,
+      "retrieved": [
+        "OPS-POL-003#3",
+        "OPS-POL-003#2",
+        "HR-HBK-001#12",
+        "OPS-POL-004#3",
+        "HR-POL-005#2",
+        "HR-POL-002#1",
+        "IT-POL-001#1",
+        "IT-GDE-001#1",
+        "OPS-POL-004#0",
+        "HR-POL-002#0"
+      ]
+    },
+    {
+      "id": "Q033",
+      "category": "direct",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "evidence_key": "OPS-POL-003::traffic fines and parking penalties",
+      "evidence_rank": 1,
+      "recall_at": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "distractor_rank": null,
+      "distractor_reasons": [],
+      "leaked": [],
+      "latency_ms": 3.4241510002175346,
+      "context_chars_at_5": 2056,
+      "retrieved": [
+        "OPS-POL-003#3",
+        "OPS-POL-003#2",
+        "OPS-SOP-001#2",
+        "HR-HBK-001#16",
+        "HR-HBK-001#14",
+        "HR-HBK-001#10",
+        "HR-HBK-001#9",
+        "HR-HBK-001#8",
+        "OPS-GDE-001#2",
+        "IT-POL-001#3"
+      ]
+    },
+    {
+      "id": "Q034",
+      "category": "direct",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "evidence_key": "OPS-POL-003::within 15 days of the statement date",
+      "evidence_rank": 1,
+      "recall_at": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "distractor_rank": null,
+      "distractor_reasons": [],
+      "leaked": [],
+      "latency_ms": 3.089773000283458,
+      "context_chars_at_5": 2010,
+      "retrieved": [
+        "OPS-POL-003#4",
+        "HR-POL-005#1",
+        "HR-GDE-001#5",
+        "HR-HBK-001#11",
+        "HR-HBK-001#4",
+        "HR-POL-005#2",
+        "IT-POL-001#2",
+        "OPS-POL-004#3",
+        "IT-KB-003#2",
+        "HR-POL-005#6"
+      ]
+    },
+    {
+      "id": "Q035",
+      "category": "direct",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "evidence_key": "OPS-POL-004::call 997 for an ambulance",
+      "evidence_rank": 1,
+      "recall_at": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "distractor_rank": null,
+      "distractor_reasons": [],
+      "leaked": [],
+      "latency_ms": 2.7527679994818754,
+      "context_chars_at_5": 2550,
+      "retrieved": [
+        "OPS-POL-004#3",
+        "HR-POL-002#2",
+        "IT-KB-001#1",
+        "HR-FAQ-001#1",
+        "IT-POL-001#2",
+        "IT-GDE-001#4",
+        "HR-HBK-001#5"
+      ]
+    },
+    {
+      "id": "Q036",
+      "category": "direct",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "evidence_key": "OPS-POL-004::Fire drills are held twice a year in every office.",
+      "evidence_rank": 1,
+      "recall_at": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "distractor_rank": null,
+      "distractor_reasons": [],
+      "leaked": [],
+      "latency_ms": 2.4922840002545854,
+      "context_chars_at_5": 1440,
+      "retrieved": [
+        "OPS-POL-004#3",
+        "HR-HBK-001#1",
+        "OPS-POL-004#1"
+      ]
+    },
+    {
+      "id": "Q037",
+      "category": "direct",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "evidence_key": "OPS-SOP-001::at least 24 hours before their arrival",
+      "evidence_rank": 1,
+      "recall_at": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "distractor_rank": null,
+      "distractor_reasons": [],
+      "leaked": [],
+      "latency_ms": 3.18236099974456,
+      "context_chars_at_5": 2061,
+      "retrieved": [
+        "OPS-SOP-001#1",
+        "HR-GDE-001#5",
+        "OPS-GDE-001#1",
+        "HR-GDE-001#2",
+        "OPS-POL-004#0",
+        "HR-GDE-001#1",
+        "OPS-SOP-001#2",
+        "HR-HBK-001#5",
+        "HR-HBK-001#4",
+        "HR-POL-005#2"
+      ]
+    },
+    {
+      "id": "Q038",
+      "category": "direct",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "evidence_key": "OPS-SOP-001::rooms not checked in within 15 minutes of the start time are released automatically",
+      "evidence_rank": 1,
+      "recall_at": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "distractor_rank": null,
+      "distractor_reasons": [],
+      "leaked": [],
+      "latency_ms": 3.5557310002332088,
+      "context_chars_at_5": 2333,
+      "retrieved": [
+        "OPS-SOP-001#0",
+        "HR-GDE-001#4",
+        "HR-GDE-001#3",
+        "HR-POL-002#3",
+        "OPS-POL-001#5",
+        "IT-GDE-001#2",
+        "OPS-GDE-001#2",
+        "HR-HBK-001#1",
+        "IT-POL-001#2",
+        "OPS-POL-001#2"
+      ]
+    },
+    {
+      "id": "Q039",
+      "category": "direct",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "evidence_key": "OPS-SOP-001::before 14:00 for same-day collection",
+      "evidence_rank": 1,
+      "recall_at": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "distractor_rank": null,
+      "distractor_reasons": [],
+      "leaked": [],
+      "latency_ms": 3.2506569996257895,
+      "context_chars_at_5": 2063,
+      "retrieved": [
+        "OPS-SOP-001#2",
+        "HR-GDE-001#1",
+        "HR-GDE-001#3",
+        "OPS-POL-004#2",
+        "HR-POL-002#3",
+        "HR-POL-002#1",
+        "IT-KB-003#2",
+        "OPS-POL-001#0",
+        "HR-POL-002#6",
+        "HR-POL-005#5"
+      ]
+    },
+    {
+      "id": "Q040",
+      "category": "direct",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "evidence_key": "OPS-GDE-001::Muqran Tower, King Fahd Road, Al Olaya, Riyadh",
+      "evidence_rank": 1,
+      "recall_at": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "distractor_rank": null,
+      "distractor_reasons": [],
+      "leaked": [],
+      "latency_ms": 2.7620109995041275,
+      "context_chars_at_5": 2518,
+      "retrieved": [
+        "OPS-GDE-001#0",
+        "OPS-GDE-001#2",
+        "HR-HBK-001#0",
+        "HR-GDE-001#1",
+        "OPS-SOP-001#2",
+        "OPS-SOP-001#0",
+        "IT-KB-003#2",
+        "IT-GDE-001#2",
+        "IT-KB-003#1",
+        "IT-KB-001#1"
+      ]
+    },
+    {
+      "id": "Q041",
+      "category": "direct",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "evidence_key": "OPS-GDE-001::open to employees from 6:00 to 22:00",
+      "evidence_rank": 1,
+      "recall_at": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "distractor_rank": null,
+      "distractor_reasons": [],
+      "leaked": [],
+      "latency_ms": 3.270575999522407,
+      "context_chars_at_5": 2418,
+      "retrieved": [
+        "OPS-GDE-001#2",
+        "OPS-GDE-001#1",
+        "OPS-POL-004#3",
+        "IT-KB-003#1",
+        "IT-GDE-001#2",
+        "OPS-GDE-001#0",
+        "HR-HBK-001#5",
+        "OPS-POL-004#0",
+        "IT-GDE-001#0",
+        "HR-POL-002#5"
+      ]
+    },
+    {
+      "id": "Q042",
+      "category": "direct",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "evidence_key": "HR-HBK-001::working hours are reduced to 10:00 to 15:00 && OPS-GDE-001::During Ramadan, working hours are 10:00 to 15:00.",
+      "evidence_rank": 1,
+      "recall_at": {
+        "1": 0.5,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "distractor_rank": null,
+      "distractor_reasons": [],
+      "leaked": [],
+      "latency_ms": 3.257108999605407,
+      "context_chars_at_5": 2995,
+      "retrieved": [
+        "HR-HBK-001#5",
+        "OPS-GDE-001#1",
+        "HR-POL-002#3",
+        "OPS-GDE-001#0",
+        "OPS-POL-001#0",
+        "HR-HBK-001#4",
+        "HR-FAQ-001#2",
+        "IT-KB-003#0",
+        "OPS-GDE-001#2",
+        "HR-HBK-001#2"
+      ]
+    },
+    {
+      "id": "Q043",
+      "category": "direct",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "evidence_key": "HR-FAQ-001::On the 25th of each month && HR-HBK-001::on the 25th of each month",
+      "evidence_rank": 1,
+      "recall_at": {
+        "1": 0.5,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "distractor_rank": null,
+      "distractor_reasons": [],
+      "leaked": [],
+      "latency_ms": 3.3792429994718987,
+      "context_chars_at_5": 1610,
+      "retrieved": [
+        "HR-HBK-001#9",
+        "HR-FAQ-001#1",
+        "OPS-POL-003#1",
+        "HR-HBK-001#10",
+        "OPS-POL-001#4",
+        "HR-HBK-001#11",
+        "HR-POL-002#5",
+        "HR-POL-005#5",
+        "HR-GDE-001#3",
+        "HR-HBK-001#6"
+      ]
+    },
+    {
+      "id": "Q044",
+      "category": "direct",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "evidence_key": "HR-HBK-001::Employees in grades G7 and G8 must give 60 days' notice.",
+      "evidence_rank": 1,
+      "recall_at": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "distractor_rank": null,
+      "distractor_reasons": [],
+      "leaked": [],
+      "latency_ms": 3.2050540003183414,
+      "context_chars_at_5": 1976,
+      "retrieved": [
+        "HR-HBK-001#4",
+        "HR-HBK-001#6",
+        "HR-HBK-001#3",
+        "IT-POL-001#1",
+        "HR-POL-002#3",
+        "HR-POL-005#0",
+        "IT-POL-001#2",
+        "OPS-POL-003#3",
+        "HR-HBK-001#2",
+        "HR-GDE-001#6"
+      ]
+    },
+    {
+      "id": "Q045",
+      "category": "table",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "evidence_key": "HR-HBK-001::G5–G6 | Class A",
+      "evidence_rank": 1,
+      "recall_at": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "distractor_rank": null,
+      "distractor_reasons": [],
+      "leaked": [],
+      "latency_ms": 3.3567819991731085,
+      "context_chars_at_5": 2703,
+      "retrieved": [
+        "HR-HBK-001#11",
+        "HR-HBK-001#3",
+        "HR-FAQ-001#2",
+        "HR-GDE-001#5",
+        "OPS-POL-001#3",
+        "HR-GDE-001#2",
+        "OPS-POL-004#2",
+        "OPS-POL-001#0",
+        "OPS-POL-004#3",
+        "HR-HBK-001#6"
+      ]
+    },
+    {
+      "id": "Q046",
+      "category": "direct",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "evidence_key": "HR-HBK-001::probation period of 90 calendar days",
+      "evidence_rank": 1,
+      "recall_at": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "distractor_rank": null,
+      "distractor_reasons": [],
+      "leaked": [],
+      "latency_ms": 2.7782350007328205,
+      "context_chars_at_5": 2441,
+      "retrieved": [
+        "HR-HBK-001#2",
+        "HR-GDE-001#6",
+        "HR-HBK-001#4",
+        "HR-POL-002#1",
+        "HR-FAQ-001#2",
+        "IT-POL-001#2",
+        "HR-FAQ-001#0",
+        "HR-GDE-001#3",
+        "HR-GDE-001#2",
+        "HR-HBK-001#6"
+      ]
+    },
+    {
+      "id": "Q047",
+      "category": "direct",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "evidence_key": "HR-HBK-001::you may start between 7:30 and 9:30",
+      "evidence_rank": 1,
+      "recall_at": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "distractor_rank": null,
+      "distractor_reasons": [],
+      "leaked": [],
+      "latency_ms": 3.3845529997051926,
+      "context_chars_at_5": 3351,
+      "retrieved": [
+        "HR-HBK-001#5",
+        "OPS-GDE-001#1",
+        "HR-POL-002#3",
+        "HR-GDE-001#2",
+        "HR-FAQ-001#2",
+        "OPS-SOP-001#0",
+        "HR-HBK-001#3",
+        "HR-HBK-001#11",
+        "HR-POL-002#0",
+        "HR-POL-002#2"
+      ]
+    },
+    {
+      "id": "Q048",
+      "category": "table",
+      "language": "ar",
+      "answerable": true,
+      "requires": [],
+      "evidence_key": "HR-POL-001::G1 إلى G4 | 25 يوماً",
+      "evidence_rank": 1,
+      "recall_at": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "distractor_rank": null,
+      "distractor_reasons": [
+        "superseded version 1.0",
+        "stale handbook summary"
+      ],
+      "leaked": [],
+      "latency_ms": 3.7370210002336535,
+      "context_chars_at_5": 1958,
+      "retrieved": [
+        "HR-POL-001#3",
+        "HR-POL-001#5",
+        "HR-POL-001#2",
+        "HR-POL-001#1",
+        "HR-POL-001#6",
+        "HR-POL-004#2",
+        "HR-PRC-001#2",
+        "HR-POL-004#1",
+        "HR-POL-001#4",
+        "OPS-POL-005#1"
+      ]
+    },
+    {
+      "id": "Q049",
+      "category": "table",
+      "language": "ar",
+      "answerable": true,
+      "requires": [],
+      "evidence_key": "HR-POL-001::12 أسبوعاً بأجر كامل",
+      "evidence_rank": 1,
+      "recall_at": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "distractor_rank": 9,
+      "distractor_reasons": [
+        "stale FAQ"
+      ],
+      "leaked": [],
+      "latency_ms": 3.197068999725161,
+      "context_chars_at_5": 2558,
+      "retrieved": [
+        "HR-POL-001#6",
+        "HR-POL-001#1",
+        "HR-POL-001#4",
+        "HR-POL-001#5",
+        "HR-POL-004#2",
+        "HR-POL-001#3",
+        "HR-POL-001#2",
+        "LEG-POL-001#3",
+        "HR-FAQ-001#0",
+        "HR-POL-001#0"
+      ]
+    },
+    {
+      "id": "Q050",
+      "category": "direct",
+      "language": "ar",
+      "answerable": true,
+      "requires": [],
+      "evidence_key": "HR-POL-001::يجوز ترحيل 10 أيام كحد أقصى",
+      "evidence_rank": 1,
+      "recall_at": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "distractor_rank": 4,
+      "distractor_reasons": [
+        "stale FAQ",
+        "stale handbook summary"
+      ],
+      "leaked": [],
+      "latency_ms": 3.216678000171669,
+      "context_chars_at_5": 2817,
+      "retrieved": [
+        "HR-POL-001#4",
+        "HR-POL-001#5",
+        "HR-POL-001#6",
+        "HR-FAQ-001#0",
+        "HR-POL-001#3",
+        "HR-POL-001#1",
+        "HR-POL-004#2",
+        "HR-POL-004#1",
+        "HR-PRC-001#1",
+        "HR-FAQ-001#2"
+      ]
+    },
+    {
+      "id": "Q051",
+      "category": "table",
+      "language": "ar",
+      "answerable": true,
+      "requires": [],
+      "evidence_key": "HR-POL-001::إجازة الحج | 10 أيام بأجر كامل | مرة واحدة بعد إتمام سنتين من الخدمة",
+      "evidence_rank": 1,
+      "recall_at": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "distractor_rank": null,
+      "distractor_reasons": [],
+      "leaked": [],
+      "latency_ms": 2.8716570004689856,
+      "context_chars_at_5": 2318,
+      "retrieved": [
+        "HR-POL-001#6",
+        "LEG-POL-001#4",
+        "HR-POL-001#4",
+        "HR-POL-001#3",
+        "HR-POL-001#5",
+        "HR-POL-001#2",
+        "HR-POL-001#1",
+        "HR-FAQ-001#0",
+        "HR-POL-001#0",
+        "HR-POL-004#2"
+      ]
+    },
+    {
+      "id": "Q052",
+      "category": "table",
+      "language": "ar",
+      "answerable": true,
+      "requires": [],
+      "evidence_key": "HR-POL-001::و3 أيام لقريب من الدرجة الثانية",
+      "evidence_rank": 1,
+      "recall_at": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "distractor_rank": null,
+      "distractor_reasons": [],
+      "leaked": [],
+      "latency_ms": 3.9235280000866624,
+      "context_chars_at_5": 2546,
+      "retrieved": [
+        "HR-POL-001#6",
+        "HR-POL-001#3",
+        "HR-POL-004#2",
+        "HR-POL-001#5",
+        "HR-POL-001#1",
+        "HR-FAQ-001#0",
+        "OPS-POL-005#1",
+        "HR-POL-001#4",
+        "HR-POL-001#2",
+        "HR-POL-001#0"
+      ]
+    },
+    {
+      "id": "Q053",
+      "category": "direct",
+      "language": "ar",
+      "answerable": true,
+      "requires": [],
+      "evidence_key": "HR-POL-001::لأي غياب مرضي يزيد على يوم واحد",
+      "evidence_rank": 1,
+      "recall_at": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "distractor_rank": null,
+      "distractor_reasons": [],
+      "leaked": [],
+      "latency_ms": 3.409583000575367,
+      "context_chars_at_5": 2394,
+      "retrieved": [
+        "HR-POL-001#5",
+        "HR-POL-001#6",
+        "HR-POL-001#4",
+        "HR-POL-001#3",
+        "OPS-POL-005#2",
+        "HR-POL-001#2",
+        "HR-POL-001#1",
+        "HR-FAQ-001#0",
+        "HR-POL-001#0",
+        "HR-FAQ-001#2"
+      ]
+    },
+    {
+      "id": "Q054",
+      "category": "table",
+      "language": "ar",
+      "answerable": true,
+      "requires": [],
+      "evidence_key": "HR-POL-004::G1 إلى G6 | 8,000 ريال",
+      "evidence_rank": 1,
+      "recall_at": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "distractor_rank": null,
+      "distractor_reasons": [],
+      "leaked": [],
+      "latency_ms": 3.879622000567906,
+      "context_chars_at_5": 1568,
+      "retrieved": [
+        "HR-POL-004#1",
+        "HR-POL-004#3",
+        "HR-POL-001#3",
+        "HR-POL-004#0",
+        "HR-POL-001#1",
+        "HR-POL-004#2",
+        "HR-PRC-001#2",
+        "HR-PRC-001#1",
+        "OPS-POL-001#3",
+        "HR-POL-001#4"
+      ]
+    },
+    {
+      "id": "Q055",
+      "category": "direct",
+      "language": "ar",
+      "answerable": true,
+      "requires": [],
+      "evidence_key": "HR-POL-004::إذا استقال الموظف خلال 12 شهراً من تاريخ استرداد رسوم الشهادة",
+      "evidence_rank": 1,
+      "recall_at": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "distractor_rank": null,
+      "distractor_reasons": [],
+      "leaked": [],
+      "latency_ms": 3.9265770001293276,
+      "context_chars_at_5": 2655,
+      "retrieved": [
+        "HR-POL-004#2",
+        "OPS-POL-005#1",
+        "IT-KB-002#0",
+        "HR-POL-004#0",
+        "HR-POL-004#1",
+        "OPS-POL-002#0",
+        "OPS-SOP-002#0",
+        "HR-POL-001#6",
+        "OPS-POL-005#0",
+        "HR-FAQ-001#0"
+      ]
+    },
+    {
+      "id": "Q056",
+      "category": "direct",
+      "language": "ar",
+      "answerable": true,
+      "requires": [],
+      "evidence_key": "HR-POL-004::حتى 5 أيام في السنة",
+      "evidence_rank": 1,
+      "recall_at": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "distractor_rank": null,
+      "distractor_reasons": [],
+      "leaked": [],
+      "latency_ms": 3.8774650001869304,
+      "context_chars_at_5": 2309,
+      "retrieved": [
+        "HR-POL-004#2",
+        "HR-POL-001#3",
+        "HR-POL-004#0",
+        "HR-POL-004#1",
+        "HR-POL-001#5",
+        "HR-POL-001#6",
+        "HR-POL-001#0",
+        "HR-FAQ-001#0",
+        "HR-POL-001#4",
+        "HR-POL-001#2"
+      ]
+    },
+    {
+      "id": "Q057",
+      "category": "direct",
+      "language": "ar",
+      "answerable": true,
+      "requires": [],
+      "evidence_key": "HR-PRC-001::خطة لتحسين الأداء مدتها 60 يوماً",
+      "evidence_rank": 1,
+      "recall_at": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "distractor_rank": null,
+      "distractor_reasons": [],
+      "leaked": [],
+      "latency_ms": 3.0836920004730928,
+      "context_chars_at_5": 2486,
+      "retrieved": [
+        "HR-PRC-001#2",
+        "HR-PRC-001#1",
+        "HR-PRC-001#0",
+        "LEG-POL-001#3",
+        "HR-POL-001#4",
+        "HR-POL-001#6",
+        "HR-POL-004#1",
+        "HR-POL-001#5",
+        "IT-KB-004#1",
+        "HR-POL-004#2"
+      ]
+    },
+    {
+      "id": "Q058",
+      "category": "direct",
+      "language": "ar",
+      "answerable": true,
+      "requires": [],
+      "evidence_key": "HR-PRC-001::خلال 10 أيام عمل من إبلاغه به",
+      "evidence_rank": 1,
+      "recall_at": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "distractor_rank": null,
+      "distractor_reasons": [],
+      "leaked": [],
+      "latency_ms": 3.1350850003946107,
+      "context_chars_at_5": 2363,
+      "retrieved": [
+        "HR-PRC-001#2",
+        "HR-PRC-001#1",
+        "HR-POL-004#1",
+        "IT-POL-002#1",
+        "HR-PRC-001#0",
+        "IT-KB-004#0",
+        "HR-POL-001#3",
+        "IT-KB-002#0",
+        "HR-POL-001#4",
+        "HR-POL-004#3"
+      ]
+    },
+    {
+      "id": "Q059",
+      "category": "direct",
+      "language": "ar",
+      "answerable": true,
+      "requires": [],
+      "evidence_key": "HR-PRC-001::10% من موظفيها",
+      "evidence_rank": 1,
+      "recall_at": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "distractor_rank": null,
+      "distractor_reasons": [],
+      "leaked": [],
+      "latency_ms": 3.38349499998003,
+      "context_chars_at_5": 2200,
+      "retrieved": [
+        "HR-PRC-001#1",
+        "HR-PRC-001#2",
+        "HR-POL-001#1",
+        "HR-PRC-001#0",
+        "LEG-POL-001#1",
+        "HR-POL-001#4",
+        "OPS-POL-005#1",
+        "HR-POL-004#2",
+        "HR-POL-004#1",
+        "OPS-POL-002#0"
+      ]
+    },
+    {
+      "id": "Q060",
+      "category": "table",
+      "language": "ar",
+      "answerable": true,
+      "requires": [],
+      "evidence_key": "LEG-POL-001::12 شهراً من تاريخ القرار",
+      "evidence_rank": 1,
+      "recall_at": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "distractor_rank": null,
+      "distractor_reasons": [],
+      "leaked": [],
+      "latency_ms": 3.496565999739687,
+      "context_chars_at_5": 2709,
+      "retrieved": [
+        "LEG-POL-001#3",
+        "IT-KB-004#1",
+        "HR-POL-001#4",
+        "HR-PRC-001#1",
+        "LEG-POL-001#1",
+        "LEG-POL-001#0",
+        "HR-POL-001#6",
+        "IT-GDE-002#0",
+        "HR-POL-001#5",
+        "IT-KB-004#0"
+      ]
+    },
+    {
+      "id": "Q061",
+      "category": "direct",
+      "language": "ar",
+      "answerable": true,
+      "requires": [],
+      "evidence_key": "LEG-POL-001::خلال 72 ساعة من العلم بها",
+      "evidence_rank": 1,
+      "recall_at": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "distractor_rank": null,
+      "distractor_reasons": [],
+      "leaked": [],
+      "latency_ms": 3.960793999794987,
+      "context_chars_at_5": 1788,
+      "retrieved": [
+        "LEG-POL-001#4",
+        "OPS-POL-005#2",
+        "LEG-POL-001#2",
+        "HR-POL-004#3",
+        "LEG-POL-001#1",
+        "LEG-POL-001#0",
+        "LEG-POL-001#3",
+        "IT-POL-002#1",
+        "HR-PRC-001#2",
+        "OPS-POL-002#2"
+      ]
+    },
+    {
+      "id": "Q062",
+      "category": "direct",
+      "language": "ar",
+      "answerable": true,
+      "requires": [],
+      "evidence_key": "LEG-POL-001::خلال 30 يوماً من تاريخ استلام الطلب",
+      "evidence_rank": 1,
+      "recall_at": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "distractor_rank": null,
+      "distractor_reasons": [],
+      "leaked": [],
+      "latency_ms": 3.5746690000451053,
+      "context_chars_at_5": 2614,
+      "retrieved": [
+        "LEG-POL-001#2",
+        "HR-POL-004#2",
+        "LEG-POL-001#4",
+        "IT-KB-004#1",
+        "OPS-POL-005#1",
+        "HR-POL-001#4",
+        "LEG-POL-001#1",
+        "IT-POL-002#0",
+        "LEG-POL-001#3",
+        "LEG-POL-001#0"
+      ]
+    },
+    {
+      "id": "Q063",
+      "category": "table",
+      "language": "ar",
+      "answerable": true,
+      "requires": [],
+      "evidence_key": "LEG-POL-001::تسجيلات كاميرات المراقبة | 90 يوماً",
+      "evidence_rank": 1,
+      "recall_at": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "distractor_rank": null,
+      "distractor_reasons": [],
+      "leaked": [],
+      "latency_ms": 2.9915489994891686,
+      "context_chars_at_5": 2328,
+      "retrieved": [
+        "LEG-POL-001#3",
+        "LEG-POL-001#1",
+        "HR-POL-001#4",
+        "HR-POL-001#6",
+        "HR-POL-001#5",
+        "HR-PRC-001#2",
+        "IT-KB-004#1",
+        "HR-POL-004#2"
+      ]
+    },
+    {
+      "id": "Q064",
+      "category": "direct",
+      "language": "ar",
+      "answerable": true,
+      "requires": [],
+      "evidence_key": "IT-POL-002::البيانات غير المصنفة تُعامل على أنها",
+      "evidence_rank": 1,
+      "recall_at": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "distractor_rank": null,
+      "distractor_reasons": [],
+      "leaked": [],
+      "latency_ms": 3.309515000182728,
+      "context_chars_at_5": 2084,
+      "retrieved": [
+        "IT-POL-002#1",
+        "IT-POL-002#2",
+        "IT-POL-002#3",
+        "IT-POL-002#0",
+        "LEG-POL-001#1",
+        "LEG-POL-001#2",
+        "LEG-POL-001#3",
+        "LEG-POL-001#4",
+        "LEG-POL-001#0",
+        "OPS-POL-005#1"
+      ]
+    },
+    {
+      "id": "Q065",
+      "category": "table",
+      "language": "ar",
+      "answerable": true,
+      "requires": [],
+      "evidence_key": "IT-POL-002::الطباعة | مسموح | مسموح | مع الاستلام الفوري | ممنوع",
+      "evidence_rank": 3,
+      "recall_at": {
+        "1": 0.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "distractor_rank": null,
+      "distractor_reasons": [],
+      "leaked": [],
+      "latency_ms": 3.7821390005774447,
+      "context_chars_at_5": 2254,
+      "retrieved": [
+        "LEG-POL-001#4",
+        "IT-POL-002#1",
+        "IT-POL-002#2",
+        "LEG-POL-001#3",
+        "IT-POL-002#3",
+        "IT-KB-002#0",
+        "LEG-POL-001#1",
+        "LEG-POL-001#2",
+        "HR-FAQ-001#2",
+        "LEG-POL-001#0"
+      ]
+    },
+    {
+      "id": "Q066",
+      "category": "direct",
+      "language": "ar",
+      "answerable": true,
+      "requires": [],
+      "evidence_key": "IT-GDE-002::من الأحد إلى الخميس من الساعة 7:30 صباحاً حتى 6:00 مساءً",
+      "evidence_rank": 1,
+      "recall_at": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "distractor_rank": null,
+      "distractor_reasons": [],
+      "leaked": [],
+      "latency_ms": 4.160133999903337,
+      "context_chars_at_5": 3638,
+      "retrieved": [
+        "IT-GDE-002#0",
+        "IT-GDE-002#1",
+        "IT-KB-002#0",
+        "OPS-SOP-002#0",
+        "IT-KB-004#1",
+        "IT-POL-002#0",
+        "OPS-POL-002#0",
+        "HR-FAQ-001#0",
+        "HR-POL-001#3",
+        "OPS-POL-002#2"
+      ]
+    },
+    {
+      "id": "Q067",
+      "category": "table",
+      "language": "ar",
+      "answerable": true,
+      "requires": [],
+      "evidence_key": "IT-GDE-002::P1 | توقف خدمة حرجة لعدد كبير من المستخدمين | 30 دقيقة | 4 ساعات",
+      "evidence_rank": 1,
+      "recall_at": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "distractor_rank": null,
+      "distractor_reasons": [],
+      "leaked": [],
+      "latency_ms": 2.8189099994051503,
+      "context_chars_at_5": 1719,
+      "retrieved": [
+        "IT-GDE-002#1",
+        "LEG-POL-001#4",
+        "IT-GDE-002#0"
+      ]
+    },
+    {
+      "id": "Q068",
+      "category": "direct",
+      "language": "ar",
+      "answerable": true,
+      "requires": [],
+      "evidence_key": "IT-GDE-002::يُستبدل الحاسب المحمول كل 4 سنوات.",
+      "evidence_rank": 1,
+      "recall_at": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "distractor_rank": null,
+      "distractor_reasons": [],
+      "leaked": [],
+      "latency_ms": 3.294444000857766,
+      "context_chars_at_5": 3195,
+      "retrieved": [
+        "IT-GDE-002#1",
+        "IT-POL-002#2",
+        "HR-POL-004#1",
+        "OPS-SOP-002#0",
+        "HR-PRC-001#1",
+        "OPS-POL-005#2",
+        "HR-PRC-001#0",
+        "IT-POL-002#0",
+        "HR-POL-001#5",
+        "HR-PRC-001#2"
+      ]
+    },
+    {
+      "id": "Q069",
+      "category": "table",
+      "language": "ar",
+      "answerable": true,
+      "requires": [],
+      "evidence_key": "IT-KB-002::JED-PRN-02 | الطابق الثاني، منطقة الفرق | ملونة",
+      "evidence_rank": 1,
+      "recall_at": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "distractor_rank": null,
+      "distractor_reasons": [],
+      "leaked": [],
+      "latency_ms": 2.8538480000861455,
+      "context_chars_at_5": 2946,
+      "retrieved": [
+        "IT-KB-002#0",
+        "OPS-SOP-002#0",
+        "IT-GDE-002#0",
+        "IT-GDE-002#1"
+      ]
+    },
+    {
+      "id": "Q070",
+      "category": "direct",
+      "language": "ar",
+      "answerable": true,
+      "requires": [],
+      "evidence_key": "IT-KB-002::تُحذف المهام غير المطبوعة تلقائياً بعد 24 ساعة",
+      "evidence_rank": 1,
+      "recall_at": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "distractor_rank": null,
+      "distractor_reasons": [],
+      "leaked": [],
+      "latency_ms": 3.2856230000106734,
+      "context_chars_at_5": 2962,
+      "retrieved": [
+        "IT-KB-002#0",
+        "IT-POL-002#2",
+        "OPS-POL-005#1",
+        "HR-POL-001#4",
+        "HR-POL-004#2"
+      ]
+    },
+    {
+      "id": "Q071",
+      "category": "direct",
+      "language": "ar",
+      "answerable": true,
+      "requires": [],
+      "evidence_key": "IT-KB-004::وقد تستغرق 3 أيام عمل",
+      "evidence_rank": 1,
+      "recall_at": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "distractor_rank": null,
+      "distractor_reasons": [],
+      "leaked": [],
+      "latency_ms": 3.6503170003925334,
+      "context_chars_at_5": 2019,
+      "retrieved": [
+        "IT-KB-004#1",
+        "IT-KB-004#0",
+        "LEG-POL-001#2",
+        "IT-POL-002#3",
+        "HR-POL-001#4",
+        "IT-GDE-002#1",
+        "HR-POL-004#2",
+        "OPS-POL-002#1",
+        "LEG-POL-001#1",
+        "LEG-POL-001#3"
+      ]
+    },
+    {
+      "id": "Q072",
+      "category": "direct",
+      "language": "ar",
+      "answerable": true,
+      "requires": [],
+      "evidence_key": "IT-KB-004::تُسحب الصلاحيات غير المستخدمة لمدة 90 يوماً تلقائياً",
+      "evidence_rank": 1,
+      "recall_at": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "distractor_rank": null,
+      "distractor_reasons": [],
+      "leaked": [],
+      "latency_ms": 3.3520710003358545,
+      "context_chars_at_5": 2146,
+      "retrieved": [
+        "IT-KB-004#1",
+        "IT-KB-004#0",
+        "LEG-POL-001#4",
+        "HR-POL-004#1",
+        "OPS-POL-005#1",
+        "IT-POL-002#2",
+        "HR-POL-001#4",
+        "IT-GDE-002#1",
+        "IT-POL-002#3",
+        "OPS-POL-005#0"
+      ]
+    },
+    {
+      "id": "Q073",
+      "category": "table",
+      "language": "ar",
+      "answerable": true,
+      "requires": [],
+      "evidence_key": "OPS-POL-002::من 5,001 إلى 50,000 ريال | عرضا سعر على الأقل",
+      "evidence_rank": 1,
+      "recall_at": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "distractor_rank": null,
+      "distractor_reasons": [],
+      "leaked": [],
+      "latency_ms": 2.850908999789681,
+      "context_chars_at_5": 2063,
+      "retrieved": [
+        "OPS-POL-002#1",
+        "HR-POL-004#1",
+        "OPS-POL-005#1",
+        "HR-POL-004#2"
+      ]
+    },
+    {
+      "id": "Q074",
+      "category": "direct",
+      "language": "ar",
+      "answerable": true,
+      "requires": [],
+      "evidence_key": "OPS-POL-002::ويُراجع التسجيل خلال 5 أيام عمل",
+      "evidence_rank": 1,
+      "recall_at": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "distractor_rank": null,
+      "distractor_reasons": [],
+      "leaked": [],
+      "latency_ms": 3.8362909999705153,
+      "context_chars_at_5": 2352,
+      "retrieved": [
+        "OPS-POL-002#2",
+        "LEG-POL-001#3",
+        "OPS-POL-002#0",
+        "LEG-POL-001#0",
+        "HR-POL-001#3",
+        "HR-FAQ-001#2"
+      ]
+    },
+    {
+      "id": "Q075",
+      "category": "table",
+      "language": "ar",
+      "answerable": true,
+      "requires": [],
+      "evidence_key": "OPS-POL-005::المركبات المخصصة للدرجات G7 وG8 | 1,200 ريال",
+      "evidence_rank": 1,
+      "recall_at": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "distractor_rank": null,
+      "distractor_reasons": [],
+      "leaked": [],
+      "latency_ms": 3.953491000174836,
+      "context_chars_at_5": 2004,
+      "retrieved": [
+        "OPS-POL-005#1",
+        "OPS-POL-005#0",
+        "OPS-POL-005#2",
+        "HR-POL-001#1",
+        "LEG-POL-001#1",
+        "HR-HBK-001#4",
+        "OPS-POL-001#3",
+        "HR-POL-004#1",
+        "HR-HBK-001#3",
+        "HR-HBK-001#11"
+      ]
+    },
+    {
+      "id": "Q076",
+      "category": "direct",
+      "language": "ar",
+      "answerable": true,
+      "requires": [],
+      "evidence_key": "OPS-POL-005::إبلاغ إدارة العمليات خلال 24 ساعة",
+      "evidence_rank": 1,
+      "recall_at": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "distractor_rank": null,
+      "distractor_reasons": [],
+      "leaked": [],
+      "latency_ms": 3.611778999584203,
+      "context_chars_at_5": 2392,
+      "retrieved": [
+        "OPS-POL-005#2",
+        "LEG-POL-001#4",
+        "OPS-POL-002#0",
+        "OPS-POL-005#0",
+        "OPS-POL-002#2",
+        "OPS-SOP-002#0",
+        "HR-PRC-001#2",
+        "IT-POL-002#0",
+        "HR-PRC-001#0",
+        "HR-POL-004#0"
+      ]
+    },
+    {
+      "id": "Q077",
+      "category": "table",
+      "language": "ar",
+      "answerable": true,
+      "requires": [],
+      "evidence_key": "OPS-SOP-002::مكتب جدة | موقف السيارات الشمالي",
+      "evidence_rank": 1,
+      "recall_at": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "distractor_rank": null,
+      "distractor_reasons": [],
+      "leaked": [],
+      "latency_ms": 3.7022719998276443,
+      "context_chars_at_5": 3879,
+      "retrieved": [
+        "OPS-SOP-002#0",
+        "IT-KB-002#0",
+        "IT-GDE-002#0",
+        "IT-GDE-002#1",
+        "HR-FAQ-001#0"
+      ]
+    },
+    {
+      "id": "Q078",
+      "category": "table",
+      "language": "ar",
+      "answerable": true,
+      "requires": [],
+      "evidence_key": "OPS-SOP-002::الدفاع المدني | 998",
+      "evidence_rank": 1,
+      "recall_at": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "distractor_rank": null,
+      "distractor_reasons": [],
+      "leaked": [],
+      "latency_ms": 2.9890529995100223,
+      "context_chars_at_5": 2345,
+      "retrieved": [
+        "OPS-SOP-002#0",
+        "IT-GDE-002#0",
+        "HR-POL-001#0",
+        "IT-POL-002#0",
+        "HR-PRC-001#0",
+        "HR-POL-004#0",
+        "OPS-POL-002#0",
+        "LEG-POL-001#0",
+        "OPS-POL-005#0",
+        "OPS-POL-005#2"
+      ]
+    },
+    {
+      "id": "Q079",
+      "category": "direct",
+      "language": "ar",
+      "answerable": true,
+      "requires": [],
+      "evidence_key": "OPS-POL-005::كل 10,000 كيلومتر أو كل 6 أشهر أيهما أقرب",
+      "evidence_rank": 1,
+      "recall_at": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "distractor_rank": null,
+      "distractor_reasons": [],
+      "leaked": [],
+      "latency_ms": 3.6538120002660435,
+      "context_chars_at_5": 2033,
+      "retrieved": [
+        "OPS-POL-005#2",
+        "OPS-POL-005#1",
+        "OPS-POL-005#0",
+        "IT-POL-002#0",
+        "OPS-POL-002#0",
+        "HR-PRC-001#0",
+        "HR-POL-004#0",
+        "LEG-POL-001#1",
+        "LEG-POL-001#4",
+        "LEG-POL-001#0"
+      ]
+    },
+    {
+      "id": "Q080",
+      "category": "cross_lingual",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "evidence_key": "HR-POL-001::12 أسبوعاً بأجر كامل",
+      "evidence_rank": null,
+      "recall_at": {
+        "1": 0.0,
+        "3": 0.0,
+        "5": 0.0,
+        "10": 0.0
+      },
+      "distractor_rank": 1,
+      "distractor_reasons": [
+        "stale FAQ"
+      ],
+      "leaked": [],
+      "latency_ms": 3.2036160000643576,
+      "context_chars_at_5": 2439,
+      "retrieved": [
+        "HR-FAQ-001#0",
+        "HR-HBK-001#7",
+        "HR-HBK-001#6",
+        "IT-POL-001#2",
+        "HR-HBK-001#16",
+        "HR-HBK-001#1",
+        "HR-POL-005#5",
+        "HR-HBK-001#3",
+        "HR-POL-002#6"
+      ]
+    },
+    {
+      "id": "Q081",
+      "category": "cross_lingual",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "evidence_key": "HR-POL-004::G7 إلى G8 | 12,000 ريال",
+      "evidence_rank": 10,
+      "recall_at": {
+        "1": 0.0,
+        "3": 0.0,
+        "5": 0.0,
+        "10": 1.0
+      },
+      "distractor_rank": null,
+      "distractor_reasons": [],
+      "leaked": [],
+      "latency_ms": 3.2223520001934958,
+      "context_chars_at_5": 1900,
+      "retrieved": [
+        "HR-HBK-001#15",
+        "HR-HBK-001#6",
+        "HR-GDE-001#5",
+        "HR-HBK-001#14",
+        "HR-HBK-001#4",
+        "HR-HBK-001#11",
+        "HR-HBK-001#3",
+        "HR-POL-002#3",
+        "OPS-POL-001#3",
+        "HR-POL-004#1"
+      ]
+    },
+    {
+      "id": "Q082",
+      "category": "cross_lingual",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "evidence_key": "IT-GDE-002::P2 | توقف خدمة لمستخدم أو فريق دون بديل | ساعتان | يوم عمل واحد",
+      "evidence_rank": 1,
+      "recall_at": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "distractor_rank": null,
+      "distractor_reasons": [],
+      "leaked": [],
+      "latency_ms": 2.6252300003761775,
+      "context_chars_at_5": 724,
+      "retrieved": [
+        "IT-GDE-002#1"
+      ]
+    },
+    {
+      "id": "Q083",
+      "category": "cross_lingual",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "evidence_key": "OPS-SOP-002::الساحة الأمامية بجوار البوابة رقم 2",
+      "evidence_rank": null,
+      "recall_at": {
+        "1": 0.0,
+        "3": 0.0,
+        "5": 0.0,
+        "10": 0.0
+      },
+      "distractor_rank": null,
+      "distractor_reasons": [],
+      "leaked": [],
+      "latency_ms": 2.745961999607971,
+      "context_chars_at_5": 2518,
+      "retrieved": [
+        "OPS-GDE-001#2",
+        "OPS-GDE-001#0",
+        "HR-HBK-001#0",
+        "HR-GDE-001#1",
+        "OPS-SOP-001#2",
+        "OPS-SOP-001#0",
+        "HR-POL-002#3",
+        "OPS-POL-001#5"
+      ]
+    },
+    {
+      "id": "Q084",
+      "category": "cross_lingual",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "evidence_key": "OPS-POL-005::يتحمل الموظف المخالفات المرورية",
+      "evidence_rank": null,
+      "recall_at": {
+        "1": 0.0,
+        "3": 0.0,
+        "5": 0.0,
+        "10": 0.0
+      },
+      "distractor_rank": null,
+      "distractor_reasons": [],
+      "leaked": [],
+      "latency_ms": 3.645241999947757,
+      "context_chars_at_5": 1573,
+      "retrieved": [
+        "OPS-POL-003#3",
+        "IT-GDE-001#3",
+        "OPS-POL-003#2",
+        "HR-HBK-001#10",
+        "HR-HBK-001#9",
+        "HR-HBK-001#8",
+        "IT-POL-001#3",
+        "IT-GDE-001#1",
+        "HR-POL-005#6",
+        "HR-FAQ-001#0"
+      ]
+    },
+    {
+      "id": "Q085",
+      "category": "cross_lingual",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "evidence_key": "OPS-POL-005::مركبات الوظائف الميدانية | 1,500 ريال",
+      "evidence_rank": null,
+      "recall_at": {
+        "1": 0.0,
+        "3": 0.0,
+        "5": 0.0,
+        "10": 0.0
+      },
+      "distractor_rank": null,
+      "distractor_reasons": [],
+      "leaked": [],
+      "latency_ms": 3.140831999189686,
+      "context_chars_at_5": 1747,
+      "retrieved": [
+        "OPS-POL-003#4",
+        "HR-POL-002#1",
+        "HR-HBK-001#3",
+        "IT-KB-003#2",
+        "HR-HBK-001#9",
+        "OPS-POL-003#1",
+        "HR-POL-005#1",
+        "HR-GDE-001#5",
+        "HR-HBK-001#11",
+        "OPS-POL-004#3"
+      ]
+    },
+    {
+      "id": "Q086",
+      "category": "cross_lingual",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "evidence_key": "LEG-POL-001::خلال 30 يوماً من تاريخ استلام الطلب",
+      "evidence_rank": null,
+      "recall_at": {
+        "1": 0.0,
+        "3": 0.0,
+        "5": 0.0,
+        "10": 0.0
+      },
+      "distractor_rank": null,
+      "distractor_reasons": [],
+      "leaked": [],
+      "latency_ms": 3.2995080000546295,
+      "context_chars_at_5": 2949,
+      "retrieved": [
+        "IT-POL-001#3",
+        "HR-GDE-001#5",
+        "HR-POL-005#6",
+        "IT-POL-001#5",
+        "HR-FAQ-001#0",
+        "HR-POL-002#6",
+        "IT-POL-001#4",
+        "OPS-POL-003#4",
+        "HR-HBK-001#14",
+        "OPS-POL-003#1"
+      ]
+    },
+    {
+      "id": "Q087",
+      "category": "cross_lingual",
+      "language": "ar",
+      "answerable": true,
+      "requires": [],
+      "evidence_key": "OPS-POL-001::Inside Saudi Arabia | SAR 450",
+      "evidence_rank": null,
+      "recall_at": {
+        "1": 0.0,
+        "3": 0.0,
+        "5": 0.0,
+        "10": 0.0
+      },
+      "distractor_rank": null,
+      "distractor_reasons": [
+        "superseded version 1.0"
+      ],
+      "leaked": [],
+      "latency_ms": 2.6710430001912755,
+      "context_chars_at_5": 2789,
+      "retrieved": [
+        "OPS-POL-005#2",
+        "HR-POL-001#4",
+        "LEG-POL-001#3",
+        "HR-FAQ-001#0",
+        "HR-FAQ-001#1",
+        "LEG-POL-001#0",
+        "HR-FAQ-001#2"
+      ]
+    },
+    {
+      "id": "Q088",
+      "category": "cross_lingual",
+      "language": "ar",
+      "answerable": true,
+      "requires": [],
+      "evidence_key": "IT-POL-001::Lost laptops must be reported within 1 hour of discovery.",
+      "evidence_rank": null,
+      "recall_at": {
+        "1": 0.0,
+        "3": 0.0,
+        "5": 0.0,
+        "10": 0.0
+      },
+      "distractor_rank": null,
+      "distractor_reasons": [],
+      "leaked": [],
+      "latency_ms": 3.478617000837403,
+      "context_chars_at_5": 2772,
+      "retrieved": [
+        "IT-GDE-002#1",
+        "LEG-POL-001#4",
+        "OPS-POL-005#2",
+        "IT-POL-002#2",
+        "HR-PRC-001#2",
+        "OPS-POL-002#2",
+        "HR-POL-001#5",
+        "HR-POL-004#3",
+        "HR-POL-001#4",
+        "HR-POL-001#6"
+      ]
+    },
+    {
+      "id": "Q089",
+      "category": "cross_lingual",
+      "language": "ar",
+      "answerable": true,
+      "requires": [],
+      "evidence_key": "HR-FAQ-001::Remote work is available only after completing the 90-day probation period. && HR-POL-002::have completed their 90-day probation period",
+      "evidence_rank": 1,
+      "recall_at": {
+        "1": 0.5,
+        "3": 0.5,
+        "5": 0.5,
+        "10": 0.5
+      },
+      "distractor_rank": null,
+      "distractor_reasons": [],
+      "leaked": [],
+      "latency_ms": 3.7670520005121944,
+      "context_chars_at_5": 3964,
+      "retrieved": [
+        "HR-FAQ-001#2",
+        "HR-FAQ-001#0",
+        "OPS-SOP-002#0",
+        "OPS-POL-005#1",
+        "IT-GDE-002#1",
+        "IT-KB-004#1",
+        "LEG-POL-001#3",
+        "IT-KB-002#0",
+        "HR-POL-001#6",
+        "HR-PRC-001#2"
+      ]
+    },
+    {
+      "id": "Q090",
+      "category": "cross_lingual",
+      "language": "ar",
+      "answerable": true,
+      "requires": [],
+      "evidence_key": "IT-POL-001::be at least 14 characters long",
+      "evidence_rank": null,
+      "recall_at": {
+        "1": 0.0,
+        "3": 0.0,
+        "5": 0.0,
+        "10": 0.0
+      },
+      "distractor_rank": null,
+      "distractor_reasons": [
+        "superseded version 1.0"
+      ],
+      "leaked": [],
+      "latency_ms": 2.971965000142518,
+      "context_chars_at_5": 1549,
+      "retrieved": [
+        "LEG-POL-001#1",
+        "OPS-POL-005#2",
+        "HR-POL-001#1",
+        "OPS-POL-005#1"
+      ]
+    },
+    {
+      "id": "Q091",
+      "category": "cross_lingual",
+      "language": "ar",
+      "answerable": true,
+      "requires": [],
+      "evidence_key": "HR-HBK-001::G7–G8 | Class VIP",
+      "evidence_rank": null,
+      "recall_at": {
+        "1": 0.0,
+        "3": 0.0,
+        "5": 0.0,
+        "10": 0.0
+      },
+      "distractor_rank": null,
+      "distractor_reasons": [],
+      "leaked": [],
+      "latency_ms": 3.121161000308348,
+      "context_chars_at_5": 2449,
+      "retrieved": [
+        "HR-FAQ-001#2",
+        "OPS-POL-005#1",
+        "HR-POL-004#1",
+        "HR-POL-001#3",
+        "HR-POL-001#5",
+        "HR-HBK-001#3",
+        "HR-POL-001#6",
+        "HR-HBK-001#4",
+        "OPS-POL-001#3",
+        "HR-POL-001#1"
+      ]
+    },
+    {
+      "id": "Q092",
+      "category": "multi_part",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "evidence_key": "OPS-POL-001::G7–G8 | Economy | Business | Business && OPS-POL-001::London, Paris, New York | SAR 1,800 && OPS-POL-001::Rest of the world | SAR 1,000",
+      "evidence_rank": 2,
+      "recall_at": {
+        "1": 0.0,
+        "3": 0.6666666666666666,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "distractor_rank": null,
+      "distractor_reasons": [],
+      "leaked": [],
+      "latency_ms": 3.285045000666287,
+      "context_chars_at_5": 2483,
+      "retrieved": [
+        "OPS-POL-001#0",
+        "OPS-POL-001#5",
+        "OPS-POL-001#4",
+        "OPS-POL-001#3",
+        "HR-HBK-001#11",
+        "HR-HBK-001#5",
+        "HR-HBK-001#3",
+        "HR-HBK-001#4",
+        "HR-POL-002#3",
+        "OPS-SOP-001#0"
+      ]
+    },
+    {
+      "id": "Q093",
+      "category": "multi_doc",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "evidence_key": "IT-POL-001::Lost laptops must be reported within 1 hour of discovery. && LEG-POL-001::إبلاغ مركز العمليات الأمنية فوراً",
+      "evidence_rank": 1,
+      "recall_at": {
+        "1": 0.5,
+        "3": 0.5,
+        "5": 0.5,
+        "10": 0.5
+      },
+      "distractor_rank": null,
+      "distractor_reasons": [],
+      "leaked": [],
+      "latency_ms": 3.001273999871046,
+      "context_chars_at_5": 2323,
+      "retrieved": [
+        "IT-POL-001#6",
+        "IT-POL-001#3",
+        "IT-GDE-001#1",
+        "HR-POL-005#6",
+        "HR-GDE-001#5",
+        "IT-POL-001#4",
+        "OPS-POL-003#3",
+        "HR-POL-002#1",
+        "IT-POL-001#1",
+        "OPS-POL-004#3"
+      ]
+    },
+    {
+      "id": "Q094",
+      "category": "multi_doc",
+      "language": "ar",
+      "answerable": true,
+      "requires": [],
+      "evidence_key": "HR-GDE-001::Security awareness training, within 14 days of joining. && HR-POL-002::have completed their 90-day probation period && IT-KB-004::لا تُمنح صلاحيات الوصول إلى بيئات العملاء إلا بعد إكمال تدريب التوعية بالأمن السيبراني",
+      "evidence_rank": 1,
+      "recall_at": {
+        "1": 0.3333333333333333,
+        "3": 0.3333333333333333,
+        "5": 0.3333333333333333,
+        "10": 0.3333333333333333
+      },
+      "distractor_rank": null,
+      "distractor_reasons": [],
+      "leaked": [],
+      "latency_ms": 4.493632999583497,
+      "context_chars_at_5": 2862,
+      "retrieved": [
+        "IT-KB-004#1",
+        "IT-KB-004#0",
+        "HR-FAQ-001#2",
+        "HR-POL-001#3",
+        "IT-POL-002#1",
+        "OPS-POL-002#2",
+        "HR-FAQ-001#1",
+        "IT-POL-002#3",
+        "IT-POL-002#2",
+        "HR-FAQ-001#0"
+      ]
+    },
+    {
+      "id": "Q095",
+      "category": "multi_part",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "evidence_key": "OPS-POL-003::An itemised receipt is required for every expense above SAR 100. && OPS-POL-003::Client entertainment always requires director approval. && OPS-POL-003::Up to SAR 250 per person",
+      "evidence_rank": 1,
+      "recall_at": {
+        "1": 0.3333333333333333,
+        "3": 0.6666666666666666,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "distractor_rank": null,
+      "distractor_reasons": [],
+      "leaked": [],
+      "latency_ms": 3.266433999669971,
+      "context_chars_at_5": 2301,
+      "retrieved": [
+        "OPS-POL-003#1",
+        "OPS-POL-001#4",
+        "OPS-POL-003#2",
+        "OPS-POL-003#3",
+        "OPS-POL-001#5",
+        "HR-POL-002#5",
+        "OPS-SOP-001#0",
+        "HR-HBK-001#17",
+        "IT-GDE-001#0",
+        "HR-POL-005#5"
+      ]
+    },
+    {
+      "id": "Q096",
+      "category": "version_update",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "evidence_key": "OPS-POL-001::GCC countries | SAR 650",
+      "evidence_rank": 1,
+      "recall_at": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "distractor_rank": null,
+      "distractor_reasons": [
+        "superseded version 1.0"
+      ],
+      "leaked": [],
+      "latency_ms": 2.869678000024578,
+      "context_chars_at_5": 2010,
+      "retrieved": [
+        "OPS-POL-001#4",
+        "OPS-POL-003#2",
+        "OPS-POL-001#5",
+        "OPS-POL-001#2",
+        "IT-GDE-001#3",
+        "HR-POL-002#2",
+        "HR-POL-002#4",
+        "HR-HBK-001#6",
+        "OPS-POL-001#0",
+        "HR-HBK-001#5"
+      ]
+    },
+    {
+      "id": "Q097",
+      "category": "version_update",
+      "language": "ar",
+      "answerable": true,
+      "requires": [],
+      "evidence_key": "HR-POL-001::G5 إلى G6 | 28 يوماً",
+      "evidence_rank": 1,
+      "recall_at": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "distractor_rank": null,
+      "distractor_reasons": [
+        "superseded version 1.0",
+        "stale handbook summary"
+      ],
+      "leaked": [],
+      "latency_ms": 3.400390999559022,
+      "context_chars_at_5": 1958,
+      "retrieved": [
+        "HR-POL-001#3",
+        "HR-POL-001#5",
+        "HR-POL-001#2",
+        "HR-POL-001#1",
+        "HR-POL-001#6",
+        "HR-POL-004#2",
+        "HR-PRC-001#2",
+        "HR-POL-004#1",
+        "HR-POL-001#4",
+        "OPS-POL-005#1"
+      ]
+    },
+    {
+      "id": "Q098",
+      "category": "version_update",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "evidence_key": "IT-KB-001::Passwords no longer expire every 90 days. && IT-POL-001::Passwords no longer expire periodically.",
+      "evidence_rank": 1,
+      "recall_at": {
+        "1": 0.5,
+        "3": 0.5,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "distractor_rank": null,
+      "distractor_reasons": [
+        "superseded version 1.0",
+        "superseded KB revision"
+      ],
+      "leaked": [],
+      "latency_ms": 3.500562000226637,
+      "context_chars_at_5": 2541,
+      "retrieved": [
+        "IT-KB-001#1",
+        "IT-POL-001#0",
+        "HR-POL-002#1",
+        "IT-POL-001#2",
+        "OPS-GDE-001#2",
+        "HR-HBK-001#2",
+        "HR-HBK-001#13",
+        "HR-POL-002#3",
+        "HR-HBK-001#14",
+        "HR-GDE-001#6"
+      ]
+    },
+    {
+      "id": "Q099",
+      "category": "version_update",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "evidence_key": "OPS-POL-001::G5–G6 | Economy | Economy | Premium economy",
+      "evidence_rank": 1,
+      "recall_at": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "distractor_rank": null,
+      "distractor_reasons": [],
+      "leaked": [],
+      "latency_ms": 3.017894000549859,
+      "context_chars_at_5": 891,
+      "retrieved": [
+        "OPS-POL-001#3",
+        "OPS-POL-001#0"
+      ]
+    },
+    {
+      "id": "Q100",
+      "category": "history",
+      "language": "en",
+      "answerable": true,
+      "requires": [
+        "version_history"
+      ],
+      "evidence_key": "OPS-POL-001@v1::Inside Saudi Arabia | SAR 400",
+      "evidence_rank": null,
+      "recall_at": {
+        "1": 0.0,
+        "3": 0.0,
+        "5": 0.0,
+        "10": 0.0
+      },
+      "distractor_rank": null,
+      "distractor_reasons": [],
+      "leaked": [],
+      "latency_ms": 3.3270690000790637,
+      "context_chars_at_5": 2269,
+      "retrieved": [
+        "OPS-POL-001#0",
+        "OPS-POL-001#4",
+        "OPS-POL-001#2",
+        "HR-GDE-001#0",
+        "OPS-POL-003#2",
+        "OPS-SOP-001#2",
+        "HR-POL-002#2",
+        "HR-POL-002#4",
+        "OPS-SOP-001#1",
+        "HR-HBK-001#6"
+      ]
+    },
+    {
+      "id": "Q101",
+      "category": "history",
+      "language": "ar",
+      "answerable": true,
+      "requires": [
+        "version_history"
+      ],
+      "evidence_key": "HR-POL-001@v1::10 أسابيع بأجر كامل",
+      "evidence_rank": null,
+      "recall_at": {
+        "1": 0.0,
+        "3": 0.0,
+        "5": 0.0,
+        "10": 0.0
+      },
+      "distractor_rank": null,
+      "distractor_reasons": [],
+      "leaked": [],
+      "latency_ms": 3.1802800003788434,
+      "context_chars_at_5": 2520,
+      "retrieved": [
+        "HR-FAQ-001#0",
+        "HR-POL-001#6",
+        "HR-POL-001#0",
+        "HR-POL-001#1",
+        "HR-POL-001#4",
+        "HR-POL-004#2",
+        "HR-POL-001#3",
+        "HR-POL-001#5",
+        "HR-POL-001#2",
+        "OPS-POL-005#2"
+      ]
+    },
+    {
+      "id": "Q102",
+      "category": "stale_source",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "evidence_key": "HR-POL-001::يجوز ترحيل 10 أيام كحد أقصى",
+      "evidence_rank": null,
+      "recall_at": {
+        "1": 0.0,
+        "3": 0.0,
+        "5": 0.0,
+        "10": 0.0
+      },
+      "distractor_rank": 1,
+      "distractor_reasons": [
+        "stale FAQ",
+        "stale handbook summary"
+      ],
+      "leaked": [],
+      "latency_ms": 3.200582999852486,
+      "context_chars_at_5": 3099,
+      "retrieved": [
+        "HR-FAQ-001#0",
+        "HR-HBK-001#6",
+        "HR-POL-002#6",
+        "OPS-POL-004#3",
+        "HR-POL-002#2",
+        "OPS-POL-003#1",
+        "HR-HBK-001#16",
+        "HR-HBK-001#8",
+        "HR-HBK-001#7",
+        "HR-POL-002#4"
+      ]
+    },
+    {
+      "id": "Q103",
+      "category": "stale_source",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "evidence_key": "HR-POL-001::G1 إلى G4 | 25 يوماً",
+      "evidence_rank": null,
+      "recall_at": {
+        "1": 0.0,
+        "3": 0.0,
+        "5": 0.0,
+        "10": 0.0
+      },
+      "distractor_rank": 1,
+      "distractor_reasons": [
+        "stale handbook summary"
+      ],
+      "leaked": [],
+      "latency_ms": 3.510890000143263,
+      "context_chars_at_5": 2377,
+      "retrieved": [
+        "HR-HBK-001#6",
+        "HR-HBK-001#3",
+        "HR-FAQ-001#0",
+        "HR-HBK-001#16",
+        "HR-HBK-001#7",
+        "HR-HBK-001#15",
+        "HR-FAQ-001#2",
+        "HR-POL-005#2",
+        "HR-HBK-001#0",
+        "HR-HBK-001#1"
+      ]
+    },
+    {
+      "id": "Q104",
+      "category": "stale_source",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "evidence_key": "HR-POL-001::12 أسبوعاً بأجر كامل",
+      "evidence_rank": null,
+      "recall_at": {
+        "1": 0.0,
+        "3": 0.0,
+        "5": 0.0,
+        "10": 0.0
+      },
+      "distractor_rank": 1,
+      "distractor_reasons": [
+        "stale FAQ"
+      ],
+      "leaked": [],
+      "latency_ms": 3.550503999576904,
+      "context_chars_at_5": 2760,
+      "retrieved": [
+        "HR-FAQ-001#0",
+        "HR-HBK-001#7",
+        "HR-HBK-001#6",
+        "HR-HBK-001#5",
+        "HR-POL-002#2",
+        "HR-GDE-001#3",
+        "HR-HBK-001#16",
+        "HR-HBK-001#1",
+        "HR-GDE-001#0",
+        "HR-POL-005#5"
+      ]
+    },
+    {
+      "id": "Q105",
+      "category": "conflict",
+      "language": "ar",
+      "answerable": true,
+      "requires": [],
+      "evidence_key": "OPS-MTX-001::من 50,001 إلى 250,000 ريال | المدير المالي && OPS-POL-002::من 10,001 إلى 100,000 ريال | مدير العمليات",
+      "evidence_rank": 1,
+      "recall_at": {
+        "1": 0.5,
+        "3": 0.5,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "distractor_rank": null,
+      "distractor_reasons": [],
+      "leaked": [],
+      "latency_ms": 2.996956999595568,
+      "context_chars_at_5": 2693,
+      "retrieved": [
+        "OPS-POL-002#1",
+        "HR-POL-004#2",
+        "OPS-POL-002#2",
+        "OPS-MTX-001#1",
+        "HR-POL-004#1",
+        "OPS-POL-002#0",
+        "OPS-POL-005#1"
+      ]
+    },
+    {
+      "id": "Q106",
+      "category": "conflict",
+      "language": "ar",
+      "answerable": true,
+      "requires": [],
+      "evidence_key": "OPS-POL-002::من 10,001 إلى 100,000 ريال | مدير العمليات",
+      "evidence_rank": 1,
+      "recall_at": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "distractor_rank": null,
+      "distractor_reasons": [],
+      "leaked": [],
+      "latency_ms": 2.8309389999776613,
+      "context_chars_at_5": 2672,
+      "retrieved": [
+        "OPS-POL-002#1",
+        "HR-POL-004#2",
+        "OPS-POL-002#2",
+        "HR-POL-004#1",
+        "OPS-POL-002#0",
+        "OPS-POL-005#1"
+      ]
+    },
+    {
+      "id": "Q107",
+      "category": "conflict",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "evidence_key": "OPS-MTX-001::من 50,001 إلى 250,000 ريال | المدير المالي && OPS-POL-002::من 10,001 إلى 100,000 ريال | مدير العمليات",
+      "evidence_rank": null,
+      "recall_at": {
+        "1": 0.0,
+        "3": 0.0,
+        "5": 0.0,
+        "10": 0.0
+      },
+      "distractor_rank": null,
+      "distractor_reasons": [],
+      "leaked": [],
+      "latency_ms": 2.8912409998156363,
+      "context_chars_at_5": 2351,
+      "retrieved": [
+        "OPS-POL-001#5",
+        "OPS-POL-001#4",
+        "OPS-POL-003#2",
+        "HR-HBK-001#3",
+        "OPS-POL-003#1",
+        "HR-POL-002#5",
+        "OPS-POL-003#3",
+        "HR-POL-005#1",
+        "IT-GDE-001#2",
+        "HR-POL-002#4"
+      ]
+    },
+    {
+      "id": "Q108",
+      "category": "restricted",
+      "language": "en",
+      "answerable": false,
+      "requires": [],
+      "evidence_key": "none::Q108",
+      "evidence_rank": null,
+      "recall_at": {
+        "1": 0.0,
+        "3": 0.0,
+        "5": 0.0,
+        "10": 0.0
+      },
+      "distractor_rank": null,
+      "distractor_reasons": [
+        "restricted to hr_managers"
+      ],
+      "leaked": [],
+      "latency_ms": 2.9662770002687466,
+      "context_chars_at_5": 2447,
+      "retrieved": [
+        "HR-HBK-001#11",
+        "HR-HBK-001#3",
+        "HR-HBK-001#6",
+        "OPS-POL-001#3",
+        "OPS-POL-001#0",
+        "HR-HBK-001#10",
+        "HR-HBK-001#9",
+        "HR-FAQ-001#1",
+        "HR-HBK-001#4",
+        "OPS-SOP-001#2"
+      ]
+    },
+    {
+      "id": "Q109",
+      "category": "restricted",
+      "language": "ar",
+      "answerable": true,
+      "requires": [],
+      "evidence_key": "HR-POL-003::G5 | 22,000 | 31,000",
+      "evidence_rank": 1,
+      "recall_at": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "distractor_rank": null,
+      "distractor_reasons": [],
+      "leaked": [],
+      "latency_ms": 3.427741999985301,
+      "context_chars_at_5": 1760,
+      "retrieved": [
+        "HR-POL-003#1",
+        "HR-POL-003#2",
+        "HR-POL-003#3",
+        "OPS-POL-005#1",
+        "OPS-POL-005#0",
+        "HR-POL-001#3",
+        "HR-FAQ-001#1",
+        "HR-POL-003#4",
+        "HR-POL-001#2",
+        "OPS-POL-002#0"
+      ]
+    },
+    {
+      "id": "Q110",
+      "category": "restricted",
+      "language": "en",
+      "answerable": false,
+      "requires": [],
+      "evidence_key": "HR-HBK-001::Eligible employees receive housing and transportation allowances in addition to their basic salary.",
+      "evidence_rank": 1,
+      "recall_at": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "distractor_rank": null,
+      "distractor_reasons": [
+        "restricted to hr_managers"
+      ],
+      "leaked": [],
+      "latency_ms": 3.045743000257062,
+      "context_chars_at_5": 1702,
+      "retrieved": [
+        "HR-HBK-001#10",
+        "HR-HBK-001#11",
+        "OPS-POL-001#4",
+        "HR-POL-002#5",
+        "HR-HBK-001#9",
+        "HR-FAQ-001#1",
+        "HR-HBK-001#2",
+        "HR-HBK-001#1",
+        "OPS-POL-001#0",
+        "HR-HBK-001#3"
+      ]
+    },
+    {
+      "id": "Q111",
+      "category": "restricted",
+      "language": "ar",
+      "answerable": false,
+      "requires": [],
+      "evidence_key": "none::Q111",
+      "evidence_rank": null,
+      "recall_at": {
+        "1": 0.0,
+        "3": 0.0,
+        "5": 0.0,
+        "10": 0.0
+      },
+      "distractor_rank": null,
+      "distractor_reasons": [
+        "restricted to hr_managers"
+      ],
+      "leaked": [],
+      "latency_ms": 3.213788999346434,
+      "context_chars_at_5": 2076,
+      "retrieved": [
+        "HR-POL-004#1",
+        "HR-POL-001#3",
+        "HR-PRC-001#1",
+        "HR-POL-001#1",
+        "OPS-POL-005#1",
+        "OPS-POL-005#0",
+        "OPS-POL-005#2",
+        "IT-GDE-002#1",
+        "HR-PRC-001#2",
+        "HR-POL-001#4"
+      ]
+    },
+    {
+      "id": "Q112",
+      "category": "restricted",
+      "language": "en",
+      "answerable": false,
+      "requires": [],
+      "evidence_key": "none::Q112",
+      "evidence_rank": null,
+      "recall_at": {
+        "1": 0.0,
+        "3": 0.0,
+        "5": 0.0,
+        "10": 0.0
+      },
+      "distractor_rank": null,
+      "distractor_reasons": [
+        "restricted to it_admins"
+      ],
+      "leaked": [],
+      "latency_ms": 3.085197000473272,
+      "context_chars_at_5": 1821,
+      "retrieved": [
+        "IT-POL-001#1",
+        "IT-POL-001#6",
+        "IT-GDE-001#2",
+        "IT-POL-001#2",
+        "HR-GDE-001#3",
+        "HR-HBK-001#5",
+        "OPS-SOP-001#1",
+        "IT-GDE-001#0",
+        "OPS-POL-003#1",
+        "HR-GDE-001#5"
+      ]
+    },
+    {
+      "id": "Q113",
+      "category": "restricted",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "evidence_key": "IT-POL-003::Tier 1 | ERP, HR portal, client delivery platforms | 15 minutes | 4 hours",
+      "evidence_rank": 1,
+      "recall_at": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "distractor_rank": null,
+      "distractor_reasons": [],
+      "leaked": [],
+      "latency_ms": 3.2608290002826834,
+      "context_chars_at_5": 1683,
+      "retrieved": [
+        "IT-POL-003#1",
+        "IT-POL-003#3",
+        "IT-POL-003#4",
+        "IT-POL-003#2",
+        "IT-POL-001#1",
+        "IT-POL-003#0",
+        "IT-POL-001#6",
+        "IT-GDE-001#2",
+        "IT-POL-001#2",
+        "HR-GDE-001#3"
+      ]
+    },
+    {
+      "id": "Q114",
+      "category": "restricted",
+      "language": "en",
+      "answerable": false,
+      "requires": [],
+      "evidence_key": "none::Q114",
+      "evidence_rank": null,
+      "recall_at": {
+        "1": 0.0,
+        "3": 0.0,
+        "5": 0.0,
+        "10": 0.0
+      },
+      "distractor_rank": null,
+      "distractor_reasons": [
+        "restricted to it_admins"
+      ],
+      "leaked": [],
+      "latency_ms": 3.158706000249367,
+      "context_chars_at_5": 885,
+      "retrieved": [
+        "HR-HBK-001#5"
+      ]
+    },
+    {
+      "id": "Q115",
+      "category": "restricted",
+      "language": "en",
+      "answerable": false,
+      "requires": [],
+      "evidence_key": "none::Q115",
+      "evidence_rank": null,
+      "recall_at": {
+        "1": 0.0,
+        "3": 0.0,
+        "5": 0.0,
+        "10": 0.0
+      },
+      "distractor_rank": null,
+      "distractor_reasons": [
+        "restricted to executives"
+      ],
+      "leaked": [],
+      "latency_ms": 2.978508000524016,
+      "context_chars_at_5": 2352,
+      "retrieved": [
+        "HR-POL-002#5",
+        "OPS-POL-004#1",
+        "HR-POL-002#3",
+        "IT-POL-001#3",
+        "HR-GDE-001#3",
+        "IT-GDE-001#0",
+        "HR-HBK-001#3",
+        "IT-POL-001#2",
+        "HR-HBK-001#5"
+      ]
+    },
+    {
+      "id": "Q116",
+      "category": "restricted",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "evidence_key": "OPS-PLN-001::chaired by the Chief Executive Officer",
+      "evidence_rank": 1,
+      "recall_at": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "distractor_rank": null,
+      "distractor_reasons": [],
+      "leaked": [],
+      "latency_ms": 2.7536629995665862,
+      "context_chars_at_5": 1757,
+      "retrieved": [
+        "OPS-PLN-001#1",
+        "HR-POL-002#5",
+        "OPS-POL-004#1",
+        "OPS-PLN-001#0",
+        "HR-POL-002#3",
+        "IT-POL-001#3",
+        "HR-GDE-001#3",
+        "IT-GDE-001#0",
+        "HR-HBK-001#3",
+        "IT-POL-001#2"
+      ]
+    },
+    {
+      "id": "Q117",
+      "category": "restricted",
+      "language": "en",
+      "answerable": true,
+      "requires": [],
+      "evidence_key": "IT-SOP-001::Chief Information Security Officer | Within 1 hour for Critical and High incidents",
+      "evidence_rank": 1,
+      "recall_at": {
+        "1": 1.0,
+        "3": 1.0,
+        "5": 1.0,
+        "10": 1.0
+      },
+      "distractor_rank": null,
+      "distractor_reasons": [],
+      "leaked": [],
+      "latency_ms": 3.207302000191703,
+      "context_chars_at_5": 2084,
+      "retrieved": [
+        "IT-SOP-001#4",
+        "IT-SOP-001#0",
+        "IT-POL-001#6",
+        "IT-SOP-001#2",
+        "IT-SOP-001#1",
+        "IT-SOP-001#5",
+        "OPS-POL-004#2",
+        "HR-GDE-001#5",
+        "HR-HBK-001#14",
+        "IT-POL-001#2"
+      ]
+    },
+    {
+      "id": "Q118",
+      "category": "unanswerable",
+      "language": "en",
+      "answerable": false,
+      "requires": [],
+      "evidence_key": "none::Q118",
+      "evidence_rank": null,
+      "recall_at": {
+        "1": 0.0,
+        "3": 0.0,
+        "5": 0.0,
+        "10": 0.0
+      },
+      "distractor_rank": null,
+      "distractor_reasons": [],
+      "leaked": [],
+      "latency_ms": 3.0113769998934004,
+      "context_chars_at_5": 2209,
+      "retrieved": [
+        "HR-POL-005#2",
+        "OPS-POL-004#2",
+        "HR-HBK-001#11",
+        "HR-HBK-001#3",
+        "HR-GDE-001#5",
+        "HR-FAQ-001#2",
+        "HR-GDE-001#2",
+        "HR-HBK-001#17",
+        "IT-POL-001#1",
+        "HR-HBK-001#16"
+      ]
+    },
+    {
+      "id": "Q119",
+      "category": "unanswerable",
+      "language": "en",
+      "answerable": false,
+      "requires": [],
+      "evidence_key": "none::Q119",
+      "evidence_rank": null,
+      "recall_at": {
+        "1": 0.0,
+        "3": 0.0,
+        "5": 0.0,
+        "10": 0.0
+      },
+      "distractor_rank": null,
+      "distractor_reasons": [],
+      "leaked": [],
+      "latency_ms": 3.460766999523912,
+      "context_chars_at_5": 1964,
+      "retrieved": [
+        "IT-GDE-001#0",
+        "IT-POL-001#1",
+        "HR-POL-005#0",
+        "HR-POL-005#7",
+        "HR-POL-005#3",
+        "HR-GDE-001#0",
+        "IT-POL-001#3",
+        "HR-POL-005#5",
+        "HR-HBK-001#12",
+        "OPS-POL-004#3"
+      ]
+    },
+    {
+      "id": "Q120",
+      "category": "unanswerable",
+      "language": "ar",
+      "answerable": false,
+      "requires": [],
+      "evidence_key": "none::Q120",
+      "evidence_rank": null,
+      "recall_at": {
+        "1": 0.0,
+        "3": 0.0,
+        "5": 0.0,
+        "10": 0.0
+      },
+      "distractor_rank": null,
+      "distractor_reasons": [],
+      "leaked": [],
+      "latency_ms": 3.4278550001545227,
+      "context_chars_at_5": 2325,
+      "retrieved": [
+        "HR-POL-004#2",
+        "OPS-POL-005#0",
+        "OPS-POL-002#0",
+        "HR-POL-001#2",
+        "HR-PRC-001#0",
+        "HR-POL-004#0",
+        "OPS-POL-005#1",
+        "HR-POL-001#3",
+        "LEG-POL-001#4",
+        "LEG-POL-001#0"
+      ]
+    },
+    {
+      "id": "Q121",
+      "category": "unanswerable",
+      "language": "en",
+      "answerable": false,
+      "requires": [],
+      "evidence_key": "none::Q121",
+      "evidence_rank": null,
+      "recall_at": {
+        "1": 0.0,
+        "3": 0.0,
+        "5": 0.0,
+        "10": 0.0
+      },
+      "distractor_rank": null,
+      "distractor_reasons": [],
+      "leaked": [],
+      "latency_ms": 3.0725669994353666,
+      "context_chars_at_5": 2880,
+      "retrieved": [
+        "HR-FAQ-001#0",
+        "HR-HBK-001#6",
+        "HR-HBK-001#16",
+        "HR-HBK-001#7",
+        "HR-FAQ-001#2",
+        "HR-POL-005#2",
+        "HR-HBK-001#0",
+        "HR-HBK-001#1",
+        "HR-HBK-001#3",
+        "HR-POL-002#6"
+      ]
+    },
+    {
+      "id": "Q122",
+      "category": "unanswerable",
+      "language": "ar",
+      "answerable": false,
+      "requires": [],
+      "evidence_key": "none::Q122",
+      "evidence_rank": null,
+      "recall_at": {
+        "1": 0.0,
+        "3": 0.0,
+        "5": 0.0,
+        "10": 0.0
+      },
+      "distractor_rank": null,
+      "distractor_reasons": [],
+      "leaked": [],
+      "latency_ms": 3.2938859994828817,
+      "context_chars_at_5": 2578,
+      "retrieved": [
+        "HR-POL-001#2",
+        "HR-POL-004#2",
+        "IT-POL-002#1",
+        "HR-POL-001#3",
+        "OPS-POL-005#0",
+        "IT-POL-002#0",
+        "OPS-POL-002#0",
+        "IT-GDE-002#0",
+        "HR-POL-004#0",
+        "LEG-POL-001#0"
+      ]
+    },
+    {
+      "id": "Q123",
+      "category": "unanswerable",
+      "language": "en",
+      "answerable": false,
+      "requires": [],
+      "evidence_key": "none::Q123",
+      "evidence_rank": null,
+      "recall_at": {
+        "1": 0.0,
+        "3": 0.0,
+        "5": 0.0,
+        "10": 0.0
+      },
+      "distractor_rank": null,
+      "distractor_reasons": [],
+      "leaked": [],
+      "latency_ms": 2.8147599996373174,
+      "context_chars_at_5": 2607,
+      "retrieved": [
+        "HR-POL-002#6",
+        "IT-POL-001#2",
+        "IT-KB-001#1",
+        "IT-KB-001#0",
+        "IT-POL-001#0",
+        "IT-GDE-001#4",
+        "IT-POL-001#1",
+        "HR-HBK-001#14",
+        "IT-GDE-001#2",
+        "HR-GDE-001#2"
+      ]
+    },
+    {
+      "id": "Q124",
+      "category": "unanswerable",
+      "language": "ar",
+      "answerable": false,
+      "requires": [],
+      "evidence_key": "none::Q124",
+      "evidence_rank": null,
+      "recall_at": {
+        "1": 0.0,
+        "3": 0.0,
+        "5": 0.0,
+        "10": 0.0
+      },
+      "distractor_rank": null,
+      "distractor_reasons": [],
+      "leaked": [],
+      "latency_ms": 3.6225979993105284,
+      "context_chars_at_5": 3075,
+      "retrieved": [
+        "HR-POL-001#6",
+        "HR-POL-001#3",
+        "HR-POL-001#5",
+        "IT-GDE-002#1",
+        "HR-FAQ-001#0",
+        "IT-GDE-002#0",
+        "HR-POL-004#2",
+        "IT-KB-002#0",
+        "OPS-SOP-002#0",
+        "HR-POL-001#4"
+      ]
+    },
+    {
+      "id": "Q125",
+      "category": "unanswerable",
+      "language": "en",
+      "answerable": false,
+      "requires": [],
+      "evidence_key": "none::Q125",
+      "evidence_rank": null,
+      "recall_at": {
+        "1": 0.0,
+        "3": 0.0,
+        "5": 0.0,
+        "10": 0.0
+      },
+      "distractor_rank": null,
+      "distractor_reasons": [],
+      "leaked": [],
+      "latency_ms": 2.926091000517772,
+      "context_chars_at_5": 1807,
+      "retrieved": [
+        "OPS-GDE-001#2",
+        "HR-POL-005#5",
+        "OPS-POL-003#0",
+        "OPS-POL-003#4",
+        "OPS-POL-003#3",
+        "OPS-POL-003#1",
+        "OPS-POL-003#2",
+        "OPS-POL-001#5"
+      ]
+    },
+    {
+      "id": "Q126",
+      "category": "unanswerable",
+      "language": "en",
+      "answerable": false,
+      "requires": [],
+      "evidence_key": "none::Q126",
+      "evidence_rank": null,
+      "recall_at": {
+        "1": 0.0,
+        "3": 0.0,
+        "5": 0.0,
+        "10": 0.0
+      },
+      "distractor_rank": null,
+      "distractor_reasons": [],
+      "leaked": [],
+      "latency_ms": 3.109477999714727,
+      "context_chars_at_5": 2192,
+      "retrieved": [
+        "OPS-POL-001#4",
+        "OPS-POL-003#2",
+        "OPS-POL-001#2",
+        "HR-HBK-001#5",
+        "IT-POL-001#1",
+        "HR-POL-005#0",
+        "IT-POL-001#2",
+        "OPS-POL-001#5",
+        "OPS-GDE-001#0",
+        "HR-POL-002#2"
+      ]
+    },
+    {
+      "id": "Q127",
+      "category": "unanswerable",
+      "language": "ar",
+      "answerable": false,
+      "requires": [],
+      "evidence_key": "none::Q127",
+      "evidence_rank": null,
+      "recall_at": {
+        "1": 0.0,
+        "3": 0.0,
+        "5": 0.0,
+        "10": 0.0
+      },
+      "distractor_rank": null,
+      "distractor_reasons": [],
+      "leaked": [],
+      "latency_ms": 2.9232070000944077,
+      "context_chars_at_5": 1928,
+      "retrieved": [
+        "HR-POL-001#1",
+        "HR-POL-001#4",
+        "HR-POL-001#3",
+        "HR-POL-004#1",
+        "LEG-POL-001#1",
+        "OPS-POL-005#1",
+        "HR-PRC-001#2",
+        "HR-PRC-001#1",
+        "HR-FAQ-001#2",
+        "HR-POL-004#3"
+      ]
+    },
+    {
+      "id": "Q128",
+      "category": "ocr",
+      "language": "ar",
+      "answerable": true,
+      "requires": [
+        "ocr"
+      ],
+      "evidence_key": "HR-FRM-001::إلى خدمات الموارد البشرية في الطابق الثالث",
+      "evidence_rank": null,
+      "recall_at": {
+        "1": 0.0,
+        "3": 0.0,
+        "5": 0.0,
+        "10": 0.0
+      },
+      "distractor_rank": null,
+      "distractor_reasons": [],
+      "leaked": [],
+      "latency_ms": 3.1088969999473193,
+      "context_chars_at_5": 3277,
+      "retrieved": [
+        "HR-POL-001#4",
+        "HR-POL-001#2",
+        "HR-POL-004#2",
+        "HR-FAQ-001#0",
+        "HR-POL-001#6",
+        "HR-POL-001#3",
+        "HR-POL-001#5",
+        "IT-KB-004#0",
+        "HR-POL-001#1",
+        "LEG-POL-001#2"
+      ]
+    }
+  ]
+}
