@@ -30,3 +30,35 @@ def db_session():
 @pytest.fixture
 def artifact_store(tmp_path):
     return LocalArtifactStore(tmp_path / "artifacts")
+
+
+@pytest.fixture
+def qdrant_client():
+    from qdrant_client import QdrantClient
+
+    from app.core.config import settings
+
+    client = QdrantClient(url=settings.qdrant_url, timeout=10)
+    try:
+        client.get_collections()
+    except Exception:  # noqa: BLE001 - any connection failure means skip
+        pytest.skip("Qdrant is not reachable")
+
+    try:
+        yield client
+    finally:
+        client.close()
+
+
+@pytest.fixture
+def test_collection_prefix(qdrant_client):
+    """Unique collection prefix per test; collections are dropped afterwards."""
+    from uuid import uuid4
+
+    prefix = f"test-{uuid4().hex[:8]}"
+    try:
+        yield prefix
+    finally:
+        for collection in qdrant_client.get_collections().collections:
+            if collection.name.startswith(prefix):
+                qdrant_client.delete_collection(collection.name)

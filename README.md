@@ -34,6 +34,7 @@ Build a secure, reliable, measurable, and deployable enterprise knowledge assist
 - [Source Synchronization](docs/SOURCE_SYNCHRONIZATION.md)
 - [Ingestion Worker & Artifact Storage](docs/INGESTION_WORKER.md)
 - [Simulated Enterprise Corpus & Eval Set](corpus/README.md)
+- [Retrieval: Chunking, Embeddings, Indexing & Evaluation](docs/RETRIEVAL.md)
 - [Project Handover & 30-Day Plan](docs/PROJECT_HANDOVER.md)
 - [Learning Reviews](docs/learning/)
 
@@ -41,7 +42,7 @@ Build a secure, reliable, measurable, and deployable enterprise knowledge assist
 
 Under active development.
 
-Current phase: Milestone 02 complete (realistic bilingual corpus, 128-question eval set, PDF/Arabic document understanding). Next: the RAG vertical slice (chunking, embeddings, Qdrant, retrieval evaluation, cited answers).
+Current phase: Milestone 03 complete. Structure-aware chunking, multilingual embeddings, Qdrant index generations, permission-filtered retrieval with a PostgreSQL guard, and measured retrieval quality: Recall@5 0.97, MRR 0.91, zero permission leaks, about 17 ms p50. Next: answer generation with citations and abstention, then hybrid search and reranking.
 
 ## Disclaimer
 

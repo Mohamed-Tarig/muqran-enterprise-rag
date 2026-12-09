@@ -15,6 +15,16 @@ class Settings(BaseSettings):
     ingestion_job_timeout_seconds: int = 300
 
     qdrant_url: str = "http://127.0.0.1:6333"
+    qdrant_collection_prefix: str = "muqran"
+
+    # Indexing generation: changing any of these creates a new collection.
+    ollama_url: str = "http://127.0.0.1:11434"
+    embedding_model: str = "qwen3-embedding:0.6b"
+    chunker: str = "structure"
+    chunk_max_chars: int = 1000
+    chunk_min_chars: int = 200
+    chunk_overlap_chars: int = 150
+    contextual_header: bool = True
 
     model_config = SettingsConfigDict(
         env_file=".env",

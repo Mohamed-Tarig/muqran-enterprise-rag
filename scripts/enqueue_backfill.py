@@ -3,7 +3,13 @@ import logging
 
 from sqlalchemy.orm import Session
 
-from app.ingestion.backfill import enqueue_backfill, enqueue_stale_parses
+from app.core.config import settings
+from app.indexing.factory import build_indexer
+from app.ingestion.backfill import (
+    enqueue_backfill,
+    enqueue_stale_index,
+    enqueue_stale_parses,
+)
 from app.ingestion.pipeline import CURRENT_TARGET_STAGE, SUPPORTED_TARGET_STAGES
 from app.ingestion.processing import create_parser_registry
 from app.storage.postgres import engine
@@ -31,6 +37,12 @@ def main():
         help="Instead, re-queue versions parsed with an older parser or "
         "normalization version",
     )
+    parser.add_argument(
+        "--stale-index",
+        action="store_true",
+        help="Instead, re-queue versions indexed by another index generation "
+        "(chunker version or embedding model)",
+    )
     args = parser.parse_args()
 
     logging.basicConfig(
@@ -40,7 +52,11 @@ def main():
 
     try:
         with Session(engine) as session, session.begin():
-            if args.stale:
+            if args.stale_index:
+                generation = build_indexer(settings).generation
+                stats = enqueue_stale_index(session, generation.name)
+                logger.info("Stale index backfill (%s): %s", generation.name, stats)
+            elif args.stale:
                 stats = enqueue_stale_parses(session, create_parser_registry())
                 logger.info("Stale parse backfill: %s", stats)
             else:

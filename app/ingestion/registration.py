@@ -40,6 +40,7 @@ def register_document(
             title=metadata.title,
             source_uri=metadata.source_uri,
             department=metadata.department,
+            access_groups=[metadata.access_group],
         )
 
         session.add(document)
@@ -49,6 +50,7 @@ def register_document(
         document.title = metadata.title
         document.source_uri = metadata.source_uri
         document.department = metadata.department
+        document.access_groups = [metadata.access_group]
 
     latest_version = session.scalar(
         select(DocumentVersion)
@@ -58,6 +60,10 @@ def register_document(
     )
 
     if latest_version and latest_version.content_hash == content_hash:
+        # Metadata-only correction (e.g. the effective date moved). The
+        # periodic reconcile recomputes activation from this value.
+        if latest_version.effective_from != metadata.effective_from:
+            latest_version.effective_from = metadata.effective_from
         session.flush()
         return "unchanged"
 

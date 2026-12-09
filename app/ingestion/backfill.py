@@ -13,8 +13,9 @@ from sqlalchemy.orm import Session
 from app.ingestion.normalization import NORMALIZATION_VERSION
 from app.ingestion.parsers.registry import ParserRegistry, UnsupportedDocumentTypeError
 from app.ingestion.pipeline import (
+    CURRENT_TARGET_STAGE,
+    STAGE_INDEXED,
     STAGE_ORDER,
-    STAGE_PARSED,
     SUPPORTED_TARGET_STAGES,
     VERSION_FAILED,
     stage_rank,
@@ -114,7 +115,9 @@ def enqueue_stale_parses(
         ):
             stale.append(version_id)
 
-    enqueued = _enqueue(session, stale, STAGE_PARSED)
+    # Target the full pipeline: a new parse invalidates the chunks built
+    # from the old one, so the version must be re-indexed too.
+    enqueued = _enqueue(session, stale, CURRENT_TARGET_STAGE)
     session.flush()
 
     return {
@@ -122,6 +125,30 @@ def enqueue_stale_parses(
         "stale": len(stale),
         "enqueued": enqueued,
         "already_active": len(stale) - enqueued,
+    }
+
+
+def enqueue_stale_index(session: Session, generation_name: str) -> dict[str, int]:
+    """Re-queue indexed versions built by another index generation (a
+    different chunker version or embedding model)."""
+    version_ids = session.scalars(
+        select(DocumentVersion.id)
+        .join(Document, Document.id == DocumentVersion.document_id)
+        .where(
+            DocumentVersion.processing_status == STAGE_INDEXED,
+            DocumentVersion.index_generation.is_distinct_from(generation_name),
+            Document.is_deleted.is_(False),
+        )
+        .order_by(DocumentVersion.created_at, DocumentVersion.id)
+    ).all()
+
+    enqueued = _enqueue(session, version_ids, STAGE_INDEXED)
+    session.flush()
+
+    return {
+        "stale": len(version_ids),
+        "enqueued": enqueued,
+        "already_active": len(version_ids) - enqueued,
     }
 
 

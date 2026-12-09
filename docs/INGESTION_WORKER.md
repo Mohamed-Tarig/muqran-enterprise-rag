@@ -68,7 +68,7 @@ See [ADR-007](adr/007-ingestion-job-lifecycle.md) for the full decision.
 | Concept | Meaning |
 |---|---|
 | `ingestion_jobs.status` | Execution request: pending → running → completed / retrying / failed |
-| `ingestion_jobs.target_stage` | Stage the job must reach, pinned at creation (`parsed` today) |
+| `ingestion_jobs.target_stage` | Stage the job must reach, pinned at creation (`indexed` since milestone 03) |
 | `document_versions.processing_status` | Furthest stage the data reached: pending → parsed → indexed, or failed |
 
 - Parse stage is skipped when a valid checkpoint exists (same parser name,
@@ -83,7 +83,8 @@ See [ADR-007](adr/007-ingestion-job-lifecycle.md) for the full decision.
 ```bash
 uv run python -m scripts.run_worker --dry-run   # configuration check only
 uv run python -m scripts.run_worker --once      # process one job
-uv run python -m scripts.run_worker             # continuous
+uv run python -m scripts.run_worker             # continuous (reconciles the index every 5 min)
+uv run python -m scripts.run_worker --drain     # until the queue is empty
 
 # Enqueue versions below a stage (new stage rollout, reprocessing)
 uv run python -m scripts.enqueue_backfill --target parsed [--include-failed]
@@ -91,6 +92,10 @@ uv run python -m scripts.enqueue_backfill --target parsed [--include-failed]
 # Re-enqueue parsed versions whose checkpoint came from an older parser or
 # normalization version (after a parser upgrade)
 uv run python -m scripts.enqueue_backfill --stale
+
+# Re-enqueue versions indexed by another index generation (new embedding
+# model or chunker settings), see docs/RETRIEVAL.md
+uv run python -m scripts.enqueue_backfill --stale-index
 ```
 
 ## Real-Data Processing Run (Day 07)
@@ -139,6 +144,16 @@ by an initial form inside one word) and restores logical order per line.
 
 The extraction test renders and parses the whole December snapshot and
 checks that every evaluation evidence span survives extraction.
+
+## Index Stage (Milestone 03)
+
+Jobs now target `indexed`: parse (or reuse the checkpoint), chunk, embed, upsert to Qdrant, then commit the chunks, the `indexed` status, the active version and the job completion in one fenced transaction. After the commit, the document's Qdrant payload is synced from PostgreSQL under a row lock. Embedding-server outages are retried. Inputs the model rejects fail permanently. Details are in [RETRIEVAL.md](RETRIEVAL.md) and [ADR-008](adr/008-index-generations-and-activation.md).
+
+| Real run (2026-12-09) | Result |
+|---|---|
+| Versions indexed | 35, as 160 chunks (structure-aware, 1,000 characters) |
+| Generation switch bge-m3 → qwen3-embedding 0.6B | `--stale-index` re-queued 35, and all 35 completed |
+| Active documents | 31 of 32 (the scanned PDF has no text) |
 
 ## Validation Results
 

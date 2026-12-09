@@ -114,7 +114,7 @@ def test_new_job_allowed_after_previous_job_finished(db_session):
 
 def test_rejects_unsupported_target(db_session):
     with pytest.raises(ValueError, match="Unsupported target"):
-        enqueue_backfill(db_session, target_stage="indexed")
+        enqueue_backfill(db_session, target_stage="embedded")
 
 
 def test_database_rejects_second_active_job(db_session):
@@ -152,7 +152,8 @@ def test_stale_backfill_requeues_outdated_parser_version(db_session):
     enqueue_stale_parses(db_session, create_parser_registry())
 
     assert jobs_for(db_session, fresh) == []
-    assert [job.target_stage for job in jobs_for(db_session, stale)] == ["parsed"]
+    # A re-parse invalidates the index, so the job targets the full pipeline.
+    assert [job.target_stage for job in jobs_for(db_session, stale)] == ["indexed"]
 
 
 def test_stale_backfill_requeues_outdated_normalization(db_session):
@@ -170,3 +171,21 @@ def test_stale_backfill_requeues_outdated_normalization(db_session):
     assert len(jobs_for(db_session, version)) == 1
     assert second["enqueued"] == 0
     assert second["already_active"] == 1
+
+
+def test_stale_index_backfill_requeues_other_generations(db_session):
+    from app.ingestion.backfill import enqueue_stale_index
+
+    current = create_version(db_session, processing_status="indexed")
+    current.index_generation = "structure-1.0__model-b"
+    old = create_version(db_session, processing_status="indexed")
+    old.index_generation = "structure-1.0__model-a"
+    parsed_only = create_version(db_session, processing_status="parsed")
+    db_session.flush()
+
+    stats = enqueue_stale_index(db_session, "structure-1.0__model-b")
+
+    assert jobs_for(db_session, current) == []
+    assert jobs_for(db_session, parsed_only) == []  # normal backfill's job
+    assert [job.target_stage for job in jobs_for(db_session, old)] == ["indexed"]
+    assert stats["enqueued"] >= 1
