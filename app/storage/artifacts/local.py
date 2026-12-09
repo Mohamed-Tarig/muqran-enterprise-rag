@@ -32,8 +32,7 @@ class LocalArtifactStore(ArtifactStore):
         path = self._get_path(artifact_uri)
         path.parent.mkdir(parents=True, exist_ok=True)
 
-        if path.exists():
-            self.get(artifact_uri)
+        if self._is_intact(artifact_uri):
             return artifact_uri
 
         temp_path = None
@@ -50,15 +49,31 @@ class LocalArtifactStore(ArtifactStore):
                 os.fsync(temp_file.fileno())
 
             try:
+                # Publish without overwriting: fails if another writer won.
                 os.link(temp_path, path)
             except FileExistsError:
-                self.get(artifact_uri)
+                if not self._is_intact(artifact_uri):
+                    # A corrupted file occupies the path. We hold bytes that
+                    # hash to this name, so replacing it atomically is a repair.
+                    os.replace(temp_path, path)
+                    temp_path = None
 
         finally:
             if temp_path is not None:
                 temp_path.unlink(missing_ok=True)
 
         return artifact_uri
+
+    def _is_intact(self, artifact_uri: str) -> bool:
+        try:
+            self.get(artifact_uri)
+        except FileNotFoundError:
+            return False
+        except ValueError:
+            # Bytes on disk no longer match their content hash.
+            return False
+
+        return True
 
     def get(self, artifact_uri: str) -> bytes:
         path = self._get_path(artifact_uri)

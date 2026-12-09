@@ -61,14 +61,49 @@ No document, version, or ingestion job was deleted.
 | Idle polling interval | 2 seconds |
 | Maximum attempts | 3 |
 
-## Safe Worker Execution
+## Staged Pipeline (Day 07)
+
+See [ADR-007](adr/007-ingestion-job-lifecycle.md) for the full decision.
+
+| Concept | Meaning |
+|---|---|
+| `ingestion_jobs.status` | Execution request: pending → running → completed / retrying / failed |
+| `ingestion_jobs.target_stage` | Stage the job must reach, pinned at creation (`parsed` today) |
+| `document_versions.processing_status` | Furthest stage the data reached: pending → parsed → indexed, or failed |
+
+- Parse stage is skipped when a valid checkpoint exists (same parser name,
+  parser version, normalization version, and a loadable parsed artifact).
+- Checkpoint, status advance and job completion commit in one fenced transaction.
+- Permanent failures (unsupported type, corrupted snapshot, unparseable
+  content) fail on the first attempt; transient ones are retried.
+- At most one active job per version (partial unique index).
+
+## Operating the Worker
 
 ```bash
-uv run python -m scripts.run_worker --dry-run
+uv run python -m scripts.run_worker --dry-run   # configuration check only
+uv run python -m scripts.run_worker --once      # process one job
+uv run python -m scripts.run_worker             # continuous
+
+# Enqueue versions below a stage (new stage rollout, reprocessing)
+uv run python -m scripts.enqueue_backfill --target parsed [--include-failed]
 ```
 
-Actual queue processing is deferred until the
-document processing pipeline is implemented.
+## Real-Data Processing Run (Day 07)
+
+The first real run processed the development queue on 2026-12-09:
+
+| Metric | Result |
+|---|---:|
+| Jobs processed | 16 / 16 completed, 1 attempt each |
+| Versions at `parsed` | 16 / 16 |
+| Parsed blocks | 65 (32 headings, 33 paragraphs) |
+| Extracted characters | ~5,100 |
+| Backfill re-run | 0 candidates (idempotent) |
+
+**Finding:** the synthetic corpus is very small (about 4 blocks per document).
+It is enough to validate the pipeline, but not to evaluate chunking or
+retrieval meaningfully. A larger corpus is a prerequisite for Days 10–20.
 
 ## Validation Results
 
@@ -88,14 +123,15 @@ Warnings: 0.
 
 ## Current Limitations
 
-- Document processing currently validates raw content.
-- Parsing, chunking, embeddings and indexing are pending.
-- Retry backoff and worker heartbeats are not implemented.
+- Chunking, embeddings and indexing are pending.
+- Retry backoff and worker heartbeats (lease renewal) are not implemented;
+  a job running longer than the timeout is recovered while still running
+  (fencing keeps this safe, but the work is wasted).
+- Out-of-memory during parsing is retried, other parse errors are permanent.
 - Fencing protects PostgreSQL job finalization only.
 - External processing side effects are not fenced.
 - Orphan artifact garbage collection is pending.
 - Database connection failure recovery is pending.
-- Production queue processing has not been executed.
 - Filesystem crash durability is not fully guaranteed.
 - Access control and source deletion synchronization
   remain pending.

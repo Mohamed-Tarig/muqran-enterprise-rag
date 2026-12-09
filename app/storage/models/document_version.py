@@ -40,7 +40,7 @@ class DocumentVersion(Base):
             name="ck_chunk_count_nonnegative",
         ),
         CheckConstraint(
-            "processing_status IN ('pending', 'processing', 'indexed', 'failed')",
+            "processing_status IN ('pending', 'parsed', 'indexed', 'failed')",
             name="ck_version_processing_status",
         ),
     )
@@ -73,6 +73,17 @@ class DocumentVersion(Base):
     )
 
     artifact_uri: Mapped[str | None] = mapped_column(Text, nullable=True)
+    parsed_artifact_uri: Mapped[str | None] = mapped_column(Text, nullable=True)
+
+    parser_name: Mapped[str | None] = mapped_column(String(100), nullable=True)
+
+    parser_version: Mapped[str | None] = mapped_column(String(50), nullable=True)
+
+    normalization_version: Mapped[str | None] = mapped_column(String(50), nullable=True)
+
+    parsed_at: Mapped[datetime | None] = mapped_column(
+        DateTime(timezone=True), nullable=True
+    )
 
     chunk_count: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
 

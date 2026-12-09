@@ -87,3 +87,14 @@ def test_concurrent_artifact_writes(artifact_store, tmp_path):
 
     files = [p for p in tmp_path.rglob("*") if p.is_file()]
     assert len(files) == 1
+
+
+def test_put_repairs_corrupted_artifact(artifact_store):
+    content = b"Original content"
+    uri = artifact_store.put(content)
+
+    path = artifact_store._get_path(uri)
+    path.write_bytes(b"Corrupted content")
+
+    assert artifact_store.put(content) == uri
+    assert artifact_store.get(uri) == content

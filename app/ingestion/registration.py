@@ -3,6 +3,7 @@ from sqlalchemy.orm import Session
 
 from app.ingestion.connectors.base import SourceDocument
 from app.ingestion.hashing import compute_content_hash
+from app.ingestion.pipeline import CURRENT_TARGET_STAGE
 from app.storage.artifacts.base import ArtifactStore
 from app.storage.models import (
     Document,
@@ -81,6 +82,7 @@ def register_document(
     job = IngestionJob(
         document_version_id=version.id,
         status="pending",
+        target_stage=CURRENT_TARGET_STAGE,
     )
 
     session.add(job)

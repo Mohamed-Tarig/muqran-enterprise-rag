@@ -33,12 +33,14 @@ Build a secure, reliable, measurable, and deployable enterprise knowledge assist
 - [Enterprise Knowledge Data Model](docs/DATA_MODEL.md)
 - [Source Synchronization](docs/SOURCE_SYNCHRONIZATION.md)
 - [Ingestion Worker & Artifact Storage](docs/INGESTION_WORKER.md)
+- [Project Handover & 30-Day Plan](docs/PROJECT_HANDOVER.md)
+- [Learning Reviews](docs/learning/)
 
 ## Project Status
 
 Under active development.
 
-Current phase: Immutable Artifact Storage & Ingestion Worker.
+Current phase: Day 07 complete (parsing, normalization, staged pipeline). Next: technical review checkpoint, then the RAG vertical slice.
 
 ## Disclaimer
 
